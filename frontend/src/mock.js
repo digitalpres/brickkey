@@ -16,7 +16,14 @@ export const featuredProperties = [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80",
       "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+      "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=800&q=80",
+      "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80",
+      "https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80",
+      "https://images.unsplash.com/photo-1600585152915-d208bec867a1?w=800&q=80",
+      "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&q=80"
     ],
     renovationImages: [
       {
@@ -46,9 +53,25 @@ export const featuredProperties = [
       {
         id: 4,
         title: "Bathroom Extension - After",
-        image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+        image: "https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800&q=80",
         uploadedBy: "John Smith",
         date: "2023-09-20",
+        type: "after"
+      },
+      {
+        id: 5,
+        title: "Living Room Renovation - Before",
+        image: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2022-03-10",
+        type: "before"
+      },
+      {
+        id: 6,
+        title: "Living Room Renovation - After",
+        image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2022-04-05",
         type: "after"
       }
     ],
