@@ -518,7 +518,7 @@ const PropertyDetails = () => {
                     ))}
                   </CardContent>
                 </Card>
-              </TabsContent>
+
                 {/* Document Vault */}
                 <Card className="border-2 border-gray-200">
                   <CardHeader>
