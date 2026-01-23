@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2 } from 'lucide-react';
+import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -10,38 +10,60 @@ import { featuredProperties } from '../mock';
 const PropertyDetails = () => {
   const { id } = useParams();
   const property = featuredProperties.find(p => p.id === parseInt(id)) || featuredProperties[0];
-  const [activeTab, setActiveTab] = useState('overview');
 
-  const priceHistory = [
-    { year: 2020, price: 1250000 },
-    { year: 2021, price: 1300000 },
-    { year: 2022, price: 1350000 },
-    { year: 2023, price: 1400000 },
-    { year: 2024, price: 1450000 }
-  ];
-
-  const renovations = [
+  const officialDocuments = [
     {
       id: 1,
-      title: 'Kitchen Renovation',
-      date: '2023-06-15',
-      cost: 35000,
-      status: 'Verified',
-      builder: 'Premium Kitchen Co.',
-      images: 2,
-      documents: 3
+      name: 'Energy Performance Certificate (EPC)',
+      date: '12 Oct 2023',
+      size: '1.2 MB',
+      type: 'PDF'
     },
     {
       id: 2,
-      title: 'Bathroom Extension',
-      date: '2023-09-20',
-      cost: 28000,
-      status: 'Verified',
-      builder: 'Elite Builders Ltd',
-      images: 4,
-      documents: 2
+      name: 'Land Registry Title Plan',
+      date: '05 Jan 2019',
+      size: '0.8 MB',
+      type: 'PDF'
+    },
+    {
+      id: 3,
+      name: 'Planning Permission Grant - Extension',
+      date: '15 Mar 2022',
+      size: '2.4 MB',
+      type: 'PDF'
+    },
+    {
+      id: 4,
+      name: 'Building Regulations Completion',
+      date: '20 Sep 2020',
+      size: '1.5 MB',
+      type: 'PDF'
     }
   ];
+
+  const planningHistory = [
+    {
+      id: 1,
+      description: 'Erection of single storey rear extension',
+      reference: '20/0234/FULL',
+      decided: '2020',
+      status: 'Approved'
+    },
+    {
+      id: 2,
+      description: 'Loft conversion with rear dormer',
+      reference: '15/06678/FULL',
+      decided: '2015',
+      status: 'Refused'
+    }
+  ];
+
+  const localMarket = {
+    avgSoldPrice: 2100000,
+    pricePerSqFt: 1140,
+    propertiesSold: 12
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -76,7 +98,7 @@ const PropertyDetails = () => {
       </div>
 
       {/* Property Hero */}
-      <div className="bg-white py-8">
+      <div className="bg-white py-8 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Property Image */}
@@ -86,237 +108,316 @@ const PropertyDetails = () => {
                 alt={property.address}
                 className="w-full h-96 object-cover rounded-2xl"
               />
-              <div className="absolute top-4 right-4 flex space-x-2">
-                <Button size="sm" variant="outline" className="bg-white/90 backdrop-blur-sm">
-                  <Share2 className="w-4 h-4 mr-2" />
-                  Share
-                </Button>
-                <Button size="sm" variant="outline" className="bg-white/90 backdrop-blur-sm">
-                  <Download className="w-4 h-4 mr-2" />
-                  Export
-                </Button>
-              </div>
             </div>
 
             {/* Property Info */}
             <div className="space-y-6">
               <div>
                 <div className="flex items-center space-x-3 mb-4">
-                  <Badge className="bg-blue-100 text-blue-700 border-0">{property.propertyType}</Badge>
-                  <Badge className="bg-green-100 text-green-700 border-0">
-                    <ShieldCheck className="w-4 h-4 mr-1" />
-                    Verified
-                  </Badge>
+                  <Badge className="bg-red-100 text-red-700 border-0 px-3 py-1">FOR SALE</Badge>
+                  <span className="text-gray-600 text-sm flex items-center">
+                    <Calendar className="w-4 h-4 mr-1" />
+                    Last sold: 2018
+                  </span>
                 </div>
                 <h1 className="text-4xl font-bold text-gray-900 mb-3">{property.address}</h1>
                 <div className="flex items-center text-gray-600">
                   <MapPin className="w-5 h-5 mr-2" />
-                  London, United Kingdom
+                  Notting Hill, London, W11 2QS
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-2xl p-6">
-                <div className="text-sm text-gray-600 mb-2">AI Estimated Value</div>
-                <div className="text-5xl font-bold text-gray-900 mb-3">£{property.estimatedValue.toLocaleString()}</div>
-                <div className="flex items-center space-x-2 text-green-600">
-                  <TrendingUp className="w-5 h-5" />
-                  <span className="font-semibold text-lg">+£200,000 (16%) since 2020</span>
+              <div className="flex justify-between items-center">
+                <div>
+                  <div className="text-sm text-gray-600 mb-1">Estimated Value</div>
+                  <div className="text-5xl font-bold text-red-600">£{property.estimatedValue.toLocaleString()}</div>
+                  <div className="flex items-center space-x-2 text-green-600 mt-2">
+                    <TrendingUp className="w-4 h-4" />
+                    <span className="text-sm font-semibold">+£2.2k last 12m</span>
+                  </div>
+                </div>
+                <div className="flex space-x-2">
+                  <Button size="sm" variant="outline" className="border-2">
+                    <Share2 className="w-4 h-4 mr-2" />
+                    Share
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-2">
+                    Save
+                  </Button>
+                  <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                    Contact Agent
+                  </Button>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <div className="grid grid-cols-3 gap-4">
-                <Card className="border-2 border-gray-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center space-x-3">
-                      <Bed className="w-6 h-6 text-blue-600" />
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900">{property.bedrooms}</div>
-                        <div className="text-sm text-gray-600">Bedrooms</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-2 border-gray-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center space-x-3">
-                      <Bath className="w-6 h-6 text-blue-600" />
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900">{property.bathrooms}</div>
-                        <div className="text-sm text-gray-600">Bathrooms</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="border-2 border-gray-200">
-                  <CardContent className="pt-6">
-                    <div className="flex items-center space-x-3">
-                      <Home className="w-6 h-6 text-blue-600" />
-                      <div>
-                        <div className="text-2xl font-bold text-gray-900">96.8%</div>
-                        <div className="text-sm text-gray-600">Confidence</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+          {/* Property Stats */}
+          <div className="grid grid-cols-4 gap-6 mt-8 pt-8 border-t border-gray-200">
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                <Bed className="w-6 h-6 text-red-600" />
               </div>
-
-              <Button size="lg" className="w-full bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-                <Upload className="w-5 h-5 mr-2" />
-                Upload Renovation Documents
-              </Button>
+              <div>
+                <div className="text-sm text-gray-600">Bedrooms</div>
+                <div className="text-2xl font-bold text-gray-900">{property.bedrooms}</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                <Bath className="w-6 h-6 text-red-600" />
+              </div>
+              <div>
+                <div className="text-sm text-gray-600">Bathrooms</div>
+                <div className="text-2xl font-bold text-gray-900">{property.bathrooms}</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                <Ruler className="w-6 h-6 text-red-600" />
+              </div>
+              <div>
+                <div className="text-sm text-gray-600">Area</div>
+                <div className="text-2xl font-bold text-gray-900">2,150 sq ft</div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                <Building className="w-6 h-6 text-red-600" />
+              </div>
+              <div>
+                <div className="text-sm text-gray-600">Built</div>
+                <div className="text-2xl font-bold text-gray-900">1890</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Tabs Section */}
+      {/* Main Content with Tabs */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 h-14 bg-white border-2 border-gray-200 rounded-xl">
-            <TabsTrigger value="overview" className="text-base">Overview</TabsTrigger>
-            <TabsTrigger value="history" className="text-base">Price History</TabsTrigger>
-            <TabsTrigger value="renovations" className="text-base">Renovations</TabsTrigger>
-            <TabsTrigger value="documents" className="text-base">Documents</TabsTrigger>
-          </TabsList>
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Column - Tabs */}
+          <div className="lg:col-span-2">
+            <Tabs defaultValue="documents" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 h-12 bg-white border-2 border-gray-200 rounded-lg">
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="history">Price History</TabsTrigger>
+                <TabsTrigger value="documents">Documents & Planning</TabsTrigger>
+              </TabsList>
 
-          <TabsContent value="overview" className="mt-8">
-            <Card className="border-2 border-gray-200">
-              <CardHeader>
-                <CardTitle>Property Overview</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Description</h3>
-                  <p className="text-gray-600">Beautiful {property.propertyType.toLowerCase()} in prime location. Recently renovated with modern amenities and excellent transport links.</p>
-                </div>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-3">Key Features</h3>
-                    <ul className="space-y-2 text-gray-600">
-                      <li>• Modern fitted kitchen</li>
-                      <li>• Off-street parking</li>
-                      <li>• Private garden</li>
-                      <li>• Recently renovated</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-3">Transaction History</h3>
-                    <div className="space-y-2 text-gray-600">
-                      <div>Last Sold: {new Date(property.lastSoldDate).toLocaleDateString()}</div>
-                      <div>Last Price: £{property.lastSoldPrice.toLocaleString()}</div>
-                      <div>Tenure: Freehold</div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="history" className="mt-8">
-            <Card className="border-2 border-gray-200">
-              <CardHeader>
-                <CardTitle>Price History</CardTitle>
-                <CardDescription>Historical transaction data and valuation trends</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="flex items-end space-x-3 h-64">
-                    {priceHistory.map((item, index) => {
-                      const maxPrice = Math.max(...priceHistory.map(p => p.price));
-                      const height = (item.price / maxPrice) * 100;
-                      return (
-                        <div key={index} className="flex-1 flex flex-col items-center">
-                          <div className="w-full bg-blue-600 rounded-t-lg hover:bg-blue-700 transition-colors cursor-pointer" style={{ height: `${height}%` }} />
-                          <div className="text-sm font-semibold text-gray-900 mt-3">{item.year}</div>
-                          <div className="text-sm text-gray-600">£{(item.price / 1000).toFixed(0)}k</div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="renovations" className="mt-8">
-            <div className="space-y-6">
-              {renovations.map((renovation) => (
-                <Card key={renovation.id} className="border-2 border-gray-200">
+              <TabsContent value="overview" className="mt-6">
+                <Card className="border-2 border-gray-200">
                   <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <CardTitle className="mb-2">{renovation.title}</CardTitle>
-                        <CardDescription className="flex items-center space-x-4">
-                          <span className="flex items-center">
-                            <Calendar className="w-4 h-4 mr-1" />
-                            {new Date(renovation.date).toLocaleDateString()}
-                          </span>
-                          <span>Builder: {renovation.builder}</span>
-                        </CardDescription>
-                      </div>
-                      <Badge className="bg-green-100 text-green-700 border-0">
-                        <ShieldCheck className="w-4 h-4 mr-1" />
-                        {renovation.status}
-                      </Badge>
-                    </div>
+                    <CardTitle>Property Overview</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <div className="grid md:grid-cols-4 gap-6">
-                      <div className="bg-blue-50 rounded-xl p-4">
-                        <div className="text-sm text-gray-600 mb-1">Total Cost</div>
-                        <div className="text-2xl font-bold text-gray-900">£{renovation.cost.toLocaleString()}</div>
+                  <CardContent className="space-y-6">
+                    <div>
+                      <h3 className="font-semibold text-gray-900 mb-3">Description</h3>
+                      <p className="text-gray-600 leading-relaxed">
+                        Beautiful {property.propertyType.toLowerCase()} in prime Notting Hill location. Recently renovated with modern amenities, 
+                        high ceilings, period features, and excellent transport links. The property benefits from a private garden and off-street parking.
+                      </p>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h3 className="font-semibold text-gray-900 mb-3">Key Features</h3>
+                        <ul className="space-y-2 text-gray-600">
+                          <li>• Modern fitted kitchen</li>
+                          <li>• Off-street parking</li>
+                          <li>• Private garden</li>
+                          <li>• Period features</li>
+                          <li>• Recently renovated</li>
+                        </ul>
                       </div>
-                      <div className="bg-blue-50 rounded-xl p-4">
-                        <div className="text-sm text-gray-600 mb-1">Photos</div>
-                        <div className="text-2xl font-bold text-gray-900 flex items-center">
-                          <Camera className="w-6 h-6 mr-2 text-blue-600" />
-                          {renovation.images}
+                      <div>
+                        <h3 className="font-semibold text-gray-900 mb-3">Property Details</h3>
+                        <div className="space-y-2 text-gray-600">
+                          <div className="flex justify-between">
+                            <span>Property Type:</span>
+                            <span className="font-medium text-gray-900">{property.propertyType}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Tenure:</span>
+                            <span className="font-medium text-gray-900">Freehold</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Council Tax:</span>
+                            <span className="font-medium text-gray-900">Band F</span>
+                          </div>
                         </div>
-                      </div>
-                      <div className="bg-blue-50 rounded-xl p-4">
-                        <div className="text-sm text-gray-600 mb-1">Documents</div>
-                        <div className="text-2xl font-bold text-gray-900 flex items-center">
-                          <FileText className="w-6 h-6 mr-2 text-blue-600" />
-                          {renovation.documents}
-                        </div>
-                      </div>
-                      <div className="bg-green-50 rounded-xl p-4">
-                        <div className="text-sm text-gray-600 mb-1">Value Added</div>
-                        <div className="text-2xl font-bold text-green-600">+£{(renovation.cost * 1.2).toLocaleString()}</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          </TabsContent>
+              </TabsContent>
 
-          <TabsContent value="documents" className="mt-8">
-            <Card className="border-2 border-gray-200">
+              <TabsContent value="history" className="mt-6">
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle>Price History</CardTitle>
+                    <CardDescription>Historical transaction data and valuation trends</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-6">
+                      <div className="h-64 flex items-end space-x-4">
+                        {[
+                          { year: 2020, price: 1250000, height: 60 },
+                          { year: 2021, price: 1300000, height: 70 },
+                          { year: 2022, price: 1350000, height: 80 },
+                          { year: 2023, price: 1400000, height: 90 },
+                          { year: 2024, price: 1450000, height: 100 }
+                        ].map((item, index) => (
+                          <div key={index} className="flex-1 flex flex-col items-center">
+                            <div 
+                              className="w-full bg-red-600 rounded-t-lg hover:bg-red-700 transition-colors cursor-pointer" 
+                              style={{ height: `${item.height}%` }} 
+                            />
+                            <div className="text-sm font-semibold text-gray-900 mt-3">{item.year}</div>
+                            <div className="text-sm text-gray-600">£{(item.price / 1000).toFixed(0)}k</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="documents" className="mt-6 space-y-6">
+                {/* Document Vault */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="flex items-center">
+                          <FileText className="w-5 h-5 mr-2" />
+                          Document Vault
+                        </CardTitle>
+                        <CardDescription>Official records and user uploaded files</CardDescription>
+                      </div>
+                      <Button className="bg-red-600 hover:bg-red-700 text-white">
+                        <Upload className="w-4 h-4 mr-2" />
+                        Upload Document
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {officialDocuments.map((doc) => (
+                      <div key={doc.id} className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50/30 transition-all cursor-pointer">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                            <FileText className="w-6 h-6 text-red-600" />
+                          </div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{doc.name}</div>
+                            <div className="text-sm text-gray-600">{doc.date} • {doc.size} • {doc.type}</div>
+                          </div>
+                        </div>
+                        <Download className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Planning History */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Building className="w-5 h-5 mr-2" />
+                      Planning History
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {planningHistory.map((plan) => (
+                      <div key={plan.id} className={`border-l-4 pl-4 py-3 ${plan.status === 'Approved' ? 'border-green-500' : 'border-red-500'}`}>
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <Badge className={`${plan.status === 'Approved' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} border-0`}>
+                                {plan.status === 'Approved' ? (
+                                  <CheckCircle2 className="w-3 h-3 mr-1" />
+                                ) : (
+                                  <XCircle className="w-3 h-3 mr-1" />
+                                )}
+                                {plan.status}
+                              </Badge>
+                            </div>
+                            <h4 className="font-semibold text-gray-900 mb-1">{plan.description}</h4>
+                            <p className="text-sm text-gray-600">Ref: {plan.reference} • Decided: {plan.decided}</p>
+                          </div>
+                        </div>
+                        <Button variant="link" className="text-red-600 hover:text-red-700 p-0 h-auto">
+                          View Full Application
+                        </Button>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          {/* Right Column - Sidebar */}
+          <div className="space-y-6">
+            {/* Own This Home */}
+            <Card className="border-2 border-red-500 bg-gradient-to-br from-red-600 to-red-700 text-white">
               <CardHeader>
-                <CardTitle>Upload Property Documents</CardTitle>
-                <CardDescription>Add renovation photos, invoices, and contracts to increase your property value</CardDescription>
+                <CardTitle className="text-white text-2xl">Own this home?</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="border-2 border-dashed border-blue-300 rounded-xl p-8 bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group text-center">
-                  <Camera className="w-12 h-12 text-blue-600 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-semibold text-gray-900 mb-2">Upload Photos</h3>
-                  <p className="text-gray-600">Before & after renovation images</p>
+                <p className="text-white/90">
+                  Claim this property to unlock detailed insights, track value changes in real-time, and store important documents.
+                </p>
+                <Button size="lg" className="w-full bg-white text-red-600 hover:bg-gray-100">
+                  Claim Property
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Local Market */}
+            <Card className="border-2 border-gray-200">
+              <CardHeader>
+                <CardTitle>Local Market</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex justify-between items-center py-3 border-b border-gray-200">
+                  <span className="text-gray-600">Avg. Sold Price (12m)</span>
+                  <span className="text-xl font-bold text-gray-900">£{localMarket.avgSoldPrice.toLocaleString()}</span>
                 </div>
-                <div className="border-2 border-dashed border-red-300 rounded-xl p-8 bg-red-50/50 hover:bg-red-50 transition-colors cursor-pointer group text-center">
-                  <FileSignature className="w-12 h-12 text-red-600 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-semibold text-gray-900 mb-2">Upload Invoices</h3>
-                  <p className="text-gray-600">Builder invoices & receipts</p>
+                <div className="flex justify-between items-center py-3 border-b border-gray-200">
+                  <span className="text-gray-600">Price per sq ft</span>
+                  <span className="text-xl font-bold text-gray-900">£{localMarket.pricePerSqFt}</span>
                 </div>
-                <div className="border-2 border-dashed border-blue-300 rounded-xl p-8 bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group text-center">
-                  <FileText className="w-12 h-12 text-blue-600 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-semibold text-gray-900 mb-2">Upload Contracts</h3>
-                  <p className="text-gray-600">Building contracts & agreements</p>
+                <div className="flex justify-between items-center py-3">
+                  <span className="text-gray-600">Properties Sold</span>
+                  <span className="text-xl font-bold text-gray-900">{localMarket.propertiesSold}</span>
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-        </Tabs>
+
+            {/* Map */}
+            <Card className="border-2 border-gray-200">
+              <CardContent className="p-0">
+                <div className="relative h-64 bg-gray-200 rounded-lg overflow-hidden">
+                  <img 
+                    src="https://api.mapbox.com/styles/v1/mapbox/light-v10/static/-0.1958,51.5144,13,0/400x300@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw" 
+                    alt="Map" 
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-8 h-8 bg-red-600 rounded-full border-4 border-white shadow-lg" />
+                  </div>
+                </div>
+                <div className="p-4">
+                  <Button variant="outline" className="w-full border-2">
+                    <Map className="w-4 h-4 mr-2" />
+                    View on Map
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
