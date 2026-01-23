@@ -418,16 +418,16 @@ const HomePage = () => {
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="py-24 bg-white">
+      <section id="features" className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <Badge className="mb-4 bg-red-100 text-red-700 border-0">
+          <div className="text-center mb-12">
+            <Badge className="mb-4 bg-red-100 text-red-700 border-0 text-base px-4 py-2">
               Platform Features
             </Badge>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
               Everything You Need to Know
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-2xl text-gray-600 max-w-2xl mx-auto">
               Comprehensive property intelligence powered by advanced AI and machine learning
             </p>
           </div>
@@ -459,16 +459,16 @@ const HomePage = () => {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section id="how-it-works" className="py-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <Badge className="mb-4 bg-blue-100 text-blue-700 border-0">
+          <div className="text-center mb-12">
+            <Badge className="mb-4 bg-blue-100 text-blue-700 border-0 text-base px-4 py-2">
               Simple Process
             </Badge>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
               How Brickkey Works
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-2xl text-gray-600 max-w-2xl mx-auto">
               Get comprehensive property insights in four simple steps
             </p>
           </div>
