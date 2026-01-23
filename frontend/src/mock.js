@@ -3,6 +3,7 @@
 export const featuredProperties = [
   {
     id: 1,
+    passportId: "BK-UK-NW3-3AB-4271",
     address: "42 Primrose Hill, London NW3 3AB",
     image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80",
     lastSoldPrice: 1250000,
@@ -82,6 +83,7 @@ export const featuredProperties = [
   },
   {
     id: 2,
+    passportId: "BK-UK-W2-4BH-1859",
     address: "18 Kensington Gardens, London W2 4BH",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
     lastSoldPrice: 2100000,
@@ -99,6 +101,7 @@ export const featuredProperties = [
   },
   {
     id: 3,
+    passportId: "BK-UK-BN1-4EF-9182",
     address: "7 Richmond Terrace, Brighton BN1 4EF",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
     lastSoldPrice: 485000,
