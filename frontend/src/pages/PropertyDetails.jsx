@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map } from 'lucide-react';
+import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map, Image as ImageIcon, User } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Link, useParams } from 'react-router-dom';
-import { featuredProperties } from '../mock';
+import { featuredProperties, areaComparables } from '../mock';
 
 const PropertyDetails = () => {
   const { id } = useParams();
@@ -199,12 +199,177 @@ const PropertyDetails = () => {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left Column - Tabs */}
           <div className="lg:col-span-2">
-            <Tabs defaultValue="documents" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 h-12 bg-white border-2 border-gray-200 rounded-lg">
+            <Tabs defaultValue="images" className="w-full">
+              <TabsList className="grid w-full grid-cols-5 h-12 bg-white border-2 border-gray-200 rounded-lg">
+                <TabsTrigger value="images">Images</TabsTrigger>
+                <TabsTrigger value="renovations">Renovations</TabsTrigger>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="history">Price History</TabsTrigger>
-                <TabsTrigger value="documents">Documents & Planning</TabsTrigger>
+                <TabsTrigger value="documents">Documents</TabsTrigger>
               </TabsList>
+
+              <TabsContent value="images" className="mt-6 space-y-6">
+                {/* Internal Property Images */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <ImageIcon className="w-5 h-5 mr-2" />
+                      Property Images
+                    </CardTitle>
+                    <CardDescription>Interior and exterior views</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {property.internalImages && property.internalImages.map((img, index) => (
+                        <div key={index} className="relative group cursor-pointer overflow-hidden rounded-lg">
+                          <img 
+                            src={img} 
+                            alt={`Property view ${index + 1}`}
+                            className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
+                          />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Homeowner Renovation Images */}
+                {property.renovationImages && property.renovationImages.length > 0 && (
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <CardTitle className="flex items-center">
+                            <Camera className="w-5 h-5 mr-2" />
+                            Homeowner Renovation Gallery
+                          </CardTitle>
+                          <CardDescription>Before & after images uploaded by property owner</CardDescription>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700 border-0">
+                          <ShieldCheck className="w-4 h-4 mr-1" />
+                          Verified
+                        </Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {property.renovationImages.map((img) => (
+                          <div key={img.id} className="space-y-3">
+                            <div className="relative group cursor-pointer overflow-hidden rounded-lg border-2 border-gray-200">
+                              <img 
+                                src={img.image} 
+                                alt={img.title}
+                                className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                              <div className="absolute top-3 right-3">
+                                <Badge className={`${img.type === 'before' ? 'bg-blue-600' : 'bg-green-600'} text-white border-0`}>
+                                  {img.type === 'before' ? 'Before' : 'After'}
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="space-y-1">
+                              <div className="font-semibold text-gray-900">{img.title}</div>
+                              <div className="flex items-center text-sm text-gray-600">
+                                <User className="w-4 h-4 mr-1" />
+                                {img.uploadedBy}
+                              </div>
+                              <div className="flex items-center text-sm text-gray-600">
+                                <Calendar className="w-4 h-4 mr-1" />
+                                {new Date(img.date).toLocaleDateString()}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </TabsContent>
+
+              <TabsContent value="renovations" className="mt-6">
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle>Renovation History</CardTitle>
+                    <CardDescription>Verified property improvements with supporting documentation</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="border-2 border-gray-200 rounded-xl p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div>
+                          <h3 className="text-xl font-bold text-gray-900 mb-2">Kitchen Renovation</h3>
+                          <div className="flex items-center space-x-4 text-sm text-gray-600">
+                            <span className="flex items-center">
+                              <Calendar className="w-4 h-4 mr-1" />
+                              June 2023
+                            </span>
+                            <span>Builder: Premium Kitchen Co.</span>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700 border-0">
+                          <ShieldCheck className="w-4 h-4 mr-1" />
+                          Verified
+                        </Badge>
+                      </div>
+                      <div className="grid grid-cols-4 gap-4">
+                        <div className="bg-red-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Cost</div>
+                          <div className="text-2xl font-bold text-gray-900">£35,000</div>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Photos</div>
+                          <div className="text-2xl font-bold text-gray-900">4</div>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Documents</div>
+                          <div className="text-2xl font-bold text-gray-900">3</div>
+                        </div>
+                        <div className="bg-green-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Value Added</div>
+                          <div className="text-2xl font-bold text-green-600">+£42k</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-gray-200 rounded-xl p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div>
+                          <h3 className="text-xl font-bold text-gray-900 mb-2">Bathroom Extension</h3>
+                          <div className="flex items-center space-x-4 text-sm text-gray-600">
+                            <span className="flex items-center">
+                              <Calendar className="w-4 h-4 mr-1" />
+                              September 2023
+                            </span>
+                            <span>Builder: Elite Builders Ltd</span>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700 border-0">
+                          <ShieldCheck className="w-4 h-4 mr-1" />
+                          Verified
+                        </Badge>
+                      </div>
+                      <div className="grid grid-cols-4 gap-4">
+                        <div className="bg-red-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Cost</div>
+                          <div className="text-2xl font-bold text-gray-900">£28,000</div>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Photos</div>
+                          <div className="text-2xl font-bold text-gray-900">2</div>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Documents</div>
+                          <div className="text-2xl font-bold text-gray-900">2</div>
+                        </div>
+                        <div className="bg-green-50 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Value Added</div>
+                          <div className="text-2xl font-bold text-green-600">+£34k</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
               <TabsContent value="overview" className="mt-6">
                 <Card className="border-2 border-gray-200">
