@@ -424,24 +424,128 @@ const PropertyDetails = () => {
                     <CardDescription>Historical transaction data and valuation trends</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-6">
-                      <div className="h-64 flex items-end space-x-4">
-                        {[
-                          { year: 2020, price: 1250000, height: 60 },
-                          { year: 2021, price: 1300000, height: 70 },
-                          { year: 2022, price: 1350000, height: 80 },
-                          { year: 2023, price: 1400000, height: 90 },
-                          { year: 2024, price: 1450000, height: 100 }
-                        ].map((item, index) => (
-                          <div key={index} className="flex-1 flex flex-col items-center">
-                            <div 
-                              className="w-full bg-red-600 rounded-t-lg hover:bg-red-700 transition-colors cursor-pointer" 
-                              style={{ height: `${item.height}%` }} 
+                    <div className="space-y-8">
+                      {/* Line Graph */}
+                      <div className="relative h-80 bg-gradient-to-b from-blue-50 to-white rounded-xl p-6 border border-gray-200">
+                        {/* Y-axis labels */}
+                        <div className="absolute left-2 top-6 bottom-12 flex flex-col justify-between text-xs text-gray-600">
+                          <span>£1.5M</span>
+                          <span>£1.4M</span>
+                          <span>£1.3M</span>
+                          <span>£1.2M</span>
+                          <span>£1.1M</span>
+                        </div>
+                        
+                        {/* Graph area */}
+                        <div className="ml-12 h-full relative">
+                          {/* Grid lines */}
+                          <div className="absolute inset-0 flex flex-col justify-between">
+                            {[...Array(5)].map((_, i) => (
+                              <div key={i} className="border-b border-gray-200" />
+                            ))}
+                          </div>
+                          
+                          {/* Line chart */}
+                          <svg className="absolute inset-0 w-full h-full" style={{ height: 'calc(100% - 40px)' }}>
+                            <defs>
+                              <linearGradient id="priceGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style={{ stopColor: '#3B82F6', stopOpacity: 0.3 }} />
+                                <stop offset="100%" style={{ stopColor: '#3B82F6', stopOpacity: 0 }} />
+                              </linearGradient>
+                            </defs>
+                            {/* Area fill */}
+                            <path
+                              d="M 0 160 L 0 120 L 100 100 L 200 80 L 300 60 L 400 40 L 400 160 Z"
+                              fill="url(#priceGradient)"
                             />
-                            <div className="text-sm font-semibold text-gray-900 mt-3">{item.year}</div>
-                            <div className="text-sm text-gray-600">£{(item.price / 1000).toFixed(0)}k</div>
+                            {/* Line */}
+                            <path
+                              d="M 0 120 L 100 100 L 200 80 L 300 60 L 400 40"
+                              stroke="#3B82F6"
+                              strokeWidth="3"
+                              fill="none"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            {/* Data points */}
+                            {[
+                              { x: 0, y: 120 },
+                              { x: 100, y: 100 },
+                              { x: 200, y: 80 },
+                              { x: 300, y: 60 },
+                              { x: 400, y: 40 }
+                            ].map((point, i) => (
+                              <g key={i}>
+                                <circle
+                                  cx={point.x}
+                                  cy={point.y}
+                                  r="6"
+                                  fill="white"
+                                  stroke="#3B82F6"
+                                  strokeWidth="3"
+                                />
+                                <circle
+                                  cx={point.x}
+                                  cy={point.y}
+                                  r="3"
+                                  fill="#3B82F6"
+                                />
+                              </g>
+                            ))}
+                          </svg>
+                          
+                          {/* X-axis labels */}
+                          <div className="absolute bottom-0 left-0 right-0 flex justify-between text-sm font-semibold text-gray-900">
+                            <span>2020</span>
+                            <span>2021</span>
+                            <span>2022</span>
+                            <span>2023</span>
+                            <span>2024</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Bar Chart for comparison */}
+                      <div className="grid grid-cols-5 gap-4">
+                        {[
+                          { year: 2020, price: 1250000, increase: null },
+                          { year: 2021, price: 1300000, increase: 4.0 },
+                          { year: 2022, price: 1350000, increase: 3.8 },
+                          { year: 2023, price: 1400000, increase: 3.7 },
+                          { year: 2024, price: 1450000, increase: 3.6 }
+                        ].map((item, index) => (
+                          <div key={index} className="bg-white border-2 border-gray-200 rounded-lg p-4 hover:border-blue-400 transition-all">
+                            <div className="text-sm text-gray-600 mb-1">{item.year}</div>
+                            <div className="text-xl font-bold text-gray-900 mb-2">
+                              £{(item.price / 1000).toFixed(0)}k
+                            </div>
+                            {item.increase && (
+                              <div className="flex items-center text-sm text-green-600">
+                                <TrendingUp className="w-4 h-4 mr-1" />
+                                +{item.increase}%
+                              </div>
+                            )}
                           </div>
                         ))}
+                      </div>
+
+                      {/* Summary Stats */}
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="bg-green-50 border-2 border-green-200 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Total Growth</div>
+                          <div className="text-2xl font-bold text-green-600">+£200,000</div>
+                          <div className="text-sm text-gray-600">16% increase</div>
+                        </div>
+                        <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Avg. Annual Growth</div>
+                          <div className="text-2xl font-bold text-blue-600">3.8%</div>
+                          <div className="text-sm text-gray-600">2020-2024</div>
+                        </div>
+                        <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4">
+                          <div className="text-sm text-gray-600 mb-1">Last Year</div>
+                          <div className="text-2xl font-bold text-purple-600">+3.6%</div>
+                          <div className="text-sm text-gray-600">2023-2024</div>
+                        </div>
                       </div>
                     </div>
                   </CardContent>
