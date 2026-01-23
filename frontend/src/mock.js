@@ -10,7 +10,52 @@ export const featuredProperties = [
     estimatedValue: 1450000,
     propertyType: "Terraced House",
     bedrooms: 4,
-    bathrooms: 2
+    bathrooms: 2,
+    internalImages: [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80",
+      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+    ],
+    renovationImages: [
+      {
+        id: 1,
+        title: "Kitchen Renovation - Before",
+        image: "https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2023-06-01",
+        type: "before"
+      },
+      {
+        id: 2,
+        title: "Kitchen Renovation - After",
+        image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2023-06-15",
+        type: "after"
+      },
+      {
+        id: 3,
+        title: "Bathroom Extension - Before",
+        image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2023-09-01",
+        type: "before"
+      },
+      {
+        id: 4,
+        title: "Bathroom Extension - After",
+        image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
+        uploadedBy: "John Smith",
+        date: "2023-09-20",
+        type: "after"
+      }
+    ],
+    coordinates: {
+      lat: 51.5444,
+      lng: -0.1628
+    }
   },
   {
     id: 2,
@@ -21,7 +66,13 @@ export const featuredProperties = [
     estimatedValue: 2350000,
     propertyType: "Semi-Detached",
     bedrooms: 5,
-    bathrooms: 3
+    bathrooms: 3,
+    internalImages: [],
+    renovationImages: [],
+    coordinates: {
+      lat: 51.5074,
+      lng: -0.1827
+    }
   },
   {
     id: 3,
@@ -32,7 +83,13 @@ export const featuredProperties = [
     estimatedValue: 520000,
     propertyType: "Flat",
     bedrooms: 2,
-    bathrooms: 1
+    bathrooms: 1,
+    internalImages: [],
+    renovationImages: [],
+    coordinates: {
+      lat: 50.8225,
+      lng: -0.1372
+    }
   }
 ];
 
@@ -157,4 +214,40 @@ export const stats = [
   { label: "Transactions Tracked", value: "18M+" },
   { label: "Valuation Accuracy", value: "96.8%" },
   { label: "Planning Predictions", value: "12K+" }
+];
+
+export const areaComparables = [
+  {
+    id: 1,
+    address: "38 Primrose Hill",
+    distance: "50m away",
+    soldPrice: 1420000,
+    soldDate: "2024-01-15",
+    bedrooms: 4,
+    bathrooms: 2,
+    propertyType: "Terraced House",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80"
+  },
+  {
+    id: 2,
+    address: "46 Primrose Hill",
+    distance: "75m away",
+    soldPrice: 1480000,
+    soldDate: "2023-11-20",
+    bedrooms: 4,
+    bathrooms: 2,
+    propertyType: "Terraced House",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80"
+  },
+  {
+    id: 3,
+    address: "52 Primrose Hill",
+    distance: "120m away",
+    soldPrice: 1390000,
+    soldDate: "2023-09-05",
+    bedrooms: 3,
+    bathrooms: 2,
+    propertyType: "Terraced House",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80"
+  }
 ];
