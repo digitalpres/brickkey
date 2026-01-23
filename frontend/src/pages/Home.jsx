@@ -65,9 +65,9 @@ const HomePage = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Google Street View Inspired */}
+      {/* Hero Section - Video Background */}
       <section className="relative h-screen overflow-hidden">
-        {/* Background Property Image with Parallax */}
+        {/* Video Background */}
         <div 
           className="absolute inset-0 transition-all duration-1000 ease-in-out"
           style={{
@@ -75,31 +75,67 @@ const HomePage = () => {
             opacity: 1 - scrollY / 800
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-white z-10" />
-          <img
-            src={featuredProperties[selectedProperty].image}
-            alt="Featured Property"
-            className="w-full h-full object-cover"
-          />
+          {/* Multiple Gradient Overlays for Depth */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-white z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/20 via-transparent to-red-900/20 z-10" />
           
-          {/* Animated Data Points Overlay */}
+          {/* Video Element */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
+          >
+            <source src="https://cdn.coverr.co/videos/coverr-aerial-view-of-beautiful-resort-1495/1080p.mp4" type="video/mp4" />
+            <source src="https://cdn.coverr.co/videos/coverr-drone-view-of-houses-on-hill-6742/1080p.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Animated Grid Overlay */}
+          <div className="absolute inset-0 z-15 pointer-events-none opacity-10">
+            <div className="absolute inset-0" style={{
+              backgroundImage: 'linear-gradient(rgba(91, 155, 213, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 155, 213, 0.3) 1px, transparent 1px)',
+              backgroundSize: '50px 50px',
+              animation: 'grid-move 20s linear infinite'
+            }} />
+          </div>
+          
+          {/* Floating Geometric Shapes */}
+          <div className="absolute inset-0 z-15 pointer-events-none">
+            <div className="absolute top-1/4 left-1/6 w-32 h-32 border-2 border-blue-400/30 rounded-lg animate-float" style={{ animationDelay: '0s' }} />
+            <div className="absolute top-1/2 right-1/4 w-24 h-24 border-2 border-red-400/30 rounded-full animate-float" style={{ animationDelay: '2s' }} />
+            <div className="absolute bottom-1/4 left-1/3 w-20 h-20 border-2 border-blue-500/30 rotate-45 animate-float" style={{ animationDelay: '4s' }} />
+          </div>
+          
+          {/* Animated Data Points Overlay with Enhanced Design */}
           <div className="absolute inset-0 z-20 pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 animate-pulse">
-              <div className="bg-blue-500/80 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg">
-                <TrendingUp className="inline w-4 h-4 mr-1" />
+            <div className="absolute top-1/4 left-1/4 animate-float">
+              <div className="bg-blue-500/90 backdrop-blur-md text-white px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl border border-blue-300/30 hover:scale-110 transition-transform">
+                <TrendingUp className="inline w-5 h-5 mr-2" />
                 +£200k since 2020
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-ping" />
               </div>
             </div>
-            <div className="absolute top-1/3 right-1/4 animate-pulse" style={{ animationDelay: '1s' }}>
-              <div className="bg-red-500/80 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg">
-                <MapPin className="inline w-4 h-4 mr-1" />
+            <div className="absolute top-1/3 right-1/4 animate-float" style={{ animationDelay: '1s' }}>
+              <div className="bg-red-500/90 backdrop-blur-md text-white px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl border border-red-300/30 hover:scale-110 transition-transform">
+                <MapPin className="inline w-5 h-5 mr-2" />
                 Prime Location
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-ping" />
               </div>
             </div>
-            <div className="absolute bottom-1/3 left-1/3 animate-pulse" style={{ animationDelay: '2s' }}>
-              <div className="bg-blue-600/80 backdrop-blur-sm text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg">
-                <BarChart3 className="inline w-4 h-4 mr-1" />
+            <div className="absolute bottom-1/3 left-1/3 animate-float" style={{ animationDelay: '2s' }}>
+              <div className="bg-blue-600/90 backdrop-blur-md text-white px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl border border-blue-400/30 hover:scale-110 transition-transform">
+                <BarChart3 className="inline w-5 h-5 mr-2" />
                 96% Accuracy
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-300 rounded-full animate-ping" />
+              </div>
+            </div>
+            <div className="absolute top-1/2 right-1/3 animate-float" style={{ animationDelay: '3s' }}>
+              <div className="bg-purple-500/90 backdrop-blur-md text-white px-5 py-3 rounded-xl text-sm font-semibold shadow-2xl border border-purple-300/30 hover:scale-110 transition-transform">
+                <Sparkles className="inline w-5 h-5 mr-2" />
+                AI-Powered
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-purple-300 rounded-full animate-ping" />
               </div>
             </div>
           </div>
@@ -152,19 +188,12 @@ const HomePage = () => {
           </div>
         </div>
 
-        {/* Property Carousel Indicators */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 flex space-x-2">
-          {featuredProperties.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setSelectedProperty(index)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                index === selectedProperty 
-                  ? 'bg-white w-8' 
-                  : 'bg-white/50 hover:bg-white/75'
-              }`}
-            />
-          ))}
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
+          <div className="flex flex-col items-center space-y-2 text-white/80">
+            <span className="text-sm font-medium">Scroll to explore</span>
+            <ChevronRight className="w-6 h-6 rotate-90" />
+          </div>
         </div>
       </section>
 
