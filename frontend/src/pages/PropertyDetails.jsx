@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map, Image as ImageIcon, User, GraduationCap, Shield, ShoppingBag, Car, Train, Bus, Ambulance, Phone, ParkingCircle, Coins } from 'lucide-react';
+import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, Building2, CheckCircle2, XCircle, AlertCircle, Map, Image as ImageIcon, User, GraduationCap, Shield, ShoppingBag, Car, Train, Bus, Ambulance, Phone, ParkingCircle, Coins } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
