@@ -594,6 +594,70 @@ const PropertyDetails = () => {
 
           {/* Right Column - Sidebar */}
           <div className="space-y-6">
+            {/* Google Map */}
+            <Card className="border-2 border-gray-200">
+              <CardHeader>
+                <CardTitle>Location</CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div className="relative h-64 bg-gray-200 rounded-lg overflow-hidden">
+                  <iframe
+                    width="100%"
+                    height="256"
+                    frameBorder="0"
+                    style={{ border: 0 }}
+                    src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodeURIComponent(property.address)}&zoom=15`}
+                    allowFullScreen
+                  />
+                </div>
+                <div className="p-4">
+                  <Button variant="outline" className="w-full border-2">
+                    <Map className="w-4 h-4 mr-2" />
+                    Open in Google Maps
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Area Comparison */}
+            <Card className="border-2 border-gray-200">
+              <CardHeader>
+                <CardTitle>Area Comparison</CardTitle>
+                <CardDescription>Similar properties sold nearby</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {areaComparables.map((comp) => (
+                  <div key={comp.id} className="border-2 border-gray-200 rounded-lg p-3 hover:border-red-300 hover:bg-red-50/30 transition-all cursor-pointer">
+                    <div className="flex space-x-3">
+                      <img 
+                        src={comp.image} 
+                        alt={comp.address}
+                        className="w-20 h-20 object-cover rounded-lg"
+                      />
+                      <div className="flex-1">
+                        <div className="font-semibold text-gray-900 mb-1">{comp.address}</div>
+                        <div className="text-sm text-gray-600 mb-1">{comp.distance}</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-lg font-bold text-red-600">£{(comp.soldPrice / 1000).toFixed(0)}k</div>
+                          <div className="text-xs text-gray-600">{new Date(comp.soldDate).getFullYear()}</div>
+                        </div>
+                        <div className="flex items-center space-x-3 text-xs text-gray-600 mt-1">
+                          <span className="flex items-center">
+                            <Bed className="w-3 h-3 mr-1" />
+                            {comp.bedrooms}
+                          </span>
+                          <span className="flex items-center">
+                            <Bath className="w-3 h-3 mr-1" />
+                            {comp.bathrooms}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
             {/* Own This Home */}
             <Card className="border-2 border-red-500 bg-gradient-to-br from-red-600 to-red-700 text-white">
               <CardHeader>
@@ -626,28 +690,6 @@ const PropertyDetails = () => {
                 <div className="flex justify-between items-center py-3">
                   <span className="text-gray-600">Properties Sold</span>
                   <span className="text-xl font-bold text-gray-900">{localMarket.propertiesSold}</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Map */}
-            <Card className="border-2 border-gray-200">
-              <CardContent className="p-0">
-                <div className="relative h-64 bg-gray-200 rounded-lg overflow-hidden">
-                  <img 
-                    src="https://api.mapbox.com/styles/v1/mapbox/light-v10/static/-0.1958,51.5144,13,0/400x300@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw" 
-                    alt="Map" 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-8 h-8 bg-red-600 rounded-full border-4 border-white shadow-lg" />
-                  </div>
-                </div>
-                <div className="p-4">
-                  <Button variant="outline" className="w-full border-2">
-                    <Map className="w-4 h-4 mr-2" />
-                    View on Map
-                  </Button>
                 </div>
               </CardContent>
             </Card>
