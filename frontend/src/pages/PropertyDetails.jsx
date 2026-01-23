@@ -519,6 +519,76 @@ const PropertyDetails = () => {
                   </CardContent>
                 </Card>
               </TabsContent>
+                {/* Document Vault */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="flex items-center">
+                          <FileText className="w-5 h-5 mr-2" />
+                          Document Vault
+                        </CardTitle>
+                        <CardDescription>Official records and user uploaded files</CardDescription>
+                      </div>
+                      <Button className="bg-red-600 hover:bg-red-700 text-white">
+                        <Upload className="w-4 h-4 mr-2" />
+                        Upload Document
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {officialDocuments.map((doc) => (
+                      <div key={doc.id} className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50/30 transition-all cursor-pointer">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                            <FileText className="w-6 h-6 text-red-600" />
+                          </div>
+                          <div>
+                            <div className="font-semibold text-gray-900">{doc.name}</div>
+                            <div className="text-sm text-gray-600">{doc.date} • {doc.size} • {doc.type}</div>
+                          </div>
+                        </div>
+                        <Download className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Planning History */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Building className="w-5 h-5 mr-2" />
+                      Planning History
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {planningHistory.map((plan) => (
+                      <div key={plan.id} className={`border-l-4 pl-4 py-3 ${plan.status === 'Approved' ? 'border-green-500' : 'border-red-500'}`}>
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <Badge className={`${plan.status === 'Approved' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} border-0`}>
+                                {plan.status === 'Approved' ? (
+                                  <CheckCircle2 className="w-3 h-3 mr-1" />
+                                ) : (
+                                  <XCircle className="w-3 h-3 mr-1" />
+                                )}
+                                {plan.status}
+                              </Badge>
+                            </div>
+                            <h4 className="font-semibold text-gray-900 mb-1">{plan.description}</h4>
+                            <p className="text-sm text-gray-600">Ref: {plan.reference} • Decided: {plan.decided}</p>
+                          </div>
+                        </div>
+                        <Button variant="link" className="text-red-600 hover:text-red-700 p-0 h-auto">
+                          View Full Application
+                        </Button>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </TabsContent>
             </Tabs>
           </div>
 
