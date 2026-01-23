@@ -98,10 +98,18 @@ const PropertySearch = () => {
             <h1 className="text-3xl font-bold text-gray-900">Property Search Results</h1>
             <p className="text-gray-600 mt-2">{featuredProperties.length} properties found</p>
           </div>
-          <Button variant="outline" className="border-2">
-            <SlidersHorizontal className="w-5 h-5 mr-2" />
-            More Filters
-          </Button>
+          <div className="flex space-x-3">
+            <Link to="/compare">
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <SlidersHorizontal className="w-5 h-5 mr-2" />
+                Compare Properties
+              </Button>
+            </Link>
+            <Button variant="outline" className="border-2">
+              <SlidersHorizontal className="w-5 h-5 mr-2" />
+              More Filters
+            </Button>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

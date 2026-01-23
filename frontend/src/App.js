@@ -5,6 +5,7 @@ import HomePage from "./pages/Home";
 import PropertySearch from "./pages/PropertySearch";
 import PropertyDetails from "./pages/PropertyDetails";
 import MyProperties from "./pages/MyProperties";
+import PropertyCompare from "./pages/PropertyCompare";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/search" element={<PropertySearch />} />
           <Route path="/property/:id" element={<PropertyDetails />} />
           <Route path="/my-properties" element={<MyProperties />} />
+          <Route path="/compare" element={<PropertyCompare />} />
         </Routes>
       </BrowserRouter>
     </div>
