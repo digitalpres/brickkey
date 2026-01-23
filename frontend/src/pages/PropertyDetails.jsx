@@ -100,6 +100,29 @@ const PropertyDetails = () => {
       {/* Property Hero */}
       <div className="bg-white py-8 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Property Passport ID Banner */}
+          <div className="mb-6 bg-gradient-to-r from-blue-600 to-red-500 rounded-xl p-6 text-white">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <div className="w-16 h-16 bg-white/20 rounded-lg backdrop-blur-sm flex items-center justify-center">
+                  <ShieldCheck className="w-10 h-10 text-white" />
+                </div>
+                <div>
+                  <div className="text-sm text-white/80 mb-1">Property Passport ID</div>
+                  <div className="text-3xl font-bold tracking-wider">{property.passportId}</div>
+                  <div className="text-sm text-white/90 mt-1">Permanent • Transferable • Verified</div>
+                </div>
+              </div>
+              <div className="text-right">
+                <Button size="sm" className="bg-white text-blue-600 hover:bg-gray-100">
+                  <Download className="w-4 h-4 mr-2" />
+                  Download Passport
+                </Button>
+                <p className="text-xs text-white/80 mt-2">This ID remains with the property forever</p>
+              </div>
+            </div>
+          </div>
+
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Property Image */}
             <div className="relative">
