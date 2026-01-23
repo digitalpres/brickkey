@@ -39,39 +39,39 @@ export const featuredProperties = [
 export const features = [
   {
     id: 1,
+    title: "Document Renovations",
+    description: "Upload photos, invoices, and contracts for all your property improvements. Our AI extracts and validates all details automatically.",
+    icon: "Upload"
+  },
+  {
+    id: 2,
+    title: "AI Verification",
+    description: "Advanced AI checks document authenticity, validates costs against market rates, and flags any inconsistencies or fake documentation.",
+    icon: "ShieldCheck"
+  },
+  {
+    id: 3,
+    title: "Builder Confirmation",
+    description: "Two-party verification system where builders confirm work and costs, creating bulletproof documentation that buyers trust.",
+    icon: "Users"
+  },
+  {
+    id: 4,
     title: "Historic Sold Prices",
     description: "Access complete transaction history with interactive timelines, maps, and detailed price trends for any UK property.",
     icon: "TrendingUp"
   },
   {
-    id: 2,
+    id: 5,
     title: "Smart Comparables",
     description: "AI-powered comparable property analysis with automated selection, radius filters, and intelligent adjustments.",
     icon: "Home"
   },
   {
-    id: 3,
-    title: "AI Valuation Engine",
-    description: "Get instant property valuations using advanced ML models and comparable sales data with confidence intervals.",
-    icon: "Calculator"
-  },
-  {
-    id: 4,
-    title: "Planning Intelligence",
-    description: "Upload drawings and get AI-powered success probability predictions for planning applications with detailed insights.",
-    icon: "FileCheck"
-  },
-  {
-    id: 5,
-    title: "Works Uplift Calculator",
-    description: "Estimate value increases from renovations - kitchens, extensions, lofts, and conversions with calibrated multipliers.",
-    icon: "Hammer"
-  },
-  {
     id: 6,
-    title: "Complete Property Passport",
-    description: "Access EPC ratings, planning documents, listing history, and upload your own images for better valuations.",
-    icon: "FileText"
+    title: "AI Valuation Engine",
+    description: "Get instant property valuations using advanced ML models, comparable sales data, and your verified improvements.",
+    icon: "Calculator"
   }
 ];
 

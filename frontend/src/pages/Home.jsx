@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, TrendingUp, Home, Calculator, FileCheck, Hammer, FileText, ChevronRight, MapPin, Building2, Sparkles, BarChart3, ArrowUpRight, CheckCircle2, Zap, Database, Brain, LineChart, Shield } from 'lucide-react';
+import { Search, TrendingUp, Home, Calculator, FileCheck, Hammer, FileText, ChevronRight, MapPin, Building2, Sparkles, BarChart3, ArrowUpRight, CheckCircle2, Zap, Database, Brain, LineChart, Shield, Upload, Camera, FileSignature, ShieldCheck, Users } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
@@ -7,6 +7,9 @@ import { Badge } from '../components/ui/badge';
 import { featuredProperties, features, howItWorks, pricingPlans, stats } from '../mock';
 
 const iconMap = {
+  Upload,
+  ShieldCheck,
+  Users,
   TrendingUp,
   Home,
   Calculator,
@@ -82,15 +85,15 @@ const HomePage = () => {
               </Badge>
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
-                The Digital Passport
+                Document Your Renovations,
                 <span className="block bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
-                  for UK Property
+                  Increase Your Property Value
                 </span>
               </h1>
               
               <p className="text-xl text-gray-600 leading-relaxed">
-                Unlock comprehensive property intelligence with AI-powered valuations, historic data, 
-                planning predictions, and comparable analysis.
+                Upload renovation photos, invoices, and contracts. Get AI-verified documentation with builder 
+                confirmation to prove your property improvements and maximise your selling price.
               </p>
 
               {/* Search Bar */}
@@ -214,6 +217,184 @@ const HomePage = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Feature - Upload & Verification */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 bg-blue-100 text-blue-700 border-0">
+              <Upload className="w-4 h-4 mr-2" />
+              Core Feature
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Your Property Improvement Portfolio
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Document every renovation, extension, and improvement. Build a verified record that proves your property's enhanced value and gets you better selling prices.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            {/* Left - Upload Interface Mockup */}
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-3xl p-8 border-2 border-gray-200">
+                <div className="bg-white rounded-2xl shadow-xl p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-6">Upload Your Improvements</h3>
+                  
+                  {/* Upload Areas */}
+                  <div className="space-y-4">
+                    <div className="border-2 border-dashed border-blue-300 rounded-xl p-6 bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <Camera className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-semibold text-gray-900">Upload Photos</div>
+                          <div className="text-sm text-gray-600">Before & after renovation images</div>
+                        </div>
+                        <ArrowUpRight className="w-5 h-5 text-blue-600" />
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-dashed border-red-300 rounded-xl p-6 bg-red-50/50 hover:bg-red-50 transition-colors cursor-pointer group">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <FileSignature className="w-6 h-6 text-red-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-semibold text-gray-900">Upload Invoices</div>
+                          <div className="text-sm text-gray-600">Builder invoices & receipts</div>
+                        </div>
+                        <ArrowUpRight className="w-5 h-5 text-red-600" />
+                      </div>
+                    </div>
+
+                    <div className="border-2 border-dashed border-blue-300 rounded-xl p-6 bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <FileText className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-semibold text-gray-900">Upload Contracts</div>
+                          <div className="text-sm text-gray-600">Building contracts & agreements</div>
+                        </div>
+                        <ArrowUpRight className="w-5 h-5 text-blue-600" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                    <div className="flex items-center space-x-2 text-green-700">
+                      <ShieldCheck className="w-5 h-5" />
+                      <span className="font-semibold">AI-Verified & Builder-Confirmed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right - How It Works */}
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                  <span className="text-xl font-bold text-blue-600">1</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Upload Your Documentation</h3>
+                  <p className="text-gray-600">
+                    Take photos of your completed renovations, upload builder invoices, contracts, and receipts. 
+                    Our AI instantly analyses and extracts key details like costs, dates, and work descriptions.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+                  <span className="text-xl font-bold text-red-600">2</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">AI Document Verification</h3>
+                  <p className="text-gray-600">
+                    Our advanced AI checks invoice authenticity, validates building company details, cross-references 
+                    costs with market rates, and flags any inconsistencies to prevent fake documentation.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                  <span className="text-xl font-bold text-blue-600">3</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Builder Confirmation</h3>
+                  <p className="text-gray-600">
+                    Your builder receives a verification request to confirm the work and costs. Two-party 
+                    verification ensures complete authenticity and builds trust with future buyers.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                  <span className="text-xl font-bold text-green-600">4</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Instant Value Increase</h3>
+                  <p className="text-gray-600">
+                    Verified improvements automatically update your property valuation. See real-time impact 
+                    on your property value and get better offers when you sell.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Benefits Grid */}
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="border-2 border-blue-100 bg-gradient-to-br from-blue-50 to-white">
+              <CardHeader>
+                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                  <ShieldCheck className="w-6 h-6 text-blue-600" />
+                </div>
+                <CardTitle>Verified Authenticity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  AI verification + builder confirmation = bulletproof documentation that buyers trust completely.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-red-100 bg-gradient-to-br from-red-50 to-white">
+              <CardHeader>
+                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4">
+                  <TrendingUp className="w-6 h-6 text-red-600" />
+                </div>
+                <CardTitle>Maximise Selling Price</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Prove every penny spent on improvements. Verified renovations can increase property value by up to 20%.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-green-100 bg-gradient-to-br from-green-50 to-white">
+              <CardHeader>
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                  <FileCheck className="w-6 h-6 text-green-600" />
+                </div>
+                <CardTitle>Complete Transparency</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Track every improvement cost. Share verified records with estate agents and buyers with confidence.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
