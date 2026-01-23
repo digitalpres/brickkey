@@ -326,15 +326,225 @@ const PropertyDetails = () => {
                       trendy boutiques, and the famous Portobello Road Market. The area offers excellent transport links, top-rated schools, 
                       and a perfect blend of urban convenience and residential charm.
                     </p>
-                    <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
-                      <h4 className="font-semibold text-gray-900 mb-2">Area Highlights</h4>
-                      <ul className="space-y-1 text-gray-600">
-                        <li>• Prime West London location</li>
-                        <li>• Excellent schools and amenities</li>
-                        <li>• Strong property value growth</li>
-                        <li>• Low crime rate for central London</li>
-                        <li>• Outstanding transport connections</li>
-                      </ul>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                        <h4 className="font-semibold text-gray-900 mb-2">Area Highlights</h4>
+                        <ul className="space-y-1 text-gray-600 text-sm">
+                          <li>• Prime West London location</li>
+                          <li>• Excellent schools and amenities</li>
+                          <li>• Strong property value growth</li>
+                          <li>• Low crime rate for central London</li>
+                          <li>• Outstanding transport connections</li>
+                        </ul>
+                      </div>
+                      <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-4">
+                        <h4 className="font-semibold text-gray-900 mb-3">Distance to City Centre</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600 text-sm">West End</span>
+                            <span className="font-bold text-purple-600">2.1 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600 text-sm">Oxford Circus</span>
+                            <span className="font-bold text-purple-600">2.3 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600 text-sm">Piccadilly Circus</span>
+                            <span className="font-bold text-purple-600">2.8 mi</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">10-15 mins by tube</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Neighbors */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <span className="flex items-center">
+                        <User className="w-5 h-5 mr-2" />
+                        Neighborhood Community
+                      </span>
+                      <Badge className="bg-green-100 text-green-700 border-0 text-base px-3 py-1">
+                        8.5/10 Rating
+                      </Badge>
+                    </CardTitle>
+                    <CardDescription>Based on 450+ resident reviews</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-3 gap-4 mb-6">
+                      <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                        <div className="text-sm text-gray-600 mb-1">Friendliness</div>
+                        <div className="text-2xl font-bold text-green-600">9.1/10</div>
+                        <div className="text-xs text-gray-600 mt-1">Very Friendly</div>
+                      </div>
+                      <div className="bg-blue-50 rounded-lg p-4 border-2 border-blue-200">
+                        <div className="text-sm text-gray-600 mb-1">Community Spirit</div>
+                        <div className="text-2xl font-bold text-blue-600">8.7/10</div>
+                        <div className="text-xs text-gray-600 mt-1">Strong Community</div>
+                      </div>
+                      <div className="bg-purple-50 rounded-lg p-4 border-2 border-purple-200">
+                        <div className="text-sm text-gray-600 mb-1">Noise Level</div>
+                        <div className="text-2xl font-bold text-purple-600">7.2/10</div>
+                        <div className="text-xs text-gray-600 mt-1">Moderate</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-3">Neighbor Profile</h4>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div className="bg-white border-2 border-gray-200 rounded-lg p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <User className="w-5 h-5 text-blue-600" />
+                              </div>
+                              <h5 className="font-semibold text-gray-900">Demographics</h5>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Young Professionals</span>
+                                <span className="font-semibold">45%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Families</span>
+                                <span className="font-semibold">35%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Retirees</span>
+                                <span className="font-semibold">12%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Students</span>
+                                <span className="font-semibold">8%</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="bg-white border-2 border-gray-200 rounded-lg p-4">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <Home className="w-5 h-5 text-green-600" />
+                              </div>
+                              <h5 className="font-semibold text-gray-900">Lifestyle</h5>
+                            </div>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                <span className="text-gray-600">Pet-friendly area</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                <span className="text-gray-600">Active social scene</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                <span className="text-gray-600">Cultural diversity</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-green-600" />
+                                <span className="text-gray-600">Regular events</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                        <h5 className="font-semibold text-gray-900 mb-2">What Residents Say</h5>
+                        <p className="text-sm text-gray-600 italic">
+                          "Wonderful community with friendly neighbors. Great mix of families and professionals. 
+                          Everyone looks out for each other, and there are regular street events. Perfect balance 
+                          of urban living with a village feel."
+                        </p>
+                        <div className="text-xs text-gray-500 mt-2">- Resident review, March 2024</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Play Areas & Recreation */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Building2 className="w-5 h-5 mr-2" />
+                      Play Areas & Recreation for Families
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { 
+                          name: 'Kensington Memorial Park', 
+                          distance: '0.4 mi', 
+                          features: ['Playground', 'Sports Facilities', 'Picnic Areas'],
+                          rating: '4.6/5'
+                        },
+                        { 
+                          name: 'St Lukes Gardens', 
+                          distance: '0.3 mi', 
+                          features: ['Toddler Play Area', 'Tennis Courts', 'Green Space'],
+                          rating: '4.4/5'
+                        },
+                        { 
+                          name: 'Hyde Park', 
+                          distance: '0.7 mi', 
+                          features: ['Large Playground', 'Boating Lake', 'Cycling Paths'],
+                          rating: '4.8/5'
+                        },
+                        { 
+                          name: 'Holland Park Adventure Playground', 
+                          distance: '0.6 mi', 
+                          features: ['Adventure Play', 'Nature Areas', 'Zip Line'],
+                          rating: '4.7/5'
+                        }
+                      ].map((park, index) => (
+                        <div key={index} className="flex items-start justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50/30 transition-all">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-3 mb-2">
+                              <h4 className="font-semibold text-gray-900">{park.name}</h4>
+                              <Badge className="bg-yellow-100 text-yellow-700 border-0">
+                                ★ {park.rating}
+                              </Badge>
+                            </div>
+                            <div className="flex flex-wrap gap-2 mb-2">
+                              {park.features.map((feature, idx) => (
+                                <span key={idx} className="text-xs bg-green-50 text-green-700 px-2 py-1 rounded border border-green-200">
+                                  {feature}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="flex items-center text-sm text-gray-600">
+                              <MapPin className="w-3 h-3 mr-1" />
+                              {park.distance} away
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-6 bg-green-50 border-2 border-green-200 rounded-lg p-4">
+                      <h5 className="font-semibold text-gray-900 mb-2">Family Facilities</h5>
+                      <div className="grid md:grid-cols-2 gap-3 text-sm">
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600">Indoor Play Centres: 3 within 1 mi</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600">Swimming Pools: 2 within 0.8 mi</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600">Sports Clubs: Multiple options</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600">Kids Activities: Regular programs</span>
+                        </div>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
