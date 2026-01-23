@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, TrendingUp, Home, Calculator, FileCheck, Hammer, FileText, ChevronRight, MapPin, Building2, Sparkles, BarChart3, ArrowUpRight, CheckCircle2, Zap, Database, Brain, LineChart, Shield, Upload, Camera, FileSignature, ShieldCheck, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
