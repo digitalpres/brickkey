@@ -92,8 +92,32 @@ export const featuredProperties = [
     propertyType: "Semi-Detached",
     bedrooms: 5,
     bathrooms: 3,
-    internalImages: [],
-    renovationImages: [],
+    internalImages: [
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80",
+      "https://images.unsplash.com/photo-1600607687644-afdaa39b2370?w=800&q=80",
+      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80",
+      "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80"
+    ],
+    renovationImages: [
+      {
+        id: 1,
+        title: "Master Bedroom - Before",
+        image: "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80",
+        uploadedBy: "Sarah Johnson",
+        date: "2022-05-10",
+        type: "before"
+      },
+      {
+        id: 2,
+        title: "Master Bedroom - After",
+        image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80",
+        uploadedBy: "Sarah Johnson",
+        date: "2022-06-25",
+        type: "after"
+      }
+    ],
     coordinates: {
       lat: 51.5074,
       lng: -0.1827
@@ -110,8 +134,30 @@ export const featuredProperties = [
     propertyType: "Flat",
     bedrooms: 2,
     bathrooms: 1,
-    internalImages: [],
-    renovationImages: [],
+    internalImages: [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80",
+      "https://images.unsplash.com/photo-1600607687644-afdaa39b2370?w=800&q=80",
+      "https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&q=80"
+    ],
+    renovationImages: [
+      {
+        id: 1,
+        title: "Open Plan Kitchen - Before",
+        image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
+        uploadedBy: "Michael Brown",
+        date: "2023-11-05",
+        type: "before"
+      },
+      {
+        id: 2,
+        title: "Open Plan Kitchen - After",
+        image: "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=800&q=80",
+        uploadedBy: "Michael Brown",
+        date: "2023-12-20",
+        type: "after"
+      }
+    ],
     coordinates: {
       lat: 50.8225,
       lng: -0.1372
