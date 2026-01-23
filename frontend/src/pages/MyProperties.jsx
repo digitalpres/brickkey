@@ -120,6 +120,9 @@ const MyProperties = () => {
                     <div className="flex-1">
                       <div className="flex items-start justify-between mb-3">
                         <div>
+                          <div className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded inline-block mb-2">
+                            ID: {property.passportId}
+                          </div>
                           <h3 className="text-2xl font-bold text-gray-900 mb-2">{property.address}</h3>
                           <div className="flex items-center text-gray-600 mb-2">
                             <MapPin className="w-4 h-4 mr-1" />
