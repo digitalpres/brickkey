@@ -121,15 +121,18 @@ const PropertySearch = () => {
                   </div>
                 </div>
                 <CardHeader>
-                  <div className="flex items-start justify-between mb-2">
-                    <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
-                      £{property.estimatedValue.toLocaleString()}
-                    </CardTitle>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded">
+                      ID: {property.passportId}
+                    </div>
                     <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
                       <TrendingUp className="w-3 h-3 mr-1" />
                       +16%
                     </Badge>
                   </div>
+                  <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
+                    £{property.estimatedValue.toLocaleString()}
+                  </CardTitle>
                   <CardDescription className="text-base font-medium text-gray-900 flex items-start">
                     <MapPin className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-gray-500" />
                     {property.address}
