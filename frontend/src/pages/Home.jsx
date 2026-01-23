@@ -52,7 +52,9 @@ const HomePage = () => {
               <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
               <a href="#how-it-works" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">How It Works</a>
               <a href="#pricing" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Pricing</a>
-              <Button variant="outline" className="border-gray-300">Sign In</Button>
+              <Link to="/search">
+                <Button variant="outline" className="border-gray-300">Search Properties</Button>
+              </Link>
               <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
             </div>
           </div>
