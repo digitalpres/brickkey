@@ -39,19 +39,18 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-3">
-              <div className="flex items-center space-x-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-white" />
-                </div>
-                <span className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Brickkey.ai</span>
-              </div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-12 w-auto"
+              />
             </div>
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
               <a href="#how-it-works" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">How It Works</a>
               <a href="#pricing" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Pricing</a>
               <Button variant="outline" className="border-gray-300">Sign In</Button>
-              <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white">Get Started</Button>
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
             </div>
           </div>
         </div>
@@ -60,31 +59,31 @@ const HomePage = () => {
       {/* Hero Section - Modern SaaS Style */}
       <section className="relative pt-32 pb-20 overflow-hidden">
         {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-slate-50 to-red-50" />
         
         {/* Animated Grid Pattern */}
         <div className="absolute inset-0 opacity-30">
           <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235B9BD5' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
           }} />
         </div>
 
         {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-400/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-8">
-              <Badge className="bg-indigo-100 text-indigo-700 border-0 px-4 py-2">
+              <Badge className="bg-blue-100 text-blue-700 border-0 px-4 py-2">
                 <Sparkles className="w-4 h-4 mr-2" />
                 AI-Powered Property Intelligence
               </Badge>
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
                 The Digital Passport
-                <span className="block bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
                   for UK Property
                 </span>
               </h1>
@@ -96,7 +95,7 @@ const HomePage = () => {
 
               {/* Search Bar */}
               <form onSubmit={handleSearch} className="relative">
-                <div className="bg-white rounded-2xl shadow-xl p-2 flex items-center space-x-2 border-2 border-gray-100 hover:border-indigo-200 transition-all">
+                <div className="bg-white rounded-2xl shadow-xl p-2 flex items-center space-x-2 border-2 border-gray-100 hover:border-blue-300 transition-all">
                   <Search className="w-5 h-5 text-gray-400 ml-3" />
                   <Input
                     type="text"
@@ -108,7 +107,7 @@ const HomePage = () => {
                   <Button 
                     type="submit"
                     size="lg" 
-                    className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 rounded-xl"
+                    className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white px-8 rounded-xl shadow-lg"
                   >
                     Search Property
                     <ArrowUpRight className="ml-2 w-5 h-5" />
@@ -148,7 +147,7 @@ const HomePage = () => {
                   </div>
 
                   {/* Valuation Display */}
-                  <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6">
+                  <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-2xl p-6">
                     <div className="text-sm text-gray-600 mb-2">AI Estimated Value</div>
                     <div className="text-4xl font-bold text-gray-900 mb-2">£1,450,000</div>
                     <div className="flex items-center space-x-2 text-green-600">
@@ -161,11 +160,11 @@ const HomePage = () => {
                   <div className="space-y-3">
                     <div className="text-sm font-semibold text-gray-700">Price History</div>
                     <div className="flex items-end space-x-2 h-24">
-                      <div className="flex-1 bg-indigo-200 rounded-t-lg" style={{ height: '40%' }} />
-                      <div className="flex-1 bg-indigo-300 rounded-t-lg" style={{ height: '55%' }} />
-                      <div className="flex-1 bg-indigo-400 rounded-t-lg" style={{ height: '70%' }} />
-                      <div className="flex-1 bg-indigo-500 rounded-t-lg" style={{ height: '85%' }} />
-                      <div className="flex-1 bg-indigo-600 rounded-t-lg" style={{ height: '100%' }} />
+                      <div className="flex-1 bg-blue-200 rounded-t-lg" style={{ height: '40%' }} />
+                      <div className="flex-1 bg-blue-300 rounded-t-lg" style={{ height: '55%' }} />
+                      <div className="flex-1 bg-blue-400 rounded-t-lg" style={{ height: '70%' }} />
+                      <div className="flex-1 bg-blue-500 rounded-t-lg" style={{ height: '85%' }} />
+                      <div className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: '100%' }} />
                     </div>
                     <div className="flex justify-between text-xs text-gray-500">
                       <span>2020</span>
@@ -205,8 +204,8 @@ const HomePage = () => {
 
               <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-purple-600" />
+                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                    <Brain className="w-5 h-5 text-red-600" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-gray-900">AI Analyzed</div>
@@ -223,7 +222,7 @@ const HomePage = () => {
       <section id="features" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <Badge className="mb-4 bg-purple-100 text-purple-700 border-0">
+            <Badge className="mb-4 bg-red-100 text-red-700 border-0">
               Platform Features
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -240,11 +239,11 @@ const HomePage = () => {
               return (
                 <Card 
                   key={feature.id} 
-                  className="border-2 border-gray-100 hover:border-indigo-200 hover:shadow-xl transition-all duration-300 group cursor-pointer bg-gradient-to-br from-white to-gray-50"
+                  className="border-2 border-gray-100 hover:border-blue-300 hover:shadow-xl transition-all duration-300 group cursor-pointer bg-gradient-to-br from-white to-gray-50"
                 >
                   <CardHeader>
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <IconComponent className="w-7 h-7 text-indigo-600" />
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-100 to-red-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <IconComponent className="w-7 h-7 text-blue-600" />
                     </div>
                     <CardTitle className="text-xl">{feature.title}</CardTitle>
                   </CardHeader>
@@ -264,7 +263,7 @@ const HomePage = () => {
       <section id="how-it-works" className="py-24 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <Badge className="mb-4 bg-indigo-100 text-indigo-700 border-0">
+            <Badge className="mb-4 bg-blue-100 text-blue-700 border-0">
               Simple Process
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -278,7 +277,7 @@ const HomePage = () => {
           <div className="grid md:grid-cols-4 gap-8">
             {howItWorks.map((item, index) => (
               <div key={item.step} className="relative text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-2xl font-bold mb-6 shadow-lg">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-red-500 text-white text-2xl font-bold mb-6 shadow-lg">
                   {item.step}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
@@ -288,7 +287,7 @@ const HomePage = () => {
                   {item.description}
                 </p>
                 {index < howItWorks.length - 1 && (
-                  <ArrowUpRight className="hidden md:block absolute top-8 -right-4 w-8 h-8 text-indigo-300 rotate-[30deg]" />
+                  <ArrowUpRight className="hidden md:block absolute top-8 -right-4 w-8 h-8 text-blue-300 rotate-[30deg]" />
                 )}
               </div>
             ))}
@@ -297,7 +296,7 @@ const HomePage = () => {
       </section>
 
       {/* AI Technology Section */}
-      <section className="py-24 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white relative overflow-hidden">
+      <section className="py-24 bg-gradient-to-br from-blue-900 via-slate-900 to-red-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
@@ -378,7 +377,7 @@ const HomePage = () => {
       <section id="pricing" className="py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <Badge className="mb-4 bg-indigo-100 text-indigo-700 border-0">
+            <Badge className="mb-4 bg-blue-100 text-blue-700 border-0">
               Flexible Pricing
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -395,13 +394,13 @@ const HomePage = () => {
                 key={plan.id}
                 className={`relative ${
                   plan.featured 
-                    ? 'border-2 border-indigo-500 shadow-2xl scale-105 bg-white' 
+                    ? 'border-2 border-blue-500 shadow-2xl scale-105 bg-white' 
                     : 'border-2 border-gray-200 bg-white'
                 }`}
               >
                 {plan.featured && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-0 px-4 py-1">
+                    <Badge className="bg-gradient-to-r from-blue-600 to-red-500 text-white border-0 px-4 py-1">
                       Most Popular
                     </Badge>
                   </div>
@@ -420,7 +419,7 @@ const HomePage = () => {
                   <ul className="space-y-3">
                     {plan.features.map((feature, index) => (
                       <li key={index} className="flex items-start">
-                        <CheckCircle2 className="w-5 h-5 text-indigo-600 mr-3 flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0 mt-0.5" />
                         <span className="text-gray-600">{feature}</span>
                       </li>
                     ))}
@@ -430,7 +429,7 @@ const HomePage = () => {
                   <Button 
                     className={`w-full ${
                       plan.featured 
-                        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700' 
+                        ? 'bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 shadow-lg' 
                         : 'bg-gray-900 hover:bg-gray-800'
                     } text-white`}
                     size="lg"
@@ -445,7 +444,7 @@ const HomePage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white relative overflow-hidden">
+      <section className="py-24 bg-gradient-to-r from-blue-600 via-slate-700 to-red-600 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
@@ -460,11 +459,11 @@ const HomePage = () => {
             Join thousands of property professionals, investors, and homeowners using Brickkey
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-indigo-600 hover:bg-gray-100 text-lg px-8 py-6">
+            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6 shadow-xl">
               Get Started Free
               <ArrowUpRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6">
+            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6 shadow-xl">
               Schedule Demo
             </Button>
           </div>
@@ -476,12 +475,11 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="col-span-2">
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-white" />
-                </div>
-                <span className="text-2xl font-bold text-white">Brickkey.ai</span>
-              </div>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-12 w-auto mb-4 brightness-200"
+              />
               <p className="text-gray-400 mb-4 max-w-md">
                 The Digital Passport for UK Property. Comprehensive property intelligence powered by AI.
               </p>
