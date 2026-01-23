@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map, Image as ImageIcon, User } from 'lucide-react';
+import { MapPin, TrendingUp, Bed, Bath, Home, Calendar, FileText, Upload, Camera, FileSignature, ShieldCheck, ArrowLeft, Download, Share2, Ruler, Building, CheckCircle2, XCircle, AlertCircle, Map, Image as ImageIcon, User, GraduationCap, Shield, ShoppingBag, Car, Train, Bus, Ambulance, Phone, ParkingCircle, Coins } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -223,8 +223,9 @@ const PropertyDetails = () => {
           {/* Left Column - Tabs */}
           <div className="lg:col-span-2">
             <Tabs defaultValue="images" className="w-full">
-              <TabsList className="grid w-full grid-cols-5 h-12 bg-white border-2 border-gray-200 rounded-lg">
+              <TabsList className="grid w-full grid-cols-6 h-12 bg-white border-2 border-gray-200 rounded-lg">
                 <TabsTrigger value="images">Images</TabsTrigger>
+                <TabsTrigger value="area">Area Info</TabsTrigger>
                 <TabsTrigger value="renovations">Renovations</TabsTrigger>
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="history">Price History</TabsTrigger>
@@ -308,6 +309,356 @@ const PropertyDetails = () => {
                     </CardContent>
                   </Card>
                 )}
+              </TabsContent>
+
+              <TabsContent value="area" className="mt-6 space-y-6">
+                {/* Area Overview */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <MapPin className="w-5 h-5 mr-2" />
+                      About Notting Hill
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 leading-relaxed mb-4">
+                      Notting Hill is one of London's most prestigious and vibrant neighborhoods, known for its beautiful Victorian townhouses, 
+                      trendy boutiques, and the famous Portobello Road Market. The area offers excellent transport links, top-rated schools, 
+                      and a perfect blend of urban convenience and residential charm.
+                    </p>
+                    <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                      <h4 className="font-semibold text-gray-900 mb-2">Area Highlights</h4>
+                      <ul className="space-y-1 text-gray-600">
+                        <li>• Prime West London location</li>
+                        <li>• Excellent schools and amenities</li>
+                        <li>• Strong property value growth</li>
+                        <li>• Low crime rate for central London</li>
+                        <li>• Outstanding transport connections</li>
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Crime & Safety */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center justify-between">
+                      <span className="flex items-center">
+                        <Shield className="w-5 h-5 mr-2" />
+                        Crime & Safety
+                      </span>
+                      <Badge className="bg-green-100 text-green-700 border-0">
+                        Below Average Crime
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                        <div className="text-sm text-gray-600 mb-1">Overall Crime</div>
+                        <div className="text-2xl font-bold text-green-600">Low</div>
+                        <div className="text-xs text-gray-600 mt-1">15% below London avg</div>
+                      </div>
+                      <div className="bg-blue-50 rounded-lg p-4 border-2 border-blue-200">
+                        <div className="text-sm text-gray-600 mb-1">Burglary Rate</div>
+                        <div className="text-2xl font-bold text-blue-600">Very Low</div>
+                        <div className="text-xs text-gray-600 mt-1">22% below London avg</div>
+                      </div>
+                      <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                        <div className="text-sm text-gray-600 mb-1">Safety Rating</div>
+                        <div className="text-2xl font-bold text-green-600">8.2/10</div>
+                        <div className="text-xs text-gray-600 mt-1">Based on 1,240 reviews</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Schools */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <GraduationCap className="w-5 h-5 mr-2" />
+                      Nearby Schools
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { name: 'Fox Primary School', type: 'Primary', rating: 'Outstanding', distance: '0.3 miles', ofsted: 'Outstanding' },
+                      { name: 'Kensington Aldridge Academy', type: 'Secondary', rating: 'Good', distance: '0.8 miles', ofsted: 'Good' },
+                      { name: 'The Portobello School', type: 'Secondary', rating: 'Outstanding', distance: '0.5 miles', ofsted: 'Outstanding' }
+                    ].map((school, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-lg hover:border-blue-300 transition-all">
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-gray-900">{school.name}</h4>
+                          <div className="flex items-center space-x-4 text-sm text-gray-600 mt-1">
+                            <span>{school.type}</span>
+                            <span>•</span>
+                            <span className="flex items-center">
+                              <MapPin className="w-3 h-3 mr-1" />
+                              {school.distance}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <Badge className={`${school.ofsted === 'Outstanding' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'} border-0`}>
+                            {school.ofsted}
+                          </Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Transport */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Train className="w-5 h-5 mr-2" />
+                      Transport & Connectivity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                              <Train className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                              <div className="font-semibold text-gray-900">Notting Hill Gate</div>
+                              <div className="text-sm text-gray-600">Underground</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-gray-900">0.4 mi</div>
+                            <div className="text-xs text-gray-600">5 min walk</div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                              <Bus className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                              <div className="font-semibold text-gray-900">Pembridge Road</div>
+                              <div className="text-sm text-gray-600">Bus Stop (7 routes)</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-gray-900">0.1 mi</div>
+                            <div className="text-xs text-gray-600">2 min walk</div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                              <Train className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                              <div className="font-semibold text-gray-900">Paddington Station</div>
+                              <div className="text-sm text-gray-600">National Rail</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-gray-900">1.2 mi</div>
+                            <div className="text-xs text-gray-600">15 min bus</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="bg-gray-50 rounded-lg p-4 border-2 border-gray-200">
+                          <h4 className="font-semibold text-gray-900 mb-3">Journey Times</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Central London</span>
+                              <span className="font-semibold">10 mins</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Heathrow Airport</span>
+                              <span className="font-semibold">35 mins</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">City of London</span>
+                              <span className="font-semibold">25 mins</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Canary Wharf</span>
+                              <span className="font-semibold">35 mins</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Local Amenities */}
+                <Card className="border-2 border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <ShoppingBag className="w-5 h-5 mr-2" />
+                      Local Amenities & Services
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-3">Shopping & Dining</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Portobello Market</span>
+                            <span className="font-semibold">0.3 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Waitrose Supermarket</span>
+                            <span className="font-semibold">0.2 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Restaurants & Cafes</span>
+                            <span className="font-semibold">50+ nearby</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-3">Healthcare</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200">
+                            <div className="flex items-center space-x-2">
+                              <Ambulance className="w-5 h-5 text-red-600" />
+                              <span className="text-sm font-semibold text-gray-900">St Mary's Hospital</span>
+                            </div>
+                            <span className="text-sm font-bold">1.5 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">NHS GP Surgery</span>
+                            <span className="font-semibold">0.4 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Pharmacies</span>
+                            <span className="font-semibold">3 within 0.5 mi</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-3">Local Services</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <div className="flex items-center space-x-2">
+                              <Phone className="w-5 h-5 text-yellow-600" />
+                              <span className="text-sm font-semibold text-gray-900">Taxi Services</span>
+                            </div>
+                            <span className="text-sm font-bold">24/7 Available</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Post Office</span>
+                            <span className="font-semibold">0.3 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Libraries</span>
+                            <span className="font-semibold">0.6 mi</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <h4 className="font-semibold text-gray-900 mb-3">Recreation</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Hyde Park</span>
+                            <span className="font-semibold">0.7 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Gyms & Fitness</span>
+                            <span className="font-semibold">5 within 1 mi</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Cinemas</span>
+                            <span className="font-semibold">0.9 mi</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Parking & Management */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center">
+                        <Car className="w-5 h-5 mr-2" />
+                        Parking
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                          <div className="flex items-center space-x-3 mb-3">
+                            <ParkingCircle className="w-6 h-6 text-blue-600" />
+                            <h4 className="font-semibold text-gray-900">On-Street Parking</h4>
+                          </div>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Type</span>
+                              <span className="font-semibold">Resident Permit Required</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Annual Permit</span>
+                              <span className="font-semibold">£180/year</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Visitor Parking</span>
+                              <span className="font-semibold">Available</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          Property includes off-street parking space at the rear
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="flex items-center">
+                        <Coins className="w-5 h-5 mr-2" />
+                        Service Charges
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-4">
+                          <div className="space-y-3">
+                            <div>
+                              <div className="text-sm text-gray-600 mb-1">Management Fees</div>
+                              <div className="text-2xl font-bold text-gray-900">N/A</div>
+                              <div className="text-xs text-gray-600 mt-1">Freehold - No service charge</div>
+                            </div>
+                            <div className="pt-3 border-t border-gray-300">
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Council Tax Band</span>
+                                  <span className="font-semibold">F</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Annual Council Tax</span>
+                                  <span className="font-semibold">£2,898</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
               </TabsContent>
 
               <TabsContent value="renovations" className="mt-6">
