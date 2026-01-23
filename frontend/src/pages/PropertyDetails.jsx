@@ -959,41 +959,255 @@ const PropertyDetails = () => {
                 <Card className="border-2 border-gray-200">
                   <CardHeader>
                     <CardTitle>Property Overview</CardTitle>
+                    <CardDescription>Comprehensive property details and specifications</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-6">
+                  <CardContent className="space-y-8">
+                    {/* Full Description */}
                     <div>
-                      <h3 className="font-semibold text-gray-900 mb-3">Description</h3>
-                      <p className="text-gray-600 leading-relaxed">
-                        Beautiful {property.propertyType.toLowerCase()} in prime Notting Hill location. Recently renovated with modern amenities, 
-                        high ceilings, period features, and excellent transport links. The property benefits from a private garden and off-street parking.
-                      </p>
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-3">Key Features</h3>
-                        <ul className="space-y-2 text-gray-600">
-                          <li>• Modern fitted kitchen</li>
-                          <li>• Off-street parking</li>
-                          <li>• Private garden</li>
-                          <li>• Period features</li>
-                          <li>• Recently renovated</li>
-                        </ul>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+                        <FileText className="w-5 h-5 mr-2 text-blue-600" />
+                        Full Description
+                      </h3>
+                      <div className="space-y-3 text-gray-600 leading-relaxed">
+                        <p>
+                          This stunning {property.propertyType.toLowerCase()} offers exceptional living space across multiple levels, 
+                          combining period charm with contemporary updates. The property has been thoughtfully renovated to maintain 
+                          its character while incorporating modern amenities throughout.
+                        </p>
+                        <p>
+                          The accommodation comprises a spacious entrance hallway, elegant reception room with original features, 
+                          modern fitted kitchen/dining room with integrated appliances, {property.bedrooms} well-proportioned bedrooms, 
+                          and {property.bathrooms} luxury bathrooms. The property benefits from abundant natural light, high ceilings, 
+                          and beautiful decorative cornicing.
+                        </p>
+                        <p>
+                          Additional features include a private rear garden, off-street parking, gas central heating, double glazing 
+                          throughout, and excellent storage solutions. The property is offered in excellent condition and is ready 
+                          for immediate occupation.
+                        </p>
                       </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-3">Property Details</h3>
-                        <div className="space-y-2 text-gray-600">
-                          <div className="flex justify-between">
-                            <span>Property Type:</span>
-                            <span className="font-medium text-gray-900">{property.propertyType}</span>
+                    </div>
+
+                    {/* Key Features Grid */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <CheckCircle2 className="w-5 h-5 mr-2 text-green-600" />
+                        Key Features & Highlights
+                      </h3>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4">
+                          <h4 className="font-semibold text-gray-900 mb-3">Interior Features</h4>
+                          <ul className="space-y-2 text-gray-600">
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>Modern fitted kitchen with integrated appliances</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>Gas central heating system</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>Double glazed windows throughout</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>High ceilings with period features</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>Original wooden flooring</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-blue-600 flex-shrink-0" />
+                              <span>Fitted wardrobes in bedrooms</span>
+                            </li>
+                          </ul>
+                        </div>
+
+                        <div className="bg-green-50 border-2 border-green-200 rounded-lg p-4">
+                          <h4 className="font-semibold text-gray-900 mb-3">Exterior Features</h4>
+                          <ul className="space-y-2 text-gray-600">
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>Private rear garden (approx 40ft)</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>Off-street parking space</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>South-facing aspect</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>Period Victorian façade</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>Patio area for outdoor dining</span>
+                            </li>
+                            <li className="flex items-start">
+                              <CheckCircle2 className="w-4 h-4 mr-2 mt-0.5 text-green-600 flex-shrink-0" />
+                              <span>Secure gated access</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Property Specifications */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <Ruler className="w-5 h-5 mr-2 text-purple-600" />
+                        Property Specifications
+                      </h3>
+                      <div className="grid md:grid-cols-3 gap-6">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Property Type</span>
+                            <span className="font-semibold text-gray-900">{property.propertyType}</span>
                           </div>
-                          <div className="flex justify-between">
-                            <span>Tenure:</span>
-                            <span className="font-medium text-gray-900">Freehold</span>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Bedrooms</span>
+                            <span className="font-semibold text-gray-900">{property.bedrooms}</span>
                           </div>
-                          <div className="flex justify-between">
-                            <span>Council Tax:</span>
-                            <span className="font-medium text-gray-900">Band F</span>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Bathrooms</span>
+                            <span className="font-semibold text-gray-900">{property.bathrooms}</span>
                           </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Reception Rooms</span>
+                            <span className="font-semibold text-gray-900">2</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Total Area</span>
+                            <span className="font-semibold text-gray-900">2,150 sq ft</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Year Built</span>
+                            <span className="font-semibold text-gray-900">1890</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Tenure</span>
+                            <span className="font-semibold text-gray-900">Freehold</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Council Tax</span>
+                            <span className="font-semibold text-gray-900">Band F</span>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">EPC Rating</span>
+                            <span className="font-semibold text-green-600">C (72)</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Heating</span>
+                            <span className="font-semibold text-gray-900">Gas Central</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Parking</span>
+                            <span className="font-semibold text-gray-900">Off-Street</span>
+                          </div>
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <span className="text-gray-600">Garden</span>
+                            <span className="font-semibold text-gray-900">Yes (40ft)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Transaction History */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <TrendingUp className="w-5 h-5 mr-2 text-red-600" />
+                        Transaction History
+                      </h3>
+                      <div className="bg-red-50 border-2 border-red-200 rounded-lg p-6">
+                        <div className="grid md:grid-cols-3 gap-6">
+                          <div>
+                            <div className="text-sm text-gray-600 mb-2">Last Sold Date</div>
+                            <div className="text-xl font-bold text-gray-900">{new Date(property.lastSoldDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+                          </div>
+                          <div>
+                            <div className="text-sm text-gray-600 mb-2">Last Sold Price</div>
+                            <div className="text-xl font-bold text-gray-900">£{property.lastSoldPrice.toLocaleString()}</div>
+                          </div>
+                          <div>
+                            <div className="text-sm text-gray-600 mb-2">Price Change</div>
+                            <div className="text-xl font-bold text-green-600">+£{(property.estimatedValue - property.lastSoldPrice).toLocaleString()}</div>
+                            <div className="text-sm text-gray-600 mt-1">
+                              +{(((property.estimatedValue - property.lastSoldPrice) / property.lastSoldPrice) * 100).toFixed(1)}% increase
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Room Dimensions */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <Home className="w-5 h-5 mr-2 text-blue-600" />
+                        Room Dimensions
+                      </h3>
+                      <div className="space-y-3">
+                        {[
+                          { room: 'Reception Room 1', size: '18\'6" x 14\'2" (5.64m x 4.32m)' },
+                          { room: 'Reception Room 2', size: '16\'4" x 12\'8" (4.98m x 3.86m)' },
+                          { room: 'Kitchen/Dining Room', size: '20\'3" x 11\'9" (6.17m x 3.58m)' },
+                          { room: 'Master Bedroom', size: '16\'2" x 13\'5" (4.93m x 4.09m)' },
+                          { room: 'Bedroom 2', size: '14\'8" x 11\'3" (4.47m x 3.43m)' },
+                          { room: 'Bedroom 3', size: '12\'6" x 10\'4" (3.81m x 3.15m)' },
+                          { room: 'Bedroom 4', size: '11\'2" x 9\'8" (3.40m x 2.95m)' },
+                          { room: 'Bathroom 1', size: '10\'3" x 7\'6" (3.12m x 2.29m)' },
+                          { room: 'Bathroom 2', size: '8\'4" x 6\'9" (2.54m x 2.06m)' }
+                        ].map((room, index) => (
+                          <div key={index} className="flex justify-between items-center p-3 bg-white border-2 border-gray-200 rounded-lg hover:border-blue-300 transition-all">
+                            <span className="font-semibold text-gray-900">{room.room}</span>
+                            <span className="text-gray-600 font-mono text-sm">{room.size}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Additional Information */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                        <AlertCircle className="w-5 h-5 mr-2 text-yellow-600" />
+                        Additional Information
+                      </h3>
+                      <div className="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-6">
+                        <div className="space-y-4 text-gray-700">
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Local Authority:</span>
+                            <span>Royal Borough of Kensington and Chelsea</span>
+                          </p>
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Council Tax Band:</span>
+                            <span>F - £2,898 per annum (2024/25)</span>
+                          </p>
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Water/Sewerage:</span>
+                            <span>Thames Water - Approx £850 per annum</span>
+                          </p>
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Utilities:</span>
+                            <span>Mains gas, electricity, and water connected</span>
+                          </p>
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Broadband:</span>
+                            <span>Fibre available - Up to 1Gbps speeds</span>
+                          </p>
+                          <p className="flex items-start">
+                            <span className="font-semibold mr-2 min-w-[140px]">Viewing:</span>
+                            <span>Strictly by appointment through Brickkey</span>
+                          </p>
                         </div>
                       </div>
                     </div>
