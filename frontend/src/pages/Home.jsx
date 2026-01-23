@@ -45,7 +45,7 @@ const HomePage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
                 alt="Brickkey Logo" 
-                className="h-12 w-auto"
+                className="h-16 w-auto"
               />
             </div>
             <div className="hidden md:flex items-center space-x-8">
@@ -59,21 +59,36 @@ const HomePage = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Modern SaaS Style */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-slate-50 to-red-50" />
+      {/* Hero Section - Modern SaaS Style with Video */}
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-screen flex items-center">
+        {/* Video Background */}
+        <div className="absolute inset-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-40"
+            poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
+          >
+            <source src="https://cdn.coverr.co/videos/coverr-modern-residential-building-5012/1080p.mp4" type="video/mp4" />
+            <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236a2c4b8f29f1c3b4d9e7e9e6e8f6d0e8f6e8f6&profile_id=165" type="video/mp4" />
+          </video>
+          
+          {/* Video Overlay Gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/95 via-blue-50/90 to-red-50/90" />
+        </div>
         
         {/* Animated Grid Pattern */}
-        <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235B9BD5' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
           }} />
         </div>
 
         {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-400/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -659,7 +674,7 @@ const HomePage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
                 alt="Brickkey Logo" 
-                className="h-12 w-auto mb-4 brightness-200"
+                className="h-14 w-auto mb-4 brightness-200"
               />
               <p className="text-gray-400 mb-4 max-w-md">
                 The Digital Passport for UK Property. Comprehensive property intelligence powered by AI.
