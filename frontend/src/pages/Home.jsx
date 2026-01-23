@@ -418,9 +418,9 @@ const HomePage = () => {
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="py-16 bg-white">
+      <section id="features" className="py-8 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center mb-10">
             <Badge className="mb-4 bg-red-100 text-red-700 border-0 text-base px-4 py-2">
               Platform Features
             </Badge>
