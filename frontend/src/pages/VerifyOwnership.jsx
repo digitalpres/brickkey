@@ -569,7 +569,7 @@ const VerifyOwnership = () => {
                           <User className="w-5 h-5 text-blue-600" />
                           <span className="text-sm font-medium text-blue-800">Owner</span>
                         </div>
-                        <p className="text-xs text-blue-700 mt-1">{user?.fullName || user?.email}</p>
+                        <p className="text-xs text-blue-700 mt-1">{demoMode ? 'John Smith' : (user?.fullName || user?.email)}</p>
                       </div>
                     </div>
 
