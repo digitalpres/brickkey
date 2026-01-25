@@ -1,15 +1,74 @@
-import React from 'react';
-import { Plus, Home, TrendingUp, MapPin, Upload, FileCheck, Camera, LogOut, User } from 'lucide-react';
+import React, { useState } from 'react';
+import { 
+  Plus, Home, TrendingUp, MapPin, Upload, FileCheck, Camera, LogOut, User,
+  FolderOpen, Hammer, Receipt, Brain, FileText, Image, Settings, Bell,
+  ChevronRight, Calendar, Clock, CheckCircle2, AlertCircle, Eye, Download,
+  PoundSterling, BarChart3, Lightbulb, ArrowUpRight, ArrowDownRight, X,
+  Filter, Search, MoreVertical, Edit, Trash2, Building2
+} from 'lucide-react';
 import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Link, useNavigate } from 'react-router-dom';
 import { featuredProperties } from '../mock';
 import { useAuth } from '../context/AuthContext';
 
+// Mock data for different sections
+const mockProjects = [
+  { id: 1, name: 'Kitchen Renovation', property: '42 Primrose Hill', status: 'in_progress', progress: 65, budget: 45000, spent: 32000, startDate: '2024-01-15', builder: 'Smith Construction Ltd' },
+  { id: 2, name: 'Bathroom Refurbishment', property: '42 Primrose Hill', status: 'completed', progress: 100, budget: 12000, spent: 11500, startDate: '2023-09-01', builder: 'Premier Bathrooms' },
+  { id: 3, name: 'Loft Conversion', property: '18 Kensington Gardens', status: 'planning', progress: 15, budget: 68000, spent: 5000, startDate: '2024-03-01', builder: 'TBD' },
+];
+
+const mockInvoices = [
+  { id: 1, vendor: 'Smith Construction Ltd', description: 'Kitchen units installation', amount: 8500, date: '2024-01-20', status: 'paid', project: 'Kitchen Renovation' },
+  { id: 2, vendor: 'Premier Electrics', description: 'Electrical rewiring', amount: 3200, date: '2024-01-25', status: 'paid', project: 'Kitchen Renovation' },
+  { id: 3, vendor: 'PlumbRight Services', description: 'Plumbing work', amount: 2800, date: '2024-02-01', status: 'pending', project: 'Kitchen Renovation' },
+  { id: 4, vendor: 'Tile Masters', description: 'Floor tiling', amount: 4500, date: '2024-02-10', status: 'pending', project: 'Kitchen Renovation' },
+  { id: 5, vendor: 'Premier Bathrooms', description: 'Full bathroom suite', amount: 6500, date: '2023-09-15', status: 'paid', project: 'Bathroom Refurbishment' },
+];
+
+const mockInsights = [
+  { id: 1, type: 'value_increase', title: 'Property Value Up', description: 'Your kitchen renovation has increased estimated value by £35,000', impact: '+£35,000', trend: 'up' },
+  { id: 2, type: 'market_trend', title: 'Market Hot in NW3', description: 'Properties in your area selling 15% above asking price', impact: '+15%', trend: 'up' },
+  { id: 3, type: 'recommendation', title: 'Loft Conversion ROI', description: 'Adding a loft conversion could increase value by £80-120k', impact: 'High ROI', trend: 'up' },
+  { id: 4, type: 'alert', title: 'EPC Rating', description: 'Improving EPC from D to C could add £8,000 to value', impact: '+£8,000', trend: 'up' },
+];
+
+const mockDocuments = [
+  { id: 1, name: 'Land Registry Title - 42 Primrose Hill', type: 'ownership', date: '2023-08-15', size: '1.2 MB' },
+  { id: 2, name: 'EPC Certificate', type: 'certificate', date: '2023-10-12', size: '0.8 MB' },
+  { id: 3, name: 'Planning Permission - Extension', type: 'planning', date: '2024-01-05', size: '2.4 MB' },
+  { id: 4, name: 'Building Regulations Approval', type: 'certificate', date: '2024-01-20', size: '1.5 MB' },
+  { id: 5, name: 'Kitchen Invoice - Smith Construction', type: 'invoice', date: '2024-01-20', size: '0.3 MB' },
+];
+
+const mockImages = [
+  { id: 1, name: 'Kitchen Before', category: 'before', date: '2024-01-10', url: 'https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=400&h=300&fit=crop' },
+  { id: 2, name: 'Kitchen After', category: 'after', date: '2024-02-15', url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=300&fit=crop' },
+  { id: 3, name: 'Bathroom Before', category: 'before', date: '2023-09-01', url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop' },
+  { id: 4, name: 'Bathroom After', category: 'after', date: '2023-09-20', url: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop' },
+  { id: 5, name: 'Front Exterior', category: 'exterior', date: '2024-01-01', url: 'https://images.unsplash.com/photo-1764416166529-99edb0e405a6?w=400&h=300&fit=crop' },
+  { id: 6, name: 'Living Room', category: 'interior', date: '2024-01-01', url: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&h=300&fit=crop' },
+];
+
+const sidebarItems = [
+  { id: 'properties', label: 'My Properties', icon: Home },
+  { id: 'projects', label: 'Projects', icon: Hammer },
+  { id: 'costings', label: 'Costings & Invoices', icon: Receipt },
+  { id: 'insights', label: 'AI Insights', icon: Brain },
+  { id: 'documents', label: 'Documents', icon: FileText },
+  { id: 'images', label: 'Images & Gallery', icon: Image },
+  { id: 'activity', label: 'Activity Log', icon: Clock },
+  { id: 'settings', label: 'Settings', icon: Settings },
+];
+
 const MyProperties = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('properties');
+  const [selectedProperty, setSelectedProperty] = useState(featuredProperties[0]);
 
   const handleLogout = () => {
     logout();
@@ -44,198 +103,702 @@ const MyProperties = () => {
     agent: 'Estate Agent'
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <Link to="/" className="flex items-center space-x-3">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
-                alt="Brickkey Logo" 
-                className="h-12 w-auto"
-              />
-            </Link>
-            <nav className="hidden md:flex items-center space-x-8">
-              <Link to="/search" className="text-gray-700 hover:text-gray-900">Search</Link>
-              <Link to="/my-properties" className="text-blue-600 font-semibold">My Properties</Link>
-              <Link to="/" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-              <div className="flex items-center space-x-3">
-                <div className="flex items-center space-x-2 text-sm">
-                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                    <User className="w-4 h-4 text-blue-600" />
-                  </div>
-                  <span className="text-gray-700">{user?.fullName || user?.email}</span>
-                </div>
-                <Button size="sm" variant="outline" onClick={handleLogout}>
-                  <LogOut className="w-4 h-4 mr-1" />
-                  Logout
-                </Button>
-              </div>
-            </nav>
-          </div>
-        </div>
-      </header>
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'completed': return 'bg-green-100 text-green-700';
+      case 'in_progress': return 'bg-blue-100 text-blue-700';
+      case 'planning': return 'bg-amber-100 text-amber-700';
+      case 'paid': return 'bg-green-100 text-green-700';
+      case 'pending': return 'bg-amber-100 text-amber-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
 
-      {/* User Info Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-red-500 text-white py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                <User className="w-6 h-6" />
-              </div>
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'properties':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
               <div>
-                <p className="font-semibold">{user?.fullName || 'Welcome'}</p>
-                <p className="text-sm text-white/80">{userTypeLabels[user?.userType] || user?.userType} {user?.companyName && `• ${user.companyName}`}</p>
+                <h2 className="text-2xl font-bold text-gray-900">My Properties</h2>
+                <p className="text-gray-600">Manage your property portfolio</p>
               </div>
-            </div>
-            <Badge className="bg-white/20 text-white border-0">
-              {user?.email}
-            </Badge>
-          </div>
-        </div>
-      </div>
-
-      {/* Page Header */}
-      <div className="bg-white border-b border-gray-200 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">My Properties</h1>
-              <p className="text-xl text-gray-600">Manage and track your property portfolio</p>
-            </div>
-            <div className="flex space-x-3">
-              <Link to="/verify-ownership">
-                <Button size="lg" variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50">
-                  <FileCheck className="w-5 h-5 mr-2" />
-                  Verify Ownership
+              <div className="flex space-x-3">
+                <Link to="/verify-ownership">
+                  <Button variant="outline">
+                    <FileCheck className="w-4 h-4 mr-2" />
+                    Verify Ownership
+                  </Button>
+                </Link>
+                <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Property
                 </Button>
-              </Link>
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-                <Plus className="w-5 h-5 mr-2" />
-                Add Property
-              </Button>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Stats Overview */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-4 gap-6 mb-12">
-          <Card className="border-2 border-gray-200">
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-sm text-gray-600 mb-1">Total Properties</div>
-                  <div className="text-3xl font-bold text-gray-900">3</div>
-                </div>
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <Home className="w-6 h-6 text-blue-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-2 border-gray-200">
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-sm text-gray-600 mb-1">Total Value</div>
-                  <div className="text-3xl font-bold text-gray-900">£4.2M</div>
-                </div>
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-green-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-2 border-gray-200">
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-sm text-gray-600 mb-1">Renovations</div>
-                  <div className="text-3xl font-bold text-gray-900">8</div>
-                </div>
-                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-                  <Upload className="w-6 h-6 text-red-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          <Card className="border-2 border-gray-200">
-            <CardContent className="pt-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-sm text-gray-600 mb-1">Verified Docs</div>
-                  <div className="text-3xl font-bold text-gray-900">24</div>
-                </div>
-                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                  <FileCheck className="w-6 h-6 text-purple-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Properties List */}
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">Your Properties</h2>
-          
-          {featuredProperties.map((property) => (
-            <Link to={`/property/${property.id}`} key={property.id}>
-              <Card className="border-2 border-gray-200 hover:border-blue-400 hover:shadow-xl transition-all duration-300 cursor-pointer">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-6">
-                    <img 
-                      src={property.image} 
-                      alt={property.address}
-                      className="w-48 h-32 object-cover rounded-xl"
-                    />
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-3">
-                        <div>
-                          <div className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded inline-block mb-2">
-                            ID: {property.passportId}
-                          </div>
-                          <h3 className="text-2xl font-bold text-gray-900 mb-2">{property.address}</h3>
-                          <div className="flex items-center text-gray-600 mb-2">
-                            <MapPin className="w-4 h-4 mr-1" />
-                            <span>{property.propertyType}</span>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-sm text-gray-600 mb-1">Current Value</div>
-                          <div className="text-3xl font-bold text-gray-900">£{property.estimatedValue.toLocaleString()}</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                        <div className="flex items-center space-x-6">
-                          <div className="flex items-center space-x-2 text-gray-600">
-                            <Camera className="w-5 h-5" />
-                            <span>12 photos</span>
-                          </div>
-                          <div className="flex items-center space-x-2 text-gray-600">
-                            <FileCheck className="w-5 h-5" />
-                            <span>5 documents</span>
-                          </div>
-                          <Badge className="bg-green-100 text-green-700 border-0">
-                            <TrendingUp className="w-4 h-4 mr-1" />
-                            +16% value
-                          </Badge>
-                        </div>
-                        <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-                          View Details
-                        </Button>
-                      </div>
+            {/* Stats Cards */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-600">Total Properties</p>
+                      <p className="text-2xl font-bold">3</p>
+                    </div>
+                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Home className="w-5 h-5 text-blue-600" />
                     </div>
                   </div>
                 </CardContent>
               </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-600">Total Value</p>
+                      <p className="text-2xl font-bold">£4.32M</p>
+                    </div>
+                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                      <PoundSterling className="w-5 h-5 text-green-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-600">Value Change</p>
+                      <p className="text-2xl font-bold text-green-600">+£285K</p>
+                    </div>
+                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-green-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-600">Active Projects</p>
+                      <p className="text-2xl font-bold">2</p>
+                    </div>
+                    <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                      <Hammer className="w-5 h-5 text-amber-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Property Cards */}
+            <div className="grid gap-4">
+              {featuredProperties.map((property) => (
+                <Card 
+                  key={property.id} 
+                  className={`cursor-pointer transition-all hover:shadow-lg ${selectedProperty?.id === property.id ? 'ring-2 ring-blue-500' : ''}`}
+                  onClick={() => setSelectedProperty(property)}
+                >
+                  <CardContent className="p-4">
+                    <div className="flex items-center space-x-4">
+                      <img 
+                        src={property.image} 
+                        alt={property.address}
+                        className="w-32 h-24 object-cover rounded-lg"
+                      />
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between">
+                          <h3 className="font-semibold text-lg">{property.address}</h3>
+                          <Badge className="bg-green-100 text-green-700 border-0">Verified</Badge>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">{property.propertyType} • {property.bedrooms} beds • {property.bathrooms} baths</p>
+                        <div className="flex items-center space-x-6 mt-3">
+                          <div>
+                            <p className="text-xs text-gray-500">Estimated Value</p>
+                            <p className="font-semibold text-lg">£{(property.estimatedValue / 1000).toFixed(0)}K</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500">Last Sold</p>
+                            <p className="font-medium">£{(property.lastSoldPrice / 1000).toFixed(0)}K</p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500">Passport ID</p>
+                            <p className="font-mono text-sm text-blue-600">{property.passportId}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex flex-col space-y-2">
+                        <Link to={`/property/${property.id}`}>
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-4 h-4 mr-1" />
+                            View
+                          </Button>
+                        </Link>
+                        <Button variant="outline" size="sm">
+                          <Edit className="w-4 h-4 mr-1" />
+                          Edit
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'projects':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Projects</h2>
+                <p className="text-gray-600">Manage renovation and improvement projects</p>
+              </div>
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                New Project
+              </Button>
+            </div>
+
+            {/* Project Cards */}
+            <div className="space-y-4">
+              {mockProjects.map((project) => (
+                <Card key={project.id} className="hover:shadow-lg transition-all">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3">
+                          <h3 className="font-semibold text-lg">{project.name}</h3>
+                          <Badge className={getStatusColor(project.status)}>
+                            {project.status.replace('_', ' ').toUpperCase()}
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-gray-600 mt-1">
+                          <MapPin className="w-4 h-4 inline mr-1" />
+                          {project.property}
+                        </p>
+                        <p className="text-sm text-gray-500 mt-1">
+                          <Building2 className="w-4 h-4 inline mr-1" />
+                          {project.builder}
+                        </p>
+                      </div>
+                      <Button variant="ghost" size="sm">
+                        <MoreVertical className="w-4 h-4" />
+                      </Button>
+                    </div>
+
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between text-sm mb-2">
+                        <span className="text-gray-600">Progress</span>
+                        <span className="font-medium">{project.progress}%</span>
+                      </div>
+                      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full rounded-full ${project.progress === 100 ? 'bg-green-500' : 'bg-blue-500'}`}
+                          style={{ width: `${project.progress}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-3 gap-4">
+                      <div className="bg-gray-50 rounded-lg p-3">
+                        <p className="text-xs text-gray-500">Budget</p>
+                        <p className="font-semibold">£{project.budget.toLocaleString()}</p>
+                      </div>
+                      <div className="bg-gray-50 rounded-lg p-3">
+                        <p className="text-xs text-gray-500">Spent</p>
+                        <p className="font-semibold">£{project.spent.toLocaleString()}</p>
+                      </div>
+                      <div className="bg-gray-50 rounded-lg p-3">
+                        <p className="text-xs text-gray-500">Remaining</p>
+                        <p className="font-semibold text-green-600">£{(project.budget - project.spent).toLocaleString()}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'costings':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Costings & Invoices</h2>
+                <p className="text-gray-600">Track all renovation expenses and invoices</p>
+              </div>
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                Add Invoice
+              </Button>
+            </div>
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Total Spent</p>
+                  <p className="text-2xl font-bold">£25,500</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Pending</p>
+                  <p className="text-2xl font-bold text-amber-600">£7,300</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">This Month</p>
+                  <p className="text-2xl font-bold">£4,500</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Invoices</p>
+                  <p className="text-2xl font-bold">{mockInvoices.length}</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Invoices Table */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg">Recent Invoices</CardTitle>
+                  <div className="flex items-center space-x-2">
+                    <div className="relative">
+                      <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                      <Input placeholder="Search invoices..." className="pl-9 w-64" />
+                    </div>
+                    <Button variant="outline" size="sm">
+                      <Filter className="w-4 h-4 mr-1" />
+                      Filter
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockInvoices.map((invoice) => (
+                    <div key={invoice.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                          <Receipt className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium">{invoice.vendor}</p>
+                          <p className="text-sm text-gray-600">{invoice.description}</p>
+                          <p className="text-xs text-gray-500">{invoice.project}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-6">
+                        <div className="text-right">
+                          <p className="font-semibold">£{invoice.amount.toLocaleString()}</p>
+                          <p className="text-xs text-gray-500">{invoice.date}</p>
+                        </div>
+                        <Badge className={getStatusColor(invoice.status)}>
+                          {invoice.status.toUpperCase()}
+                        </Badge>
+                        <div className="flex space-x-1">
+                          <Button variant="ghost" size="sm">
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm">
+                            <Download className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'insights':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">AI Insights</h2>
+                <p className="text-gray-600">Smart recommendations to maximize your property value</p>
+              </div>
+              <Badge className="bg-purple-100 text-purple-700 border-0 px-3 py-1">
+                <Brain className="w-4 h-4 mr-1 inline" />
+                Powered by AI
+              </Badge>
+            </div>
+
+            {/* Insights Cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {mockInsights.map((insight) => (
+                <Card key={insight.id} className="hover:shadow-lg transition-all">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start space-x-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                          insight.type === 'value_increase' ? 'bg-green-100' :
+                          insight.type === 'market_trend' ? 'bg-blue-100' :
+                          insight.type === 'recommendation' ? 'bg-purple-100' :
+                          'bg-amber-100'
+                        }`}>
+                          {insight.type === 'value_increase' && <TrendingUp className="w-5 h-5 text-green-600" />}
+                          {insight.type === 'market_trend' && <BarChart3 className="w-5 h-5 text-blue-600" />}
+                          {insight.type === 'recommendation' && <Lightbulb className="w-5 h-5 text-purple-600" />}
+                          {insight.type === 'alert' && <AlertCircle className="w-5 h-5 text-amber-600" />}
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">{insight.title}</h3>
+                          <p className="text-sm text-gray-600 mt-1">{insight.description}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-1 text-green-600">
+                        <ArrowUpRight className="w-4 h-4" />
+                        <span className="font-semibold">{insight.impact}</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Value Projection Chart Placeholder */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Property Value Projection</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg flex items-center justify-center">
+                  <div className="text-center">
+                    <BarChart3 className="w-12 h-12 text-blue-400 mx-auto mb-2" />
+                    <p className="text-gray-500">Interactive value projection chart</p>
+                    <p className="text-sm text-gray-400">Based on market trends and improvements</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'documents':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Documents</h2>
+                <p className="text-gray-600">All your property documents in one place</p>
+              </div>
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <Upload className="w-4 h-4 mr-2" />
+                Upload Document
+              </Button>
+            </div>
+
+            {/* Document Categories */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card className="cursor-pointer hover:shadow-lg transition-all">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                    <FileCheck className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <p className="font-medium">Ownership</p>
+                  <p className="text-sm text-gray-500">2 docs</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-lg transition-all">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                    <FileText className="w-6 h-6 text-green-600" />
+                  </div>
+                  <p className="font-medium">Certificates</p>
+                  <p className="text-sm text-gray-500">3 docs</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-lg transition-all">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                    <Receipt className="w-6 h-6 text-amber-600" />
+                  </div>
+                  <p className="font-medium">Invoices</p>
+                  <p className="text-sm text-gray-500">5 docs</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-lg transition-all">
+                <CardContent className="p-4 text-center">
+                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+                    <FolderOpen className="w-6 h-6 text-purple-600" />
+                  </div>
+                  <p className="font-medium">Planning</p>
+                  <p className="text-sm text-gray-500">1 doc</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Documents List */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">All Documents</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockDocuments.map((doc) => (
+                    <div key={doc.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                          <FileText className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium">{doc.name}</p>
+                          <p className="text-sm text-gray-500">{doc.date} • {doc.size}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge className="bg-gray-100 text-gray-700 border-0">{doc.type}</Badge>
+                        <Button variant="ghost" size="sm">
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Download className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'images':
+        return (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Images & Gallery</h2>
+                <p className="text-gray-600">Property and renovation photos</p>
+              </div>
+              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <Camera className="w-4 h-4 mr-2" />
+                Upload Photos
+              </Button>
+            </div>
+
+            {/* Filter Tabs */}
+            <div className="flex space-x-2">
+              {['All', 'Before', 'After', 'Exterior', 'Interior'].map((filter) => (
+                <Button key={filter} variant="outline" size="sm" className="rounded-full">
+                  {filter}
+                </Button>
+              ))}
+            </div>
+
+            {/* Image Grid */}
+            <div className="grid grid-cols-3 gap-4">
+              {mockImages.map((image) => (
+                <Card key={image.id} className="overflow-hidden cursor-pointer hover:shadow-lg transition-all group">
+                  <div className="relative">
+                    <img 
+                      src={image.url} 
+                      alt={image.name}
+                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all flex items-center justify-center">
+                      <Eye className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-all" />
+                    </div>
+                    <Badge className={`absolute top-2 right-2 ${
+                      image.category === 'before' ? 'bg-red-500' :
+                      image.category === 'after' ? 'bg-green-500' :
+                      'bg-blue-500'
+                    } text-white border-0`}>
+                      {image.category}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-3">
+                    <p className="font-medium text-sm">{image.name}</p>
+                    <p className="text-xs text-gray-500">{image.date}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'activity':
+        return (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Activity Log</h2>
+              <p className="text-gray-600">Recent activity across your properties</p>
+            </div>
+
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-6">
+                  {[
+                    { action: 'Document uploaded', detail: 'Kitchen Invoice - Smith Construction', time: '2 hours ago', icon: Upload },
+                    { action: 'Project updated', detail: 'Kitchen Renovation progress: 65%', time: '5 hours ago', icon: Hammer },
+                    { action: 'AI Insight generated', detail: 'New market trend analysis available', time: '1 day ago', icon: Brain },
+                    { action: 'Invoice paid', detail: 'Premier Electrics - £3,200', time: '2 days ago', icon: CheckCircle2 },
+                    { action: 'Photo uploaded', detail: 'Kitchen After - renovation complete', time: '3 days ago', icon: Camera },
+                    { action: 'Ownership verified', detail: '42 Primrose Hill, London NW3 3AB', time: '1 week ago', icon: FileCheck },
+                  ].map((item, index) => (
+                    <div key={index} className="flex items-start space-x-4">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <item.icon className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium">{item.action}</p>
+                        <p className="text-sm text-gray-600">{item.detail}</p>
+                        <p className="text-xs text-gray-400 mt-1">{item.time}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'settings':
+        return (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Settings</h2>
+              <p className="text-gray-600">Manage your account and preferences</p>
+            </div>
+
+            <div className="grid gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Profile Information</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Full Name</label>
+                      <Input defaultValue={user?.fullName || ''} className="mt-1" />
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Email</label>
+                      <Input defaultValue={user?.email || ''} className="mt-1" />
+                    </div>
+                  </div>
+                  <Button>Save Changes</Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Notifications</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {['Email notifications for AI insights', 'Project status updates', 'Market trend alerts', 'Invoice reminders'].map((item, index) => (
+                    <div key={index} className="flex items-center justify-between">
+                      <span>{item}</span>
+                      <input type="checkbox" defaultChecked className="w-4 h-4 text-blue-600" />
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              <Card className="border-red-200">
+                <CardHeader>
+                  <CardTitle className="text-lg text-red-600">Danger Zone</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Button variant="outline" className="text-red-600 border-red-300 hover:bg-red-50">
+                    Delete Account
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div className="max-w-full mx-auto px-6">
+          <div className="flex justify-between items-center h-16">
+            <Link to="/" className="flex items-center space-x-3">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-10 w-auto"
+              />
             </Link>
-          ))}
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" size="sm">
+                <Bell className="w-5 h-5" />
+              </Button>
+              <div className="flex items-center space-x-3 pl-4 border-l">
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-red-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                  {user?.fullName?.charAt(0) || 'U'}
+                </div>
+                <div className="hidden md:block">
+                  <p className="text-sm font-medium">{user?.fullName || user?.email}</p>
+                  <p className="text-xs text-gray-500">{userTypeLabels[user?.userType] || 'User'}</p>
+                </div>
+                <Button size="sm" variant="ghost" onClick={handleLogout}>
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
+      </header>
+
+      <div className="flex">
+        {/* Sidebar */}
+        <aside className="w-64 bg-white border-r border-gray-200 min-h-[calc(100vh-64px)] sticky top-16">
+          <nav className="p-4 space-y-1">
+            {sidebarItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-all ${
+                  activeTab === item.id 
+                    ? 'bg-blue-50 text-blue-600 font-medium' 
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
+              >
+                <item.icon className={`w-5 h-5 ${activeTab === item.id ? 'text-blue-600' : 'text-gray-500'}`} />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          {/* Quick Stats in Sidebar */}
+          <div className="p-4 border-t border-gray-200 mt-4">
+            <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-lg p-4">
+              <p className="text-xs text-gray-600 mb-1">Portfolio Value</p>
+              <p className="text-xl font-bold text-gray-900">£4.32M</p>
+              <div className="flex items-center mt-1 text-green-600 text-sm">
+                <TrendingUp className="w-4 h-4 mr-1" />
+                <span>+6.6% this month</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 p-8">
+          {renderContent()}
+        </main>
       </div>
     </div>
   );
