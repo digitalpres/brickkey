@@ -54,10 +54,80 @@ const mockImages = [
   { id: 6, name: 'Living Room', category: 'interior', date: '2024-01-01', url: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&h=300&fit=crop' },
 ];
 
+// Mock rental statements data
+const mockRentalStatements = [
+  { 
+    id: 1, 
+    property: '42 Primrose Hill, London NW3 3AB',
+    tenant: 'James & Sarah Wilson',
+    period: 'January 2024',
+    rentAmount: 2800,
+    received: 2800,
+    status: 'paid',
+    dueDate: '2024-01-01',
+    paidDate: '2024-01-01',
+    paymentMethod: 'Bank Transfer'
+  },
+  { 
+    id: 2, 
+    property: '42 Primrose Hill, London NW3 3AB',
+    tenant: 'James & Sarah Wilson',
+    period: 'February 2024',
+    rentAmount: 2800,
+    received: 2800,
+    status: 'paid',
+    dueDate: '2024-02-01',
+    paidDate: '2024-02-01',
+    paymentMethod: 'Bank Transfer'
+  },
+  { 
+    id: 3, 
+    property: '42 Primrose Hill, London NW3 3AB',
+    tenant: 'James & Sarah Wilson',
+    period: 'March 2024',
+    rentAmount: 2800,
+    received: 0,
+    status: 'pending',
+    dueDate: '2024-03-01',
+    paidDate: null,
+    paymentMethod: '-'
+  },
+  { 
+    id: 4, 
+    property: '18 Kensington Gardens, London W2 4BH',
+    tenant: 'Michael Thompson',
+    period: 'January 2024',
+    rentAmount: 3500,
+    received: 3500,
+    status: 'paid',
+    dueDate: '2024-01-01',
+    paidDate: '2024-01-02',
+    paymentMethod: 'Standing Order'
+  },
+  { 
+    id: 5, 
+    property: '18 Kensington Gardens, London W2 4BH',
+    tenant: 'Michael Thompson',
+    period: 'February 2024',
+    rentAmount: 3500,
+    received: 3500,
+    status: 'paid',
+    dueDate: '2024-02-01',
+    paidDate: '2024-02-01',
+    paymentMethod: 'Standing Order'
+  },
+];
+
+const mockAccountants = [
+  { id: 1, name: 'John Peters', email: 'john.peters@taxwise.co.uk', firm: 'TaxWise Accountants' },
+  { id: 2, name: 'Sarah Mitchell', email: 'sarah@mitchellaccounting.com', firm: 'Mitchell Accounting Ltd' },
+];
+
 const sidebarItems = [
   { id: 'properties', label: 'My Properties', icon: Home },
   { id: 'projects', label: 'Projects', icon: Hammer },
   { id: 'costings', label: 'Costings & Invoices', icon: Receipt },
+  { id: 'rental', label: 'Rental Statements', icon: FileSpreadsheet },
   { id: 'insights', label: 'AI Insights', icon: Brain },
   { id: 'documents', label: 'Documents', icon: FileText },
   { id: 'images', label: 'Images & Gallery', icon: Image },
@@ -70,10 +140,39 @@ const MyProperties = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('properties');
   const [selectedProperty, setSelectedProperty] = useState(featuredProperties[0]);
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [selectedStatements, setSelectedStatements] = useState([]);
+  const [accountantEmail, setAccountantEmail] = useState('');
+  const [emailSent, setEmailSent] = useState(false);
 
   const handleLogout = () => {
     logout();
     navigate('/');
+  };
+
+  const handleSelectStatement = (id) => {
+    setSelectedStatements(prev => 
+      prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]
+    );
+  };
+
+  const handleSelectAllStatements = () => {
+    if (selectedStatements.length === mockRentalStatements.length) {
+      setSelectedStatements([]);
+    } else {
+      setSelectedStatements(mockRentalStatements.map(s => s.id));
+    }
+  };
+
+  const handleSendToAccountant = () => {
+    // Simulate sending email
+    setEmailSent(true);
+    setTimeout(() => {
+      setShowEmailModal(false);
+      setEmailSent(false);
+      setSelectedStatements([]);
+      setAccountantEmail('');
+    }, 2000);
   };
 
   // Redirect to login if not authenticated
