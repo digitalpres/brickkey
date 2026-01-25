@@ -246,7 +246,7 @@ const WhyBrickkey = () => {
                   <div className="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
                     <FileText className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">🧾 Complete Property History</h3>
+                  <h3 className="text-2xl font-bold">Complete Property History</h3>
                 </div>
                 <ul className="space-y-3">
                   {[
@@ -272,7 +272,7 @@ const WhyBrickkey = () => {
                   <div className="w-14 h-14 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center">
                     <Camera className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">📸 Verified Renovation Records</h3>
+                  <h3 className="text-2xl font-bold">Verified Renovation Records</h3>
                 </div>
                 <ul className="space-y-3">
                   {[
@@ -296,7 +296,7 @@ const WhyBrickkey = () => {
                   <div className="w-14 h-14 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center">
                     <Brain className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">🤖 AI Property Insights</h3>
+                  <h3 className="text-2xl font-bold">AI Property Insights</h3>
                 </div>
                 <ul className="space-y-3">
                   {[
@@ -320,7 +320,7 @@ const WhyBrickkey = () => {
                   <div className="w-14 h-14 bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center">
                     <Wrench className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold">🧰 Trusted Local Professionals</h3>
+                  <h3 className="text-2xl font-bold">Trusted Local Professionals</h3>
                 </div>
                 <ul className="space-y-3">
                   {[
@@ -346,7 +346,7 @@ const WhyBrickkey = () => {
                       <Lock className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold">🔐 Transparent Payments</h3>
+                      <h3 className="text-2xl font-bold">Transparent Payments</h3>
                       <Badge className="bg-amber-100 text-amber-700 border-0 mt-2">Coming Soon</Badge>
                     </div>
                   </div>
@@ -384,7 +384,7 @@ const WhyBrickkey = () => {
                 <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
                   <Home className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">🏠 Homeowners</h3>
+                <h3 className="text-2xl font-bold mb-4">Homeowners</h3>
                 <ul className="space-y-3">
                   {[
                     'Keep everything about your home in one place',
@@ -413,7 +413,7 @@ const WhyBrickkey = () => {
                 <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-6">
                   <Search className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">🔍 Buyers</h3>
+                <h3 className="text-2xl font-bold mb-4">Buyers</h3>
                 <ul className="space-y-3">
                   {[
                     'See the full story before you buy',
@@ -441,7 +441,7 @@ const WhyBrickkey = () => {
                 <div className="w-16 h-16 bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl flex items-center justify-center mb-6">
                   <Wrench className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">🏗️ Professionals</h3>
+                <h3 className="text-2xl font-bold mb-4">Professionals</h3>
                 <ul className="space-y-3">
                   {[
                     'Work with better information',
