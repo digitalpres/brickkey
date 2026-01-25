@@ -17,6 +17,7 @@ import WhyBrickkey from "./pages/WhyBrickkey";
 import Features from "./pages/Features";
 import FindTradesman from "./pages/FindTradesman";
 import FindAgent from "./pages/FindAgent";
+import Pricing from "./pages/Pricing";
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
             <Route path="/features" element={<Features />} />
             <Route path="/find-tradesman" element={<FindTradesman />} />
             <Route path="/find-agent" element={<FindAgent />} />
+            <Route path="/pricing" element={<Pricing />} />
           </Routes>
         </BrowserRouter>
       </div>
