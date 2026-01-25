@@ -12,6 +12,7 @@ import VerifyOwnership from "./pages/VerifyOwnership";
 import ContractorDashboard from "./pages/ContractorDashboard";
 import ProfessionalDashboard from "./pages/ProfessionalDashboard";
 import AgentDashboard from "./pages/AgentDashboard";
+import BuyerDashboard from "./pages/BuyerDashboard";
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
             <Route path="/contractor" element={<ContractorDashboard />} />
             <Route path="/professional" element={<ProfessionalDashboard />} />
             <Route path="/agent" element={<AgentDashboard />} />
+            <Route path="/buyer" element={<BuyerDashboard />} />
           </Routes>
         </BrowserRouter>
       </div>
