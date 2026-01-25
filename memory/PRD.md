@@ -124,7 +124,7 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 ## MOCKED Features
 - **ALL APIs** - Entire application is frontend-only prototype
 - **Authentication** - Uses localStorage, no real auth
-- **Data** - All property, job, invoice data is hardcoded
+- **Data** - All property, job, invoice, milestone, review data is hardcoded
 - **Chat** - Messages are mock data, no real-time functionality
 - **Payments** - No real payment processing
 
