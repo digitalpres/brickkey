@@ -344,6 +344,39 @@ const GetStarted = () => {
                 </button>
               </div>
 
+              {/* Test Credentials Box */}
+              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                <div className="flex items-start space-x-3">
+                  <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-amber-800">Test Credentials</p>
+                    <p className="text-sm text-amber-700 mt-1">
+                      Email: <code className="bg-amber-100 px-1 rounded">test@brickkey.com</code><br/>
+                      Password: <code className="bg-amber-100 px-1 rounded">test123</code>
+                    </p>
+                    <Button 
+                      type="button"
+                      variant="outline" 
+                      size="sm" 
+                      onClick={fillTestCredentials}
+                      className="mt-2 text-amber-700 border-amber-300 hover:bg-amber-100"
+                    >
+                      Fill Test Credentials
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Error Message */}
+              {error && (
+                <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                  <div className="flex items-center space-x-2">
+                    <AlertCircle className="w-5 h-5 text-red-600" />
+                    <p className="text-sm text-red-700">{error}</p>
+                  </div>
+                </div>
+              )}
+
               {/* Auth Form */}
               <Card className="border-2 border-gray-200">
                 <CardContent className="pt-6">
