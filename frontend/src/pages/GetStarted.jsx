@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Home, Hammer, Briefcase, Users, FileText, ArrowRight, ArrowLeft, Mail, Lock, User, Building2, CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Home, Hammer, Briefcase, Users, FileText, ArrowRight, ArrowLeft, Mail, Lock, User, Building2, CheckCircle2, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import { useAuth, TEST_CREDENTIALS } from '../context/AuthContext';
 
 const userTypes = [
   {
