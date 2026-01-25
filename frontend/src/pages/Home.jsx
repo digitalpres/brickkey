@@ -268,7 +268,7 @@ const HomePage = () => {
           {/* Property Valuation Uplift Examples */}
           <div className="grid md:grid-cols-3 gap-8">
             {/* Property 1 */}
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+            <Link to="/property/1" className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group cursor-pointer">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
                   src="https://images.unsplash.com/photo-1764416166529-99edb0e405a6?w=400&h=250&fit=crop" 
@@ -304,10 +304,10 @@ const HomePage = () => {
                   <span className="text-gray-400 text-sm block">ROI: 89%</span>
                 </div>
               </div>
-            </div>
+            </Link>
 
             {/* Property 2 */}
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+            <Link to="/property/2" className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group cursor-pointer">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
                   src="https://images.unsplash.com/photo-1768383236419-f04e76739f3c?w=400&h=250&fit=crop" 
