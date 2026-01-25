@@ -8,6 +8,7 @@ import PropertyDetails from "./pages/PropertyDetails";
 import MyProperties from "./pages/MyProperties";
 import PropertyCompare from "./pages/PropertyCompare";
 import GetStarted from "./pages/GetStarted";
+import VerifyOwnership from "./pages/VerifyOwnership";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path="/my-properties" element={<MyProperties />} />
             <Route path="/compare" element={<PropertyCompare />} />
             <Route path="/get-started" element={<GetStarted />} />
+            <Route path="/verify-ownership" element={<VerifyOwnership />} />
           </Routes>
         </BrowserRouter>
       </div>
