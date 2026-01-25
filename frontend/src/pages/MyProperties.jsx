@@ -944,174 +944,319 @@ const MyProperties = () => {
                 <h2 className="text-2xl font-bold text-gray-900">Projects</h2>
                 <p className="text-gray-600">Manage renovation and improvement projects</p>
               </div>
-              <Button 
-                className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
-                onClick={handleCreateProject}
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                New Project
-              </Button>
+              <div className="flex space-x-3">
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                  <button className="px-4 py-2 rounded-md text-sm font-medium bg-white text-gray-900 shadow-sm">
+                    All Projects
+                  </button>
+                  <button className="px-4 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900">
+                    By Property
+                  </button>
+                </div>
+                <Button 
+                  className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                  onClick={handleCreateProject}
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  New Project
+                </Button>
+              </div>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-4 gap-4">
-              <Card>
+            {/* Cost Overview Dashboard */}
+            <div className="grid grid-cols-5 gap-4">
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Active Projects</p>
-                  <p className="text-2xl font-bold">{projects.filter(p => p.status !== 'completed').length}</p>
+                  <p className="text-sm text-blue-100">Total Budget</p>
+                  <p className="text-3xl font-bold">£{(projects.reduce((sum, p) => sum + p.budget, 0)).toLocaleString()}</p>
+                  <p className="text-xs text-blue-200 mt-1">{projects.length} projects</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-green-100">Total Spent</p>
+                  <p className="text-3xl font-bold">£{(projects.reduce((sum, p) => sum + p.spent, 0)).toLocaleString()}</p>
+                  <p className="text-xs text-green-200 mt-1">{Math.round((projects.reduce((sum, p) => sum + p.spent, 0) / projects.reduce((sum, p) => sum + p.budget, 0)) * 100)}% of budget</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-amber-100">Remaining</p>
+                  <p className="text-3xl font-bold">£{(projects.reduce((sum, p) => sum + (p.budget - p.spent), 0)).toLocaleString()}</p>
+                  <p className="text-xs text-amber-200 mt-1">Across all projects</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Total Budget</p>
-                  <p className="text-2xl font-bold">£{(projects.reduce((sum, p) => sum + p.budget, 0) / 1000).toFixed(0)}K</p>
+                  <p className="text-sm text-gray-600">Active</p>
+                  <p className="text-3xl font-bold text-blue-600">{projects.filter(p => p.status === 'in_progress').length}</p>
+                  <p className="text-xs text-gray-500 mt-1">In progress</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Contractors</p>
-                  <p className="text-2xl font-bold">{new Set(projects.map(p => p.builder).filter(b => b !== 'TBD')).size}</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Contracts</p>
-                  <p className="text-2xl font-bold">{projects.filter(p => p.hasContract).length}</p>
+                  <p className="text-sm text-gray-600">Completed</p>
+                  <p className="text-3xl font-bold text-green-600">{projects.filter(p => p.status === 'completed').length}</p>
+                  <p className="text-xs text-gray-500 mt-1">This year</p>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Project Cards */}
-            <div className="space-y-4">
-              {projects.map((project) => (
-                <Card key={project.id} className="hover:shadow-lg transition-all">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-3">
-                          <h3 className="font-semibold text-lg">{project.name}</h3>
-                          <Badge className={getStatusColor(project.status)}>
-                            {project.status.replace('_', ' ').toUpperCase()}
-                          </Badge>
-                          {project.hasContract && (
-                            <Badge className="bg-purple-100 text-purple-700 border-0">
-                              <FileSignature className="w-3 h-3 mr-1" />
-                              Contract
-                            </Badge>
-                          )}
-                          {project.id > 3 && (
-                            <Badge className="bg-green-100 text-green-700 border-0">
-                              NEW
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="text-sm text-gray-600 mt-1">
-                          <MapPin className="w-4 h-4 inline mr-1" />
-                          {project.property}
-                        </p>
-                        <p className="text-sm text-gray-500 mt-1">
-                          <Building2 className="w-4 h-4 inline mr-1" />
-                          {project.builder}
-                        </p>
-                      </div>
-                      <div className="flex space-x-2">
-                        <Button variant="outline" size="sm" onClick={() => {
-                          setSelectedContractor(mockPortalContractors.find(c => c.id === project.contractorId));
-                          setShowChatModal(true);
-                        }}>
-                          <MessageSquare className="w-4 h-4 mr-1" />
-                          Chat
-                        </Button>
-                        <Button variant="ghost" size="sm">
-                          <MoreVertical className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-
-                    <div className="mt-4">
-                      <div className="flex items-center justify-between text-sm mb-2">
-                        <span className="text-gray-600">Progress</span>
-                        <span className="font-medium">{project.progress}%</span>
-                      </div>
-                      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                        <div 
-                          className={`h-full rounded-full ${project.progress === 100 ? 'bg-green-500' : 'bg-blue-500'}`}
-                          style={{ width: `${project.progress}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-4 gap-4">
-                      <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500">Budget</p>
-                        <p className="font-semibold">£{project.budget.toLocaleString()}</p>
-                      </div>
-                      <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500">Spent</p>
-                        <p className="font-semibold">£{project.spent.toLocaleString()}</p>
-                      </div>
-                      <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500">Remaining</p>
-                        <p className="font-semibold text-green-600">£{(project.budget - project.spent).toLocaleString()}</p>
-                      </div>
-                      <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500">Start Date</p>
-                        <p className="font-semibold">{project.startDate}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Featured Contractors */}
+            {/* Property-wise Cost Breakdown */}
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Cost Breakdown by Property</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {[...new Set(projects.map(p => p.property))].map((property) => {
+                    const propertyProjects = projects.filter(p => p.property === property);
+                    const totalBudget = propertyProjects.reduce((sum, p) => sum + p.budget, 0);
+                    const totalSpent = propertyProjects.reduce((sum, p) => sum + p.spent, 0);
+                    const progress = Math.round((totalSpent / totalBudget) * 100);
+                    
+                    return (
+                      <div key={property} className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                              <Home className="w-5 h-5 text-blue-600" />
+                            </div>
+                            <div>
+                              <p className="font-semibold text-gray-900">{property}</p>
+                              <p className="text-sm text-gray-500">{propertyProjects.length} project(s)</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-semibold">£{totalSpent.toLocaleString()} <span className="text-gray-400 font-normal">/ £{totalBudget.toLocaleString()}</span></p>
+                            <p className="text-sm text-gray-500">{progress}% spent</p>
+                          </div>
+                        </div>
+                        <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div 
+                            className={`h-full rounded-full ${progress > 90 ? 'bg-red-500' : progress > 70 ? 'bg-amber-500' : 'bg-blue-500'}`}
+                            style={{ width: `${progress}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Active Contractors - Quick Communication */}
+            <Card>
+              <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-lg">Featured Contractors in Your Area</CardTitle>
-                    <CardDescription>Verified professionals ready to help with your projects</CardDescription>
-                  </div>
-                  <Button variant="outline">
-                    View All
-                    <ChevronRight className="w-4 h-4 ml-1" />
-                  </Button>
+                  <CardTitle className="text-base">Your Contractors</CardTitle>
+                  <Badge className="bg-green-100 text-green-700 border-0">{new Set(projects.map(p => p.builder).filter(b => b !== 'TBD')).size} Active</Badge>
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  {mockPortalContractors.slice(0, 4).map((contractor) => (
-                    <div key={contractor.id} className="p-4 border rounded-lg hover:shadow-md transition-all">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-start space-x-3">
-                          <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <HardHat className="w-6 h-6 text-gray-600" />
-                          </div>
-                          <div>
-                            <div className="flex items-center space-x-2">
-                              <h4 className="font-semibold">{contractor.name}</h4>
-                              {contractor.verified && (
-                                <Shield className="w-4 h-4 text-green-600" />
+                <div className="grid grid-cols-3 gap-3">
+                  {[...new Set(projects.map(p => p.builder).filter(b => b !== 'TBD'))].map((builder, idx) => {
+                    const contractor = mockPortalContractors.find(c => c.name === builder);
+                    const builderProjects = projects.filter(p => p.builder === builder);
+                    
+                    return (
+                      <div key={idx} className="p-4 border rounded-lg hover:shadow-md transition-all">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                              <HardHat className="w-5 h-5 text-gray-600" />
+                            </div>
+                            <div>
+                              <p className="font-medium text-sm">{builder}</p>
+                              {contractor && (
+                                <div className="flex items-center space-x-1 text-xs text-gray-500">
+                                  <Star className="w-3 h-3 text-amber-500" />
+                                  <span>{contractor.rating}</span>
+                                </div>
                               )}
                             </div>
-                            <div className="flex items-center space-x-2 mt-1 text-sm text-gray-600">
-                              <Star className="w-4 h-4 text-amber-500" />
-                              <span>{contractor.rating}</span>
-                              <span>•</span>
-                              <span>{contractor.reviews} reviews</span>
-                            </div>
-                            <p className="text-xs text-gray-500 mt-1">{contractor.location}</p>
                           </div>
                         </div>
-                        <Button size="sm" variant="outline" onClick={() => {
-                          setSelectedContractor(contractor);
-                          setShowChatModal(true);
-                        }}>
-                          Contact
-                        </Button>
+                        <p className="text-xs text-gray-500 mb-3">{builderProjects.length} project(s)</p>
+                        <div className="flex space-x-2">
+                          <Button 
+                            size="sm" 
+                            className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs"
+                            onClick={() => {
+                              setSelectedContractor(contractor || { name: builder });
+                              setShowChatModal(true);
+                            }}
+                          >
+                            <MessageSquare className="w-3 h-3 mr-1" />
+                            Chat
+                          </Button>
+                          <Button size="sm" variant="outline" className="text-xs">
+                            <Phone className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </div>
+                    );
+                  })}
+                  
+                  {/* Add Contractor Card */}
+                  <div 
+                    className="p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all cursor-pointer flex flex-col items-center justify-center"
+                    onClick={handleCreateProject}
+                  >
+                    <Plus className="w-8 h-8 text-gray-400 mb-2" />
+                    <p className="text-sm text-gray-500">Add Contractor</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Projects List - Grouped by Property */}
+            <div className="space-y-6">
+              {[...new Set(projects.map(p => p.property))].map((property) => {
+                const propertyProjects = projects.filter(p => p.property === property);
+                
+                return (
+                  <Card key={property}>
+                    <CardHeader className="pb-2 bg-gray-50 rounded-t-lg">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-3">
+                          <Home className="w-5 h-5 text-blue-600" />
+                          <div>
+                            <CardTitle className="text-base">{property}</CardTitle>
+                            <CardDescription>{propertyProjects.length} project(s)</CardDescription>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-4">
+                          <div className="text-right">
+                            <p className="text-sm text-gray-500">Total Budget</p>
+                            <p className="font-semibold">£{propertyProjects.reduce((sum, p) => sum + p.budget, 0).toLocaleString()}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-sm text-gray-500">Spent</p>
+                            <p className="font-semibold text-blue-600">£{propertyProjects.reduce((sum, p) => sum + p.spent, 0).toLocaleString()}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                      <div className="divide-y divide-gray-100">
+                        {propertyProjects.map((project) => (
+                          <div key={project.id} className="p-4 hover:bg-gray-50 transition-all">
+                            <div className="flex items-center justify-between">
+                              {/* Project Info */}
+                              <div className="flex items-center space-x-4 flex-1">
+                                <div className={`w-2 h-12 rounded-full ${
+                                  project.status === 'completed' ? 'bg-green-500' :
+                                  project.status === 'in_progress' ? 'bg-blue-500' :
+                                  'bg-amber-500'
+                                }`} />
+                                <div className="flex-1">
+                                  <div className="flex items-center space-x-2">
+                                    <h4 className="font-semibold">{project.name}</h4>
+                                    <Badge className={`text-xs ${getStatusColor(project.status)}`}>
+                                      {project.status.replace('_', ' ').toUpperCase()}
+                                    </Badge>
+                                    {project.hasContract && (
+                                      <Badge className="bg-purple-100 text-purple-700 border-0 text-xs">
+                                        <FileSignature className="w-3 h-3 mr-1" />
+                                        Contract
+                                      </Badge>
+                                    )}
+                                    {project.id > 3 && (
+                                      <Badge className="bg-green-100 text-green-700 border-0 text-xs">NEW</Badge>
+                                    )}
+                                  </div>
+                                  <div className="flex items-center space-x-4 mt-1 text-sm text-gray-500">
+                                    <span className="flex items-center">
+                                      <Building2 className="w-4 h-4 mr-1" />
+                                      {project.builder}
+                                    </span>
+                                    <span className="flex items-center">
+                                      <Calendar className="w-4 h-4 mr-1" />
+                                      {project.startDate}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Cost Tracking */}
+                              <div className="flex items-center space-x-6">
+                                <div className="w-32">
+                                  <div className="flex justify-between text-xs mb-1">
+                                    <span className="text-gray-500">Progress</span>
+                                    <span className="font-medium">{project.progress}%</span>
+                                  </div>
+                                  <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                    <div 
+                                      className={`h-full rounded-full ${project.progress === 100 ? 'bg-green-500' : 'bg-blue-500'}`}
+                                      style={{ width: `${project.progress}%` }}
+                                    />
+                                  </div>
+                                </div>
+                                
+                                <div className="text-right min-w-[100px]">
+                                  <p className="text-xs text-gray-500">Budget</p>
+                                  <p className="font-semibold">£{project.budget.toLocaleString()}</p>
+                                </div>
+                                
+                                <div className="text-right min-w-[100px]">
+                                  <p className="text-xs text-gray-500">Spent</p>
+                                  <p className="font-semibold text-blue-600">£{project.spent.toLocaleString()}</p>
+                                </div>
+                                
+                                <div className="text-right min-w-[100px]">
+                                  <p className="text-xs text-gray-500">Remaining</p>
+                                  <p className={`font-semibold ${(project.budget - project.spent) < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                                    £{(project.budget - project.spent).toLocaleString()}
+                                  </p>
+                                </div>
+
+                                {/* Quick Actions */}
+                                <div className="flex items-center space-x-2">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    className="text-blue-600 border-blue-200 hover:bg-blue-50"
+                                    onClick={() => {
+                                      const contractor = mockPortalContractors.find(c => c.id === project.contractorId) || { name: project.builder };
+                                      setSelectedContractor(contractor);
+                                      setShowChatModal(true);
+                                    }}
+                                  >
+                                    <MessageSquare className="w-4 h-4" />
+                                  </Button>
+                                  <Button size="sm" variant="ghost">
+                                    <MoreVertical className="w-4 h-4" />
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {/* Find More Contractors */}
+            <Card className="border-dashed border-2">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Search className="w-6 h-6 text-blue-600" />
                     </div>
-                  ))}
+                    <div>
+                      <h3 className="font-semibold">Find More Contractors</h3>
+                      <p className="text-sm text-gray-600">Browse verified professionals in your area</p>
+                    </div>
+                  </div>
+                  <Button variant="outline">
+                    Browse Contractors
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
                 </div>
               </CardContent>
             </Card>
