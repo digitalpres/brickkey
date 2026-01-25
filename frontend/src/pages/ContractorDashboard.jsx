@@ -5,7 +5,9 @@ import {
   MessageSquare, FileText, Star, MapPin, User, Building2, Filter,
   ChevronRight, ChevronDown, Send, Phone, Mail, Receipt, Image,
   CalendarDays, Briefcase, Award, Target, ArrowUpRight, ArrowDownRight,
-  MoreVertical, Edit, Trash2, FileCheck, LogOut, Bell, Settings
+  MoreVertical, Edit, Trash2, FileCheck, LogOut, Bell, Settings,
+  Megaphone, MousePointer, Users, MessageCircle, Trophy, ToggleLeft, ToggleRight,
+  TrendingDown, Zap, ExternalLink
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
