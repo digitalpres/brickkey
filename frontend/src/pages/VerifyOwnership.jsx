@@ -73,8 +73,8 @@ const VerifyOwnership = () => {
     }, 3000);
   };
 
-  // Redirect if not authenticated or not a homeowner
-  if (!isAuthenticated) {
+  // Redirect if not authenticated or not a homeowner (unless demo mode)
+  if (!isAuthenticated && !demoMode) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="max-w-md w-full mx-4">
