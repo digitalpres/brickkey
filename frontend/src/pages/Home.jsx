@@ -34,31 +34,8 @@ const HomePage = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    // Redirect to get-started if not logged in, otherwise go to buyer dashboard
-    if (!isAuthenticated) {
-      navigate('/get-started');
-    } else {
-      // Redirect based on user type
-      switch (user?.userType) {
-        case 'buyer':
-          navigate('/buyer');
-          break;
-        case 'homeowner':
-          navigate('/my-properties');
-          break;
-        case 'builder':
-          navigate('/contractor');
-          break;
-        case 'professional':
-          navigate('/professional');
-          break;
-        case 'agent':
-          navigate('/agent');
-          break;
-        default:
-          navigate('/buyer');
-      }
-    }
+    // Navigate to search page - open for everyone
+    navigate('/search');
   };
 
   return (
