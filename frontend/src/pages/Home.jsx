@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Search, TrendingUp, Home, Calculator, FileCheck, Hammer, FileText, ChevronRight, MapPin, Building2, Sparkles, BarChart3, ArrowUpRight, CheckCircle2, Zap, Database, Brain, LineChart, Shield, Upload, Camera, FileSignature, ShieldCheck, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { featuredProperties, features, howItWorks, pricingPlans, stats } from '../mock';
+import { useAuth } from '../context/AuthContext';
 
 const iconMap = {
   Upload,
@@ -22,6 +23,8 @@ const iconMap = {
 const HomePage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [scrollY, setScrollY] = useState(0);
+  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -31,7 +34,31 @@ const HomePage = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    console.log('Searching for:', searchQuery);
+    // Redirect to get-started if not logged in, otherwise go to buyer dashboard
+    if (!isAuthenticated) {
+      navigate('/get-started');
+    } else {
+      // Redirect based on user type
+      switch (user?.userType) {
+        case 'buyer':
+          navigate('/buyer');
+          break;
+        case 'homeowner':
+          navigate('/my-properties');
+          break;
+        case 'builder':
+          navigate('/contractor');
+          break;
+        case 'professional':
+          navigate('/professional');
+          break;
+        case 'agent':
+          navigate('/agent');
+          break;
+        default:
+          navigate('/buyer');
+      }
+    }
   };
 
   return (
