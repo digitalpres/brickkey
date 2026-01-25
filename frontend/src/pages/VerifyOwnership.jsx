@@ -108,10 +108,6 @@ const VerifyOwnership = () => {
         </Card>
       </div>
     );
-          </CardContent>
-        </Card>
-      </div>
-    );
   }
 
   const handlePropertySearch = (e) => {
