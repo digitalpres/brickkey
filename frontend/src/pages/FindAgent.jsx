@@ -201,6 +201,7 @@ const FindAgent = () => {
               <Link to="/features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</Link>
               <Link to="/find-tradesman" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Find a Tradesman</Link>
               <Link to="/find-agent" className="text-blue-600 font-medium transition-colors">Find an Agent</Link>
+              <Link to="/pricing" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Pricing</Link>
               <Link to="/search">
                 <Button variant="outline" className="border-gray-300">Search Properties</Button>
               </Link>
