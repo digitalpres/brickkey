@@ -3,37 +3,60 @@ import {
   CheckCircle2, X, ArrowRight, Home, FileText, Camera, Brain, 
   Wrench, Shield, Users, Search, Building2, TrendingUp, FileCheck,
   History, Lightbulb, Star, Lock, Banknote, ChevronRight, Zap,
-  Database, Eye, Award, Clock, MapPin, Sparkles
+  Database, Eye, Award, Clock, MapPin, Sparkles, KeyRound
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
+import { useAuth } from '../context/AuthContext';
 
 const WhyBrickkey = () => {
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
+
   return (
     <div className="min-h-screen bg-white">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex justify-between items-center h-16">
+      {/* Navigation - Same as Home page */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
             <Link to="/" className="flex items-center space-x-2">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
-                alt="Brickkey Logo" 
-                className="h-10 w-auto"
-              />
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-red-500 rounded-xl flex items-center justify-center">
+                <KeyRound className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
+                Brickkey
+              </span>
             </Link>
             <div className="hidden md:flex items-center space-x-8">
-              <Link to="/" className="text-gray-700 hover:text-blue-600 font-medium">Home</Link>
-              <Link to="/search" className="text-gray-700 hover:text-blue-600 font-medium">Search Properties</Link>
-              <a href="#features" className="text-gray-700 hover:text-blue-600 font-medium">Features</a>
-              <a href="#comparison" className="text-gray-700 hover:text-blue-600 font-medium">Comparison</a>
-              <Link to="/get-started">
-                <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-                  Get Started
-                </Button>
+              <Link to="/why-brickkey" className="text-blue-600 font-medium transition-colors">Why Brickkey</Link>
+              <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
+              <a href="#comparison" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Comparison</a>
+              <Link to="/search">
+                <Button variant="outline" className="border-gray-300">Search Properties</Button>
               </Link>
+              {isAuthenticated ? (
+                <Button 
+                  className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg"
+                  onClick={() => {
+                    switch (user?.userType) {
+                      case 'buyer': navigate('/buyer'); break;
+                      case 'homeowner': navigate('/my-properties'); break;
+                      case 'builder': navigate('/contractor'); break;
+                      case 'professional': navigate('/professional'); break;
+                      case 'agent': navigate('/agent'); break;
+                      default: navigate('/my-properties');
+                    }
+                  }}
+                >
+                  My Dashboard
+                </Button>
+              ) : (
+                <Link to="/get-started">
+                  <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
+                </Link>
+              )}
             </div>
           </div>
         </div>
