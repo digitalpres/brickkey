@@ -24,84 +24,52 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 
 ## What's Been Implemented
 
-### Completed Features (as of December 2025)
+### Completed Features (as of January 2026)
 
 #### Pages & Components
 - **Home (`/`)** - Landing page with hero, features, how it works, pricing sections
+  - Added "Why Brickkey" navigation link in header
+- **Why Brickkey (`/why-brickkey`)** - Feature page explaining platform differentiation
+  - Hero section explaining difference from Rightmove/Zoopla
+  - Problem statement section
+  - Comparison section
+  - Features section (Complete History, Verified Renovations, AI Insights, Trusted Professionals, Transparent Payments)
+  - User personas (Homeowners, Buyers, Professionals) with CTAs
+  - "Why No One Else Does This" section
+  - Final CTA section
 - **Get Started (`/get-started`)** - Multi-step user onboarding with role selection and auth
-- **Property Search (`/search`)** - Search properties by address/postcode
+  - Fixed Property Buyer login flow - now correctly shows login form instead of redirecting
+  - Button text changed to "Continue to Sign In" for consistency
+- **Property Search (`/search`)** - Search properties by address/postcode (public access)
 - **Property Details (`/property/:id`)** - Comprehensive property information page
 - **Property Compare (`/compare`)** - Side-by-side property comparison
-- **My Properties (`/my-properties`)** - Homeowner dashboard with:
-  - Properties list with verification status
-  - Projects management system
-  - Costings & Invoices tracking
-  - Rental Statements with email feature
-  - AI Insights section
-  - Documents management
-  - Images & Gallery
-  - Activity Log
-  - Settings
+- **My Properties (`/my-properties`)** - Homeowner dashboard with all features
 - **Verify Ownership (`/verify-ownership`)** - Property claiming flow with Digital Property Passport
-- **Contractor Dashboard (`/contractor`)** - Builder/Contractor dashboard with:
-  - **Overview** with stats, enhanced monthly revenue chart with gradient bars, tooltips, and summary stats
-  - **My Jobs** with search/filter by property/postcode/client
-  - **Milestones** - Payment milestone tracking per project with progress bars and status
-  - **Manage Ad** - Ad performance analytics with views, clicks, enquiries, jobs won, services management
-  - **Invoices** management with create invoice modal
-  - **Messages/Chat** with clients
-  - **Reviews** - Client reviews with rating breakdown and individual review cards
-  - **Work Gallery** with before/after/progress photos
-  - **Earnings** tracking (monthly/yearly)
-  - **Settings** for business profile
+- **Contractor Dashboard (`/contractor`)** - Builder/Contractor dashboard with full features
+- **Professional Dashboard (`/professional`)** - Property Professional dashboard
+- **Agent Dashboard (`/agent`)** - Estate Agent dashboard
+- **Buyer Dashboard (`/buyer`)** - Property Buyer dashboard with:
+  - Discover tab with property search
+  - Saved Properties
+  - My Reports (purchased reports)
+  - Compare Properties
+  - AI Advisor
+  - Affordability Calculator
+  - Price Alerts
+  - Settings
 
-- **Professional Dashboard (`/professional`)** - Property Professional dashboard with:
-  - **Overview** with stats (searches, spending, saved properties, clients won)
-  - **Property Searches** - Search history with report type and cost tracking
-  - **Billing & Usage** - Subscription plan, usage breakdown, billing history
-  - **Data Analysis** - Market trends, area price analysis, property type breakdown
-  - **AI Insights** - AI-powered market analysis with query input and insights cards
-  - **Compare Properties** - Side-by-side property comparison tool
-  - **My Notes** - Personal notes and reports linked to properties
-  - **Manage Ad** - Ad performance with services and enquiries
-  - **Settings** for professional profile
-
-- **Estate Agent Dashboard (`/agent`)** - Estate Agent dashboard with:
-  - **Overview** with stats (listings, active, under offer, sold, views, enquiries)
-  - **My Listings** - Property listings with images, status, views, enquiries
-  - **Property Searches** - Search history and report downloads
-  - **Billing & Usage** - Subscription plan, usage tracking, commission YTD
-  - **Data Analysis** - Listing performance, conversion rates, market stats
-  - **AI Insights** - AI pricing recommendations, hot lead alerts, market insights
-  - **Compare Properties** - Side-by-side listing comparison
-  - **My Notes** - Client notes and property observations
-  - **Manage Ad** - Ad performance with services and enquiries (viewings, deals)
-  - **Settings** for agency profile
-
-- **Buyer Dashboard (`/buyer`)** - Public Property Buyer dashboard with:
-  - **Discover** - Property search with AI scores, investment ratings, save/compare buttons
-  - **Saved Properties** - Watchlist of favorite properties with quick actions
-  - **My Reports** - Purchased reports (Basic £9.99, Standard £29.99, Premium £49.99)
-  - **Compare Properties** - Side-by-side comparison with detailed metrics and AI recommendation
-  - **AI Advisor** - Ask anything input, property analysis with Pros/Cons, STRONG BUY/BUY verdicts
-  - **Affordability Calculator** - Income-based budget calculation, monthly cost breakdown, AI area recommendations
-  - **Price Alerts** - Get notified on price changes for saved properties
-  - **Settings** - Profile and notification preferences
-
-#### Authentication & Routing
-- Frontend-only auth using React Context + localStorage
-- **Role-based routing**: Builders redirect to `/contractor`, homeowners to `/my-properties`
-- Test credentials available for all user types
+#### Recent Fixes (January 2026)
+- **Property Buyer Login Flow Fixed** - Buyers now correctly see login/signup form when selecting "Property Buyer" on the onboarding page
+- **Navigation Updated** - Added "Why Brickkey" link to Home page navigation
 
 ### Test Credentials
-| User Type | Email | Password |
-|-----------|-------|----------|
-| Universal | test@brickkey.com | test123 |
-| Homeowner | homeowner@brickkey.com | test123 |
-| Builder | builder@brickkey.com | test123 |
-| Professional | professional@brickkey.com | test123 |
-| Agent | agent@brickkey.com | test123 |
-| Buyer | buyer@brickkey.com | test123 |
+| User Type | Email | Password | Dashboard |
+|-----------|-------|----------|-----------|
+| Homeowner | homeowner@brickkey.com | test123 | /my-properties |
+| Builder | builder@brickkey.com | test123 | /contractor |
+| Professional | professional@brickkey.com | test123 | /professional |
+| Agent | agent@brickkey.com | test123 | /agent |
+| Buyer | buyer@brickkey.com | test123 | /buyer |
 
 ## Technical Architecture
 
@@ -116,31 +84,32 @@ Build "Brickkey," a comprehensive property intelligence platform that:
     │   │   └── AuthContext.js
     │   ├── pages/
     │   │   ├── Home.jsx
+    │   │   ├── WhyBrickkey.jsx (NEW)
     │   │   ├── GetStarted.jsx
     │   │   ├── PropertySearch.jsx
     │   │   ├── PropertyDetails.jsx
     │   │   ├── PropertyCompare.jsx
-    │   │   ├── MyProperties.jsx (1100+ lines - needs refactoring)
+    │   │   ├── MyProperties.jsx
     │   │   ├── VerifyOwnership.jsx
-    │   │   └── ContractorDashboard.jsx (enhanced with Milestones & Reviews)
+    │   │   ├── ContractorDashboard.jsx
+    │   │   ├── ProfessionalDashboard.jsx
+    │   │   ├── AgentDashboard.jsx
+    │   │   └── BuyerDashboard.jsx
     │   ├── App.js
     │   └── mock.js
     └── package.json
 ```
 
-## Known Issues
-- **PropertyDetails.jsx** - High risk of blank screen due to complexity (recurring issue)
-- **MyProperties.jsx** - Very large monolithic component (1100+ lines), needs refactoring
-
 ## Prioritized Backlog
 
 ### P0 - Critical
-- [ ] Backend Development & Database Integration (MongoDB)
+- [ ] Backend Development & Database Integration (MongoDB/FastAPI)
 - [ ] Replace all mock data with real API calls
+- [ ] Real authentication system
 
 ### P1 - High Priority
-- [ ] Refactor MyProperties.jsx into smaller components
-- [ ] Refactor PropertyDetails.jsx for stability
+- [ ] Refactor MyProperties.jsx into smaller components (1100+ lines)
+- [ ] Refactor other dashboard components
 - [ ] Google Maps Integration (requires user API key)
 
 ### P2 - Medium Priority
@@ -151,28 +120,13 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 - [ ] "Download Passport" functionality
 
 ### P3 - Future
-- [ ] Professional and Agent dedicated dashboards
 - [ ] Real payment integration
 - [ ] Email notifications
 - [ ] Mobile app
 
-## MOCKED Features
-- **ALL APIs** - Entire application is frontend-only prototype
+## MOCKED Features (100% Frontend Prototype)
+- **ALL APIs** - Entire application is frontend-only
 - **Authentication** - Uses localStorage, no real auth
 - **Data** - All property, job, invoice, milestone, review data is hardcoded
-- **Chat** - Messages are mock data, no real-time functionality
+- **Chat** - Messages are mock data
 - **Payments** - No real payment processing
-
-## Recent Changes
-- **December 2025**: 
-  - Fixed login redirect - builders now correctly go to `/contractor` dashboard
-  - Enhanced Monthly Revenue chart with gradient bars, tooltips, hover states, and summary statistics
-  - Added **Milestones tab** with payment milestone tracking per project, progress bars, and status badges
-  - Added **Reviews tab** with rating breakdown visualization and individual review cards
-  - Added **Manage Ad tab** with:
-    - Ad performance metrics (12,847 views, 1,543 clicks, 287 enquiries, 52 jobs won)
-    - Performance chart over time
-    - Services Offered management with active/inactive toggles
-    - Recent Enquiries list with status tracking (New/Replied/Won/Lost)
-    - Conversion Funnel visualization (Views → Clicks → Enquiries → Replied → Jobs Won)
-  - Added Upcoming Milestone Payments and Recent Reviews sections to Overview
