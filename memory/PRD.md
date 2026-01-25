@@ -46,10 +46,16 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 - **Contractor Dashboard (`/contractor`)** - Builder/Contractor dashboard with:
   - **Overview** with stats, enhanced monthly revenue chart with gradient bars, tooltips, and summary stats
   - **My Jobs** with search/filter by property/postcode/client
-  - **Milestones** - NEW! Payment milestone tracking per project with progress bars and status
+  - **Milestones** - Payment milestone tracking per project with progress bars and status
+  - **Manage Ad** - NEW! Ad performance analytics with:
+    - Performance metrics (Views, Clicks, Enquiries, Replied, Jobs Won)
+    - Ad Performance Over Time chart
+    - Services Offered management with toggle switches
+    - Recent Enquiries list with status (New/Replied/Won/Lost)
+    - Conversion Funnel visualization
   - **Invoices** management with create invoice modal
   - **Messages/Chat** with clients
-  - **Reviews** - NEW! Client reviews with rating breakdown and individual review cards
+  - **Reviews** - Client reviews with rating breakdown and individual review cards
   - **Work Gallery** with before/after/progress photos
   - **Earnings** tracking (monthly/yearly)
   - **Settings** for business profile
