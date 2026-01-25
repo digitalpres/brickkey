@@ -810,6 +810,277 @@ const ContractorDashboard = () => {
           </div>
         );
 
+      case 'manage-ad':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Manage Your Ad</h2>
+              <div className="flex items-center space-x-3">
+                <Button variant="outline" className="text-blue-600 border-blue-200">
+                  <Eye className="w-4 h-4 mr-2" />
+                  Preview Ad
+                </Button>
+                <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                  <Zap className="w-4 h-4 mr-2" />
+                  Boost Ad
+                </Button>
+              </div>
+            </div>
+
+            {/* Performance Overview Cards */}
+            <div className="grid grid-cols-5 gap-4">
+              <Card className="bg-gradient-to-br from-purple-500 to-purple-600 text-white">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <Eye className="w-5 h-5 text-purple-200" />
+                    <Badge className="bg-purple-400/30 text-white border-0 text-xs">+12%</Badge>
+                  </div>
+                  <p className="text-2xl font-bold">{mockAdPerformance.overview.totalViews.toLocaleString()}</p>
+                  <p className="text-sm text-purple-200">Total Views</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <MousePointer className="w-5 h-5 text-blue-200" />
+                    <Badge className="bg-blue-400/30 text-white border-0 text-xs">{mockAdPerformance.overview.clickRate}%</Badge>
+                  </div>
+                  <p className="text-2xl font-bold">{mockAdPerformance.overview.totalClicks.toLocaleString()}</p>
+                  <p className="text-sm text-blue-200">Total Clicks</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <MessageCircle className="w-5 h-5 text-amber-200" />
+                    <Badge className="bg-amber-400/30 text-white border-0 text-xs">{mockAdPerformance.overview.responseRate}% replied</Badge>
+                  </div>
+                  <p className="text-2xl font-bold">{mockAdPerformance.overview.enquiries}</p>
+                  <p className="text-sm text-amber-200">Enquiries</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <Send className="w-5 h-5 text-green-200" />
+                  </div>
+                  <p className="text-2xl font-bold">{mockAdPerformance.overview.replied}</p>
+                  <p className="text-sm text-green-200">Replied</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-red-500 to-red-600 text-white">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <Trophy className="w-5 h-5 text-red-200" />
+                    <Badge className="bg-red-400/30 text-white border-0 text-xs">{mockAdPerformance.overview.conversionRate}%</Badge>
+                  </div>
+                  <p className="text-2xl font-bold">{mockAdPerformance.overview.jobsWon}</p>
+                  <p className="text-sm text-red-200">Jobs Won</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Performance Chart */}
+            <Card>
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-base">Ad Performance Over Time</CardTitle>
+                  <div className="flex items-center space-x-4 text-sm">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-purple-500 rounded mr-2" />
+                      <span className="text-gray-600">Views</span>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-blue-500 rounded mr-2" />
+                      <span className="text-gray-600">Clicks</span>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-green-500 rounded mr-2" />
+                      <span className="text-gray-600">Jobs Won</span>
+                    </div>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-end space-x-4 h-48">
+                  {mockAdPerformance.monthlyStats.map((stat, idx) => {
+                    const maxViews = Math.max(...mockAdPerformance.monthlyStats.map(s => s.views));
+                    return (
+                      <div key={idx} className="flex-1 flex flex-col items-center group">
+                        <div className="w-full flex flex-col items-center space-y-1">
+                          {/* Views bar */}
+                          <div 
+                            className="w-full bg-gradient-to-t from-purple-500 to-purple-400 rounded-t opacity-60 group-hover:opacity-100 transition-opacity"
+                            style={{ height: `${(stat.views / maxViews) * 120}px` }}
+                          />
+                        </div>
+                        <p className="text-xs text-gray-500 mt-2">{stat.month}</p>
+                        {/* Tooltip on hover */}
+                        <div className="opacity-0 group-hover:opacity-100 absolute -mt-32 bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap z-10">
+                          Views: {stat.views} | Clicks: {stat.clicks} | Won: {stat.jobsWon}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Services Offered & Recent Enquiries */}
+            <div className="grid grid-cols-2 gap-6">
+              {/* Services Offered */}
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-base">Services Offered</CardTitle>
+                    <Button variant="outline" size="sm">
+                      <Plus className="w-4 h-4 mr-1" />
+                      Add Service
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {mockServices.map((service) => (
+                      <div 
+                        key={service.id}
+                        className={`flex items-center justify-between p-3 rounded-lg border-2 transition-all ${
+                          service.active 
+                            ? 'bg-green-50 border-green-200' 
+                            : 'bg-gray-50 border-gray-200 opacity-60'
+                        }`}
+                      >
+                        <div className="flex items-center space-x-3">
+                          <button className="text-gray-400 hover:text-gray-600">
+                            {service.active ? (
+                              <ToggleRight className="w-6 h-6 text-green-500" />
+                            ) : (
+                              <ToggleLeft className="w-6 h-6 text-gray-400" />
+                            )}
+                          </button>
+                          <div>
+                            <p className="font-medium text-sm">{service.name}</p>
+                            <p className="text-xs text-gray-500">{service.description}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm font-semibold text-blue-600">{service.enquiries} enquiries</p>
+                          <p className="text-xs text-gray-500">Avg: {service.avgBudget}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Recent Enquiries */}
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-base">Recent Enquiries</CardTitle>
+                    <Badge className="bg-red-100 text-red-700 border-0">
+                      {mockAdPerformance.recentEnquiries.filter(e => e.status === 'new').length} New
+                    </Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {mockAdPerformance.recentEnquiries.map((enquiry) => (
+                      <div 
+                        key={enquiry.id}
+                        className={`p-3 rounded-lg border transition-all ${
+                          enquiry.status === 'new' 
+                            ? 'bg-blue-50 border-blue-200' 
+                            : enquiry.status === 'won'
+                            ? 'bg-green-50 border-green-200'
+                            : enquiry.status === 'lost'
+                            ? 'bg-red-50 border-red-200'
+                            : 'bg-gray-50 border-gray-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center space-x-2">
+                            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                              {enquiry.name.charAt(0)}
+                            </div>
+                            <div>
+                              <p className="font-medium text-sm">{enquiry.name}</p>
+                              <p className="text-xs text-gray-500">{enquiry.project}</p>
+                            </div>
+                          </div>
+                          <Badge className={`text-xs ${
+                            enquiry.status === 'new' ? 'bg-blue-100 text-blue-700' :
+                            enquiry.status === 'replied' ? 'bg-amber-100 text-amber-700' :
+                            enquiry.status === 'won' ? 'bg-green-100 text-green-700' :
+                            'bg-red-100 text-red-700'
+                          } border-0`}>
+                            {enquiry.status.charAt(0).toUpperCase() + enquiry.status.slice(1)}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-xs text-gray-500">
+                          <span className="flex items-center">
+                            <MapPin className="w-3 h-3 mr-1" />
+                            {enquiry.area}
+                          </span>
+                          <span>{enquiry.budget}</span>
+                          <span>{enquiry.date}</span>
+                        </div>
+                        {enquiry.status === 'new' && (
+                          <div className="flex space-x-2 mt-2">
+                            <Button size="sm" className="flex-1 h-8 text-xs bg-blue-600 hover:bg-blue-700 text-white">
+                              <MessageSquare className="w-3 h-3 mr-1" />
+                              Reply
+                            </Button>
+                            <Button size="sm" variant="outline" className="h-8 text-xs">
+                              View Details
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Conversion Funnel */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Conversion Funnel</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between">
+                  {[
+                    { label: 'Views', value: mockAdPerformance.overview.totalViews, icon: Eye, color: 'purple' },
+                    { label: 'Clicks', value: mockAdPerformance.overview.totalClicks, icon: MousePointer, color: 'blue' },
+                    { label: 'Enquiries', value: mockAdPerformance.overview.enquiries, icon: MessageCircle, color: 'amber' },
+                    { label: 'Replied', value: mockAdPerformance.overview.replied, icon: Send, color: 'green' },
+                    { label: 'Jobs Won', value: mockAdPerformance.overview.jobsWon, icon: Trophy, color: 'red' },
+                  ].map((step, idx, arr) => (
+                    <div key={idx} className="flex items-center">
+                      <div className="text-center">
+                        <div className={`w-16 h-16 mx-auto rounded-full bg-${step.color}-100 flex items-center justify-center mb-2`}>
+                          <step.icon className={`w-8 h-8 text-${step.color}-600`} />
+                        </div>
+                        <p className="text-2xl font-bold">{step.value.toLocaleString()}</p>
+                        <p className="text-sm text-gray-500">{step.label}</p>
+                        {idx < arr.length - 1 && (
+                          <p className="text-xs text-gray-400 mt-1">
+                            {((arr[idx + 1].value / step.value) * 100).toFixed(1)}% →
+                          </p>
+                        )}
+                      </div>
+                      {idx < arr.length - 1 && (
+                        <ChevronRight className="w-8 h-8 text-gray-300 mx-4" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
       case 'invoices':
         return (
           <div className="space-y-6">
