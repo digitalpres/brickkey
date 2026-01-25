@@ -78,6 +78,16 @@ Build "Brickkey," a comprehensive property intelligence platform that:
   - **Manage Ad** - Ad performance with services and enquiries (viewings, deals)
   - **Settings** for agency profile
 
+- **Buyer Dashboard (`/buyer`)** - Public Property Buyer dashboard with:
+  - **Discover** - Property search with AI scores, investment ratings, save/compare buttons
+  - **Saved Properties** - Watchlist of favorite properties with quick actions
+  - **My Reports** - Purchased reports (Basic £9.99, Standard £29.99, Premium £49.99)
+  - **Compare Properties** - Side-by-side comparison with detailed metrics and AI recommendation
+  - **AI Advisor** - Ask anything input, property analysis with Pros/Cons, STRONG BUY/BUY verdicts
+  - **Affordability Calculator** - Income-based budget calculation, monthly cost breakdown, AI area recommendations
+  - **Price Alerts** - Get notified on price changes for saved properties
+  - **Settings** - Profile and notification preferences
+
 #### Authentication & Routing
 - Frontend-only auth using React Context + localStorage
 - **Role-based routing**: Builders redirect to `/contractor`, homeowners to `/my-properties`
