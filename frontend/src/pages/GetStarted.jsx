@@ -149,8 +149,9 @@ const GetStarted = () => {
         case 'builder':
           return '/contractor';
         case 'professional':
+          return '/professional';
         case 'agent':
-          return '/my-properties'; // Could add dedicated dashboards later
+          return '/agent';
         case 'homeowner':
         default:
           return '/my-properties';
