@@ -1,12 +1,49 @@
 import React from 'react';
-import { Plus, Home, TrendingUp, MapPin, Upload, FileCheck, Camera } from 'lucide-react';
+import { Plus, Home, TrendingUp, MapPin, Upload, FileCheck, Camera, LogOut, User } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { featuredProperties } from '../mock';
+import { useAuth } from '../context/AuthContext';
 
 const MyProperties = () => {
+  const { user, logout, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <Card className="max-w-md w-full mx-4">
+          <CardHeader className="text-center">
+            <CardTitle>Please Sign In</CardTitle>
+            <CardDescription>You need to be logged in to view your properties</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Link to="/get-started">
+              <Button className="w-full bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                Get Started
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const userTypeLabels = {
+    homeowner: 'Homeowner',
+    builder: 'Builder / Contractor',
+    professional: 'Property Professional',
+    agent: 'Estate Agent'
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -24,11 +61,42 @@ const MyProperties = () => {
               <Link to="/search" className="text-gray-700 hover:text-gray-900">Search</Link>
               <Link to="/my-properties" className="text-blue-600 font-semibold">My Properties</Link>
               <Link to="/" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-              <Button size="sm" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">Settings</Button>
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2 text-sm">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <User className="w-4 h-4 text-blue-600" />
+                  </div>
+                  <span className="text-gray-700">{user?.fullName || user?.email}</span>
+                </div>
+                <Button size="sm" variant="outline" onClick={handleLogout}>
+                  <LogOut className="w-4 h-4 mr-1" />
+                  Logout
+                </Button>
+              </div>
             </nav>
           </div>
         </div>
       </header>
+
+      {/* User Info Banner */}
+      <div className="bg-gradient-to-r from-blue-600 to-red-500 text-white py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                <User className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="font-semibold">{user?.fullName || 'Welcome'}</p>
+                <p className="text-sm text-white/80">{userTypeLabels[user?.userType] || user?.userType} {user?.companyName && `• ${user.companyName}`}</p>
+              </div>
+            </div>
+            <Badge className="bg-white/20 text-white border-0">
+              {user?.email}
+            </Badge>
+          </div>
+        </div>
+      </div>
 
       {/* Page Header */}
       <div className="bg-white border-b border-gray-200 py-12">
