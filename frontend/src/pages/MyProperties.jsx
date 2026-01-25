@@ -983,7 +983,7 @@ const MyProperties = () => {
 
             {/* Project Cards */}
             <div className="space-y-4">
-              {mockProjects.map((project) => (
+              {projects.map((project) => (
                 <Card key={project.id} className="hover:shadow-lg transition-all">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between">
@@ -997,6 +997,11 @@ const MyProperties = () => {
                             <Badge className="bg-purple-100 text-purple-700 border-0">
                               <FileSignature className="w-3 h-3 mr-1" />
                               Contract
+                            </Badge>
+                          )}
+                          {project.id > 3 && (
+                            <Badge className="bg-green-100 text-green-700 border-0">
+                              NEW
                             </Badge>
                           )}
                         </div>
