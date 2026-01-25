@@ -2005,8 +2005,9 @@ const MyProperties = () => {
                   <p className="text-sm font-medium">{user?.fullName || user?.email}</p>
                   <p className="text-xs text-gray-500">{userTypeLabels[user?.userType] || 'User'}</p>
                 </div>
-                <Button size="sm" variant="ghost" onClick={handleLogout}>
-                  <LogOut className="w-4 h-4" />
+                <Button size="sm" variant="outline" onClick={handleLogout} className="text-red-600 border-red-200 hover:bg-red-50">
+                  <LogOut className="w-4 h-4 mr-1" />
+                  Logout
                 </Button>
               </div>
             </div>
