@@ -152,6 +152,8 @@ const GetStarted = () => {
           return '/professional';
         case 'agent':
           return '/agent';
+        case 'buyer':
+          return '/buyer';
         case 'homeowner':
         default:
           return '/my-properties';
@@ -192,6 +194,8 @@ const GetStarted = () => {
         return { email: 'professional@brickkey.com', password: 'test123' };
       case 'agent':
         return { email: 'agent@brickkey.com', password: 'test123' };
+      case 'buyer':
+        return { email: 'buyer@brickkey.com', password: 'test123' };
       default:
         return { email: 'test@brickkey.com', password: 'test123' };
     }
