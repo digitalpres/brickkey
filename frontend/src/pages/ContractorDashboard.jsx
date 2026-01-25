@@ -1,0 +1,1193 @@
+import React, { useState } from 'react';
+import { 
+  Search, Home, TrendingUp, Calendar, Clock, CheckCircle2, AlertCircle, 
+  Eye, Download, PoundSterling, BarChart3, Plus, X, Upload, Camera,
+  MessageSquare, FileText, Star, MapPin, User, Building2, Filter,
+  ChevronRight, ChevronDown, Send, Phone, Mail, Receipt, Image,
+  CalendarDays, Briefcase, Award, Target, ArrowUpRight, ArrowDownRight,
+  MoreVertical, Edit, Trash2, FileCheck, LogOut, Bell, Settings
+} from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+// Mock data for contractor dashboard
+const mockJobs = [
+  { 
+    id: 1, 
+    projectName: 'Kitchen Renovation', 
+    property: '42 Primrose Hill, London NW3 3AB',
+    postcode: 'NW3 3AB',
+    client: 'John Smith',
+    status: 'in_progress',
+    startDate: '2024-01-15',
+    endDate: '2024-03-15',
+    contractValue: 45000,
+    invoiced: 32000,
+    paid: 28000,
+    progress: 65,
+    lastActivity: '2 hours ago'
+  },
+  { 
+    id: 2, 
+    projectName: 'Bathroom Refurbishment', 
+    property: '18 Kensington Gardens, London W2 4BH',
+    postcode: 'W2 4BH',
+    client: 'Sarah Johnson',
+    status: 'completed',
+    startDate: '2023-11-01',
+    endDate: '2023-12-15',
+    contractValue: 12000,
+    invoiced: 12000,
+    paid: 12000,
+    progress: 100,
+    lastActivity: '1 month ago'
+  },
+  { 
+    id: 3, 
+    projectName: 'Loft Conversion', 
+    property: '7 Richmond Terrace, Brighton BN1 4EF',
+    postcode: 'BN1 4EF',
+    client: 'Michael Brown',
+    status: 'pending',
+    startDate: '2024-03-01',
+    endDate: '2024-06-01',
+    contractValue: 68000,
+    invoiced: 0,
+    paid: 0,
+    progress: 0,
+    lastActivity: '3 days ago'
+  },
+  { 
+    id: 4, 
+    projectName: 'Garden Landscaping', 
+    property: '23 Oak Lane, Manchester M20 3LP',
+    postcode: 'M20 3LP',
+    client: 'Emma Wilson',
+    status: 'in_progress',
+    startDate: '2024-02-01',
+    endDate: '2024-02-28',
+    contractValue: 8500,
+    invoiced: 4000,
+    paid: 4000,
+    progress: 45,
+    lastActivity: '1 day ago'
+  },
+  { 
+    id: 5, 
+    projectName: 'Extension Build', 
+    property: '156 High Street, Bristol BS1 2AW',
+    postcode: 'BS1 2AW',
+    client: 'David Taylor',
+    status: 'completed',
+    startDate: '2023-06-01',
+    endDate: '2023-10-30',
+    contractValue: 95000,
+    invoiced: 95000,
+    paid: 95000,
+    progress: 100,
+    lastActivity: '3 months ago'
+  },
+];
+
+const mockInvoices = [
+  { id: 1, jobId: 1, description: 'Kitchen units installation - Phase 1', amount: 15000, date: '2024-01-20', status: 'paid', dueDate: '2024-02-03' },
+  { id: 2, jobId: 1, description: 'Electrical and plumbing work', amount: 8500, date: '2024-02-01', status: 'paid', dueDate: '2024-02-15' },
+  { id: 3, jobId: 1, description: 'Worktops and appliances', amount: 8500, date: '2024-02-15', status: 'pending', dueDate: '2024-03-01' },
+  { id: 4, jobId: 4, description: 'Garden clearance and prep', amount: 4000, date: '2024-02-05', status: 'paid', dueDate: '2024-02-19' },
+  { id: 5, jobId: 2, description: 'Final payment - Bathroom complete', amount: 4000, date: '2023-12-15', status: 'paid', dueDate: '2023-12-29' },
+];
+
+const mockMessages = [
+  { id: 1, jobId: 1, client: 'John Smith', message: 'Hi, when will the new worktops arrive?', time: '10:30 AM', date: 'Today', unread: true },
+  { id: 2, jobId: 4, client: 'Emma Wilson', message: 'The patio looks great! Can we add some lighting?', time: '9:15 AM', date: 'Today', unread: true },
+  { id: 3, jobId: 3, client: 'Michael Brown', message: 'Looking forward to starting next month!', time: 'Yesterday', date: 'Yesterday', unread: false },
+];
+
+const mockMonthlyStats = [
+  { month: 'Jan', revenue: 28000, jobs: 2 },
+  { month: 'Feb', revenue: 35000, jobs: 3 },
+  { month: 'Mar', revenue: 42000, jobs: 2 },
+  { month: 'Apr', revenue: 38000, jobs: 4 },
+  { month: 'May', revenue: 51000, jobs: 3 },
+  { month: 'Jun', revenue: 45000, jobs: 2 },
+  { month: 'Jul', revenue: 62000, jobs: 4 },
+  { month: 'Aug', revenue: 55000, jobs: 3 },
+  { month: 'Sep', revenue: 48000, jobs: 3 },
+  { month: 'Oct', revenue: 72000, jobs: 5 },
+  { month: 'Nov', revenue: 58000, jobs: 4 },
+  { month: 'Dec', revenue: 41000, jobs: 2 },
+];
+
+const ContractorDashboard = () => {
+  const { user, logout, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('overview');
+  const [timeFilter, setTimeFilter] = useState('monthly'); // monthly, yearly, all
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [showChatModal, setShowChatModal] = useState(false);
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [newInvoice, setNewInvoice] = useState({ description: '', amount: '', dueDate: '' });
+  const [uploadedImages, setUploadedImages] = useState([]);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
+  // Filter jobs based on search
+  const filteredJobs = mockJobs.filter(job => 
+    job.property.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    job.postcode.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    job.projectName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    job.client.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  // Calculate stats
+  const totalRevenue = mockJobs.reduce((sum, job) => sum + job.paid, 0);
+  const pendingPayments = mockJobs.reduce((sum, job) => sum + (job.invoiced - job.paid), 0);
+  const activeJobs = mockJobs.filter(j => j.status === 'in_progress').length;
+  const completedJobs = mockJobs.filter(j => j.status === 'completed').length;
+  const totalContractValue = mockJobs.reduce((sum, job) => sum + job.contractValue, 0);
+
+  // Monthly stats
+  const currentMonthRevenue = mockMonthlyStats[new Date().getMonth()].revenue;
+  const lastMonthRevenue = mockMonthlyStats[new Date().getMonth() - 1]?.revenue || 0;
+  const revenueChange = lastMonthRevenue ? ((currentMonthRevenue - lastMonthRevenue) / lastMonthRevenue * 100).toFixed(1) : 0;
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'completed': return 'bg-green-100 text-green-700';
+      case 'in_progress': return 'bg-blue-100 text-blue-700';
+      case 'pending': return 'bg-amber-100 text-amber-700';
+      case 'paid': return 'bg-green-100 text-green-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  const handleSubmitInvoice = () => {
+    // Submit invoice logic
+    setShowInvoiceModal(false);
+    setNewInvoice({ description: '', amount: '', dueDate: '' });
+  };
+
+  const handleUploadImages = () => {
+    // Upload images logic
+    setShowUploadModal(false);
+    setUploadedImages([]);
+  };
+
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <Card className="max-w-md w-full mx-4">
+          <CardHeader className="text-center">
+            <CardTitle>Contractor Portal</CardTitle>
+            <CardDescription>Please sign in to access your dashboard</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link to="/get-started">
+              <Button className="w-full bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                Sign In
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const sidebarItems = [
+    { id: 'overview', label: 'Overview', icon: BarChart3 },
+    { id: 'jobs', label: 'My Jobs', icon: Briefcase },
+    { id: 'invoices', label: 'Invoices', icon: Receipt },
+    { id: 'messages', label: 'Messages', icon: MessageSquare, badge: mockMessages.filter(m => m.unread).length },
+    { id: 'gallery', label: 'Work Gallery', icon: Image },
+    { id: 'earnings', label: 'Earnings', icon: PoundSterling },
+    { id: 'settings', label: 'Settings', icon: Settings },
+  ];
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'overview':
+        return (
+          <div className="space-y-6">
+            {/* Time Filter */}
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Dashboard Overview</h2>
+              <div className="flex bg-gray-100 rounded-lg p-1">
+                {['monthly', 'yearly', 'all'].map((filter) => (
+                  <button
+                    key={filter}
+                    onClick={() => setTimeFilter(filter)}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                      timeFilter === filter ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    {filter.charAt(0).toUpperCase() + filter.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Stats Cards */}
+            <div className="grid grid-cols-5 gap-4">
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-blue-100">Total Revenue</p>
+                  <p className="text-3xl font-bold">£{totalRevenue.toLocaleString()}</p>
+                  <div className="flex items-center mt-1 text-sm">
+                    <ArrowUpRight className="w-4 h-4 mr-1" />
+                    <span className="text-blue-100">+{revenueChange}% vs last month</span>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-green-100">This Month</p>
+                  <p className="text-3xl font-bold">£{currentMonthRevenue.toLocaleString()}</p>
+                  <p className="text-xs text-green-200 mt-1">{mockMonthlyStats[new Date().getMonth()].jobs} jobs</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-amber-100">Pending Payments</p>
+                  <p className="text-3xl font-bold">£{pendingPayments.toLocaleString()}</p>
+                  <p className="text-xs text-amber-200 mt-1">{mockInvoices.filter(i => i.status === 'pending').length} invoices</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Active Jobs</p>
+                  <p className="text-3xl font-bold text-blue-600">{activeJobs}</p>
+                  <p className="text-xs text-gray-500 mt-1">In progress</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Completed</p>
+                  <p className="text-3xl font-bold text-green-600">{completedJobs}</p>
+                  <p className="text-xs text-gray-500 mt-1">This year</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Lifetime Stats */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Lifetime Performance</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <Award className="w-8 h-8 text-amber-500 mx-auto mb-2" />
+                    <p className="text-2xl font-bold">{mockJobs.length + 47}</p>
+                    <p className="text-sm text-gray-600">Total Jobs</p>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <PoundSterling className="w-8 h-8 text-green-500 mx-auto mb-2" />
+                    <p className="text-2xl font-bold">£{(totalRevenue + 485000).toLocaleString()}</p>
+                    <p className="text-sm text-gray-600">Lifetime Earnings</p>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <Star className="w-8 h-8 text-amber-500 mx-auto mb-2" />
+                    <p className="text-2xl font-bold">4.8</p>
+                    <p className="text-sm text-gray-600">Average Rating</p>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <Target className="w-8 h-8 text-blue-500 mx-auto mb-2" />
+                    <p className="text-2xl font-bold">98%</p>
+                    <p className="text-sm text-gray-600">Completion Rate</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Monthly Revenue Chart */}
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Monthly Revenue ({new Date().getFullYear()})</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-end space-x-2 h-48">
+                  {mockMonthlyStats.map((stat, idx) => (
+                    <div key={idx} className="flex-1 flex flex-col items-center">
+                      <div 
+                        className={`w-full rounded-t-md ${idx === new Date().getMonth() ? 'bg-blue-500' : 'bg-blue-200'}`}
+                        style={{ height: `${(stat.revenue / 80000) * 100}%` }}
+                      />
+                      <p className="text-xs text-gray-500 mt-2">{stat.month}</p>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Messages & Active Jobs */}
+            <div className="grid grid-cols-2 gap-6">
+              <Card>
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-base">Recent Messages</CardTitle>
+                    <Badge className="bg-red-100 text-red-700 border-0">{mockMessages.filter(m => m.unread).length} New</Badge>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {mockMessages.slice(0, 3).map((msg) => (
+                      <div 
+                        key={msg.id} 
+                        className={`p-3 rounded-lg cursor-pointer transition-all ${msg.unread ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'}`}
+                        onClick={() => {
+                          setSelectedJob(mockJobs.find(j => j.id === msg.jobId));
+                          setShowChatModal(true);
+                        }}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <p className="font-medium text-sm">{msg.client}</p>
+                          <span className="text-xs text-gray-500">{msg.time}</span>
+                        </div>
+                        <p className="text-sm text-gray-600 truncate">{msg.message}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base">Active Jobs</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {mockJobs.filter(j => j.status === 'in_progress').map((job) => (
+                      <div key={job.id} className="p-3 bg-gray-50 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <p className="font-medium text-sm">{job.projectName}</p>
+                          <span className="text-xs text-gray-500">{job.progress}%</span>
+                        </div>
+                        <p className="text-xs text-gray-500 mb-2">{job.property}</p>
+                        <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-blue-500 rounded-full" style={{ width: `${job.progress}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        );
+
+      case 'jobs':
+        return (
+          <div className="space-y-6">
+            {/* Search & Filter */}
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">My Jobs</h2>
+              <div className="flex items-center space-x-3">
+                <div className="relative w-80">
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <Input 
+                    placeholder="Search by property, postcode, or client..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+                <Button variant="outline">
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filter
+                </Button>
+              </div>
+            </div>
+
+            {/* Job Stats */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => setSearchQuery('')}>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">All Jobs</p>
+                  <p className="text-2xl font-bold">{mockJobs.length}</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-md transition-all border-blue-200 bg-blue-50">
+                <CardContent className="p-4">
+                  <p className="text-sm text-blue-600">In Progress</p>
+                  <p className="text-2xl font-bold text-blue-700">{activeJobs}</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-md transition-all border-amber-200 bg-amber-50">
+                <CardContent className="p-4">
+                  <p className="text-sm text-amber-600">Pending Start</p>
+                  <p className="text-2xl font-bold text-amber-700">{mockJobs.filter(j => j.status === 'pending').length}</p>
+                </CardContent>
+              </Card>
+              <Card className="cursor-pointer hover:shadow-md transition-all border-green-200 bg-green-50">
+                <CardContent className="p-4">
+                  <p className="text-sm text-green-600">Completed</p>
+                  <p className="text-2xl font-bold text-green-700">{completedJobs}</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Jobs List */}
+            <Card>
+              <CardContent className="p-0">
+                <div className="divide-y divide-gray-100">
+                  {filteredJobs.map((job) => (
+                    <div key={job.id} className="p-4 hover:bg-gray-50 transition-all">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4 flex-1">
+                          <div className={`w-2 h-16 rounded-full ${
+                            job.status === 'completed' ? 'bg-green-500' :
+                            job.status === 'in_progress' ? 'bg-blue-500' :
+                            'bg-amber-500'
+                          }`} />
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-1">
+                              <h4 className="font-semibold">{job.projectName}</h4>
+                              <Badge className={`text-xs ${getStatusColor(job.status)}`}>
+                                {job.status.replace('_', ' ').toUpperCase()}
+                              </Badge>
+                            </div>
+                            <div className="flex items-center space-x-4 text-sm text-gray-500">
+                              <span className="flex items-center">
+                                <MapPin className="w-4 h-4 mr-1" />
+                                {job.property}
+                              </span>
+                              <span className="flex items-center">
+                                <User className="w-4 h-4 mr-1" />
+                                {job.client}
+                              </span>
+                            </div>
+                            <p className="text-xs text-gray-400 mt-1">Last activity: {job.lastActivity}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center space-x-6">
+                          {/* Progress */}
+                          <div className="w-24">
+                            <div className="flex justify-between text-xs mb-1">
+                              <span className="text-gray-500">Progress</span>
+                              <span className="font-medium">{job.progress}%</span>
+                            </div>
+                            <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                              <div 
+                                className={`h-full rounded-full ${job.progress === 100 ? 'bg-green-500' : 'bg-blue-500'}`}
+                                style={{ width: `${job.progress}%` }}
+                              />
+                            </div>
+                          </div>
+
+                          {/* Financials */}
+                          <div className="text-right min-w-[100px]">
+                            <p className="text-xs text-gray-500">Contract</p>
+                            <p className="font-semibold">£{job.contractValue.toLocaleString()}</p>
+                          </div>
+                          <div className="text-right min-w-[100px]">
+                            <p className="text-xs text-gray-500">Invoiced</p>
+                            <p className="font-semibold text-blue-600">£{job.invoiced.toLocaleString()}</p>
+                          </div>
+                          <div className="text-right min-w-[100px]">
+                            <p className="text-xs text-gray-500">Received</p>
+                            <p className="font-semibold text-green-600">£{job.paid.toLocaleString()}</p>
+                          </div>
+
+                          {/* Actions */}
+                          <div className="flex items-center space-x-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setSelectedJob(job);
+                                setShowChatModal(true);
+                              }}
+                            >
+                              <MessageSquare className="w-4 h-4" />
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setSelectedJob(job);
+                                setShowInvoiceModal(true);
+                              }}
+                            >
+                              <Receipt className="w-4 h-4" />
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => {
+                                setSelectedJob(job);
+                                setShowUploadModal(true);
+                              }}
+                            >
+                              <Camera className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'invoices':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Invoices</h2>
+              <Button 
+                className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                onClick={() => setShowInvoiceModal(true)}
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                New Invoice
+              </Button>
+            </div>
+
+            {/* Invoice Stats */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Total Invoiced</p>
+                  <p className="text-2xl font-bold">£{mockInvoices.reduce((sum, i) => sum + i.amount, 0).toLocaleString()}</p>
+                </CardContent>
+              </Card>
+              <Card className="border-green-200 bg-green-50">
+                <CardContent className="p-4">
+                  <p className="text-sm text-green-600">Paid</p>
+                  <p className="text-2xl font-bold text-green-700">£{mockInvoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + i.amount, 0).toLocaleString()}</p>
+                </CardContent>
+              </Card>
+              <Card className="border-amber-200 bg-amber-50">
+                <CardContent className="p-4">
+                  <p className="text-sm text-amber-600">Pending</p>
+                  <p className="text-2xl font-bold text-amber-700">£{mockInvoices.filter(i => i.status === 'pending').reduce((sum, i) => sum + i.amount, 0).toLocaleString()}</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">This Month</p>
+                  <p className="text-2xl font-bold">£{mockInvoices.filter(i => i.date.startsWith('2024-02')).reduce((sum, i) => sum + i.amount, 0).toLocaleString()}</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Invoice List */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-base">All Invoices</CardTitle>
+                  <div className="flex items-center space-x-2">
+                    <Input placeholder="Search invoices..." className="w-64" />
+                    <Button variant="outline" size="sm">
+                      <Filter className="w-4 h-4 mr-1" />
+                      Filter
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockInvoices.map((invoice) => {
+                    const job = mockJobs.find(j => j.id === invoice.jobId);
+                    return (
+                      <div key={invoice.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all">
+                        <div className="flex items-center space-x-4">
+                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                            invoice.status === 'paid' ? 'bg-green-100' : 'bg-amber-100'
+                          }`}>
+                            <Receipt className={`w-5 h-5 ${invoice.status === 'paid' ? 'text-green-600' : 'text-amber-600'}`} />
+                          </div>
+                          <div>
+                            <p className="font-medium">{invoice.description}</p>
+                            <p className="text-sm text-gray-500">{job?.projectName} • {job?.client}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-6">
+                          <div className="text-right">
+                            <p className="font-semibold">£{invoice.amount.toLocaleString()}</p>
+                            <p className="text-xs text-gray-500">Due: {invoice.dueDate}</p>
+                          </div>
+                          <Badge className={getStatusColor(invoice.status)}>
+                            {invoice.status.toUpperCase()}
+                          </Badge>
+                          <div className="flex space-x-1">
+                            <Button variant="ghost" size="sm">
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                            <Button variant="ghost" size="sm">
+                              <Download className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'messages':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900">Messages</h2>
+            
+            <div className="grid grid-cols-3 gap-6">
+              {/* Conversations List */}
+              <Card className="col-span-1">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base">Conversations</CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <div className="divide-y divide-gray-100">
+                    {mockJobs.map((job) => {
+                      const jobMessages = mockMessages.filter(m => m.jobId === job.id);
+                      const hasUnread = jobMessages.some(m => m.unread);
+                      return (
+                        <div 
+                          key={job.id}
+                          onClick={() => setSelectedJob(job)}
+                          className={`p-4 cursor-pointer transition-all ${
+                            selectedJob?.id === job.id ? 'bg-blue-50' : 'hover:bg-gray-50'
+                          } ${hasUnread ? 'border-l-4 border-blue-500' : ''}`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <p className="font-medium text-sm">{job.client}</p>
+                            {hasUnread && <div className="w-2 h-2 bg-blue-500 rounded-full" />}
+                          </div>
+                          <p className="text-xs text-gray-500">{job.projectName}</p>
+                          <p className="text-xs text-gray-400 truncate mt-1">
+                            {jobMessages[0]?.message || 'No messages yet'}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Chat Area */}
+              <Card className="col-span-2">
+                {selectedJob ? (
+                  <>
+                    <CardHeader className="border-b">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <CardTitle className="text-base">{selectedJob.client}</CardTitle>
+                          <CardDescription>{selectedJob.projectName} • {selectedJob.property}</CardDescription>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button variant="outline" size="sm">
+                            <Phone className="w-4 h-4" />
+                          </Button>
+                          <Button variant="outline" size="sm">
+                            <Eye className="w-4 h-4 mr-1" />
+                            View Job
+                          </Button>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="h-80 overflow-auto p-4">
+                      <div className="space-y-4">
+                        {mockMessages.filter(m => m.jobId === selectedJob.id).length > 0 ? (
+                          mockMessages.filter(m => m.jobId === selectedJob.id).map((msg) => (
+                            <div key={msg.id} className="flex justify-start">
+                              <div className="max-w-[70%] p-3 rounded-lg bg-gray-100">
+                                <p className="text-sm">{msg.message}</p>
+                                <p className="text-xs text-gray-500 mt-1">{msg.time}</p>
+                              </div>
+                            </div>
+                          ))
+                        ) : (
+                          <p className="text-center text-gray-500 py-8">No messages yet. Start the conversation!</p>
+                        )}
+                      </div>
+                    </CardContent>
+                    <div className="p-4 border-t">
+                      <div className="flex space-x-2">
+                        <Input placeholder="Type a message..." />
+                        <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                          <Send className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <CardContent className="h-96 flex items-center justify-center">
+                    <div className="text-center text-gray-500">
+                      <MessageSquare className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                      <p>Select a conversation to view messages</p>
+                    </div>
+                  </CardContent>
+                )}
+              </Card>
+            </div>
+          </div>
+        );
+
+      case 'gallery':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Work Gallery</h2>
+              <Button 
+                className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                onClick={() => setShowUploadModal(true)}
+              >
+                <Upload className="w-4 h-4 mr-2" />
+                Upload Photos
+              </Button>
+            </div>
+
+            {/* Filter by Job */}
+            <div className="flex space-x-2">
+              <Button variant="outline" size="sm" className="rounded-full">All Projects</Button>
+              {mockJobs.slice(0, 4).map((job) => (
+                <Button key={job.id} variant="outline" size="sm" className="rounded-full">
+                  {job.projectName}
+                </Button>
+              ))}
+            </div>
+
+            {/* Gallery Grid */}
+            <div className="grid grid-cols-4 gap-4">
+              {[
+                { url: 'https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=400&h=300&fit=crop', job: 'Kitchen Renovation', type: 'before' },
+                { url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=300&fit=crop', job: 'Kitchen Renovation', type: 'after' },
+                { url: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=300&fit=crop', job: 'Bathroom Refurbishment', type: 'before' },
+                { url: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?w=400&h=300&fit=crop', job: 'Bathroom Refurbishment', type: 'after' },
+                { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop', job: 'Extension Build', type: 'progress' },
+                { url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop', job: 'Extension Build', type: 'after' },
+                { url: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=300&fit=crop', job: 'Garden Landscaping', type: 'progress' },
+                { url: 'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&h=300&fit=crop', job: 'Loft Conversion', type: 'planning' },
+              ].map((img, idx) => (
+                <Card key={idx} className="overflow-hidden cursor-pointer hover:shadow-lg transition-all group">
+                  <div className="relative">
+                    <img src={img.url} alt={img.job} className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <Badge className={`absolute top-2 right-2 ${
+                      img.type === 'before' ? 'bg-red-500' :
+                      img.type === 'after' ? 'bg-green-500' :
+                      img.type === 'progress' ? 'bg-blue-500' :
+                      'bg-gray-500'
+                    } text-white border-0`}>
+                      {img.type}
+                    </Badge>
+                  </div>
+                  <CardContent className="p-3">
+                    <p className="font-medium text-sm">{img.job}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'earnings':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Earnings</h2>
+              <div className="flex bg-gray-100 rounded-lg p-1">
+                {['monthly', 'yearly'].map((filter) => (
+                  <button
+                    key={filter}
+                    onClick={() => setTimeFilter(filter)}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                      timeFilter === filter ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+                    }`}
+                  >
+                    {filter.charAt(0).toUpperCase() + filter.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Earnings Summary */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white col-span-2">
+                <CardContent className="p-6">
+                  <p className="text-sm text-green-100">Total Earnings ({timeFilter === 'monthly' ? 'This Month' : 'This Year'})</p>
+                  <p className="text-4xl font-bold mt-2">£{timeFilter === 'monthly' ? currentMonthRevenue.toLocaleString() : totalRevenue.toLocaleString()}</p>
+                  <div className="flex items-center mt-2 text-sm text-green-100">
+                    <ArrowUpRight className="w-4 h-4 mr-1" />
+                    <span>+{revenueChange}% vs previous period</span>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <p className="text-sm text-gray-600">Average Per Job</p>
+                  <p className="text-3xl font-bold mt-2">£{Math.round(totalRevenue / mockJobs.length).toLocaleString()}</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <p className="text-sm text-gray-600">Jobs Completed</p>
+                  <p className="text-3xl font-bold mt-2">{completedJobs}</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Monthly Breakdown */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Monthly Breakdown</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockMonthlyStats.map((stat, idx) => (
+                    <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                          <CalendarDays className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium">{stat.month} 2024</p>
+                          <p className="text-sm text-gray-500">{stat.jobs} jobs completed</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-6">
+                        <div className="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-blue-500 rounded-full" style={{ width: `${(stat.revenue / 80000) * 100}%` }} />
+                        </div>
+                        <p className="font-semibold min-w-[100px] text-right">£{stat.revenue.toLocaleString()}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      case 'settings':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-900">Settings</h2>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Business Profile</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm font-medium text-gray-700">Business Name</label>
+                    <Input defaultValue={user?.companyName || 'Smith Construction Ltd'} className="mt-1" />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-700">Contact Name</label>
+                    <Input defaultValue={user?.fullName || ''} className="mt-1" />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-700">Email</label>
+                    <Input defaultValue={user?.email || ''} className="mt-1" />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-700">Phone</label>
+                    <Input defaultValue="020 7123 4567" className="mt-1" />
+                  </div>
+                </div>
+                <Button>Save Changes</Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Services & Areas</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium text-gray-700">Services Offered</label>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {['Building', 'Renovation', 'Extensions', 'Kitchens', 'Bathrooms', 'Loft Conversions'].map((service) => (
+                      <Badge key={service} className="bg-blue-100 text-blue-700 border-0">{service}</Badge>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-gray-700">Areas Covered</label>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {['London NW', 'London W', 'London N', 'Hertfordshire'].map((area) => (
+                      <Badge key={area} className="bg-green-100 text-green-700 border-0">{area}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div className="max-w-full mx-auto px-6">
+          <div className="flex justify-between items-center h-16">
+            <Link to="/" className="flex items-center space-x-3">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-10 w-auto"
+              />
+              <Badge className="bg-red-100 text-red-700 border-0">Contractor</Badge>
+            </Link>
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" size="sm" className="relative">
+                <Bell className="w-5 h-5" />
+                {mockMessages.filter(m => m.unread).length > 0 && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
+                    {mockMessages.filter(m => m.unread).length}
+                  </span>
+                )}
+              </Button>
+              <div className="flex items-center space-x-3 pl-4 border-l">
+                <div className="w-8 h-8 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                  {user?.fullName?.charAt(0) || 'C'}
+                </div>
+                <div className="hidden md:block">
+                  <p className="text-sm font-medium">{user?.companyName || user?.fullName || 'Contractor'}</p>
+                  <p className="text-xs text-gray-500">Builder / Contractor</p>
+                </div>
+                <Button size="sm" variant="ghost" onClick={handleLogout}>
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="flex">
+        {/* Sidebar */}
+        <aside className="w-64 bg-white border-r border-gray-200 min-h-[calc(100vh-64px)] sticky top-16">
+          <nav className="p-4 space-y-1">
+            {sidebarItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-left transition-all ${
+                  activeTab === item.id 
+                    ? 'bg-red-50 text-red-600 font-medium' 
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
+              >
+                <div className="flex items-center space-x-3">
+                  <item.icon className={`w-5 h-5 ${activeTab === item.id ? 'text-red-600' : 'text-gray-500'}`} />
+                  <span>{item.label}</span>
+                </div>
+                {item.badge > 0 && (
+                  <Badge className="bg-red-500 text-white border-0 text-xs">{item.badge}</Badge>
+                )}
+              </button>
+            ))}
+          </nav>
+
+          {/* Quick Stats */}
+          <div className="p-4 border-t border-gray-200 mt-4">
+            <div className="bg-gradient-to-br from-red-50 to-amber-50 rounded-lg p-4">
+              <p className="text-xs text-gray-600 mb-1">This Month</p>
+              <p className="text-xl font-bold text-gray-900">£{currentMonthRevenue.toLocaleString()}</p>
+              <div className="flex items-center mt-1 text-green-600 text-sm">
+                <TrendingUp className="w-4 h-4 mr-1" />
+                <span>+{revenueChange}%</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 p-8">
+          {renderContent()}
+        </main>
+      </div>
+
+      {/* Invoice Modal */}
+      {showInvoiceModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <Card className="w-full max-w-lg mx-4">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Submit Invoice</CardTitle>
+                <Button variant="ghost" size="sm" onClick={() => setShowInvoiceModal(false)}>
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+              {selectedJob && (
+                <CardDescription>{selectedJob.projectName} • {selectedJob.client}</CardDescription>
+              )}
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Select Job</label>
+                <select className="w-full h-10 px-3 border border-gray-300 rounded-md">
+                  {mockJobs.map(job => (
+                    <option key={job.id} value={job.id}>{job.projectName} - {job.client}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Description</label>
+                <Input 
+                  placeholder="e.g., Phase 1 completion - Kitchen units"
+                  value={newInvoice.description}
+                  onChange={(e) => setNewInvoice({...newInvoice, description: e.target.value})}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm font-medium text-gray-700 block mb-2">Amount (£)</label>
+                  <Input 
+                    type="number"
+                    placeholder="0.00"
+                    value={newInvoice.amount}
+                    onChange={(e) => setNewInvoice({...newInvoice, amount: e.target.value})}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium text-gray-700 block mb-2">Due Date</label>
+                  <Input 
+                    type="date"
+                    value={newInvoice.dueDate}
+                    onChange={(e) => setNewInvoice({...newInvoice, dueDate: e.target.value})}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Attach Documents</label>
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+                  <Upload className="w-6 h-6 text-gray-400 mx-auto mb-2" />
+                  <p className="text-sm text-gray-600">Drop files here or click to upload</p>
+                </div>
+              </div>
+              <div className="flex space-x-3">
+                <Button variant="outline" className="flex-1" onClick={() => setShowInvoiceModal(false)}>
+                  Cancel
+                </Button>
+                <Button className="flex-1 bg-gradient-to-r from-blue-600 to-red-500 text-white" onClick={handleSubmitInvoice}>
+                  Submit Invoice
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Upload Modal */}
+      {showUploadModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <Card className="w-full max-w-lg mx-4">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Upload Work Photos</CardTitle>
+                <Button variant="ghost" size="sm" onClick={() => setShowUploadModal(false)}>
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Select Job</label>
+                <select className="w-full h-10 px-3 border border-gray-300 rounded-md">
+                  {mockJobs.map(job => (
+                    <option key={job.id} value={job.id}>{job.projectName} - {job.client}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Photo Type</label>
+                <div className="flex space-x-2">
+                  {['Before', 'Progress', 'After'].map((type) => (
+                    <Button key={type} variant="outline" size="sm" className="flex-1">
+                      {type}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Upload Photos</label>
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <Camera className="w-10 h-10 text-gray-400 mx-auto mb-3" />
+                  <p className="text-sm text-gray-600 mb-1">Drop photos here or click to upload</p>
+                  <p className="text-xs text-gray-400">JPG, PNG up to 10MB each</p>
+                </div>
+              </div>
+              <div>
+                <label className="text-sm font-medium text-gray-700 block mb-2">Description</label>
+                <Input placeholder="Brief description of the work shown..." />
+              </div>
+              <div className="flex space-x-3">
+                <Button variant="outline" className="flex-1" onClick={() => setShowUploadModal(false)}>
+                  Cancel
+                </Button>
+                <Button className="flex-1 bg-gradient-to-r from-blue-600 to-red-500 text-white" onClick={handleUploadImages}>
+                  Upload Photos
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Chat Modal */}
+      {showChatModal && selectedJob && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <Card className="w-full max-w-2xl mx-4 h-[600px] flex flex-col">
+            <CardHeader className="border-b">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-base">{selectedJob.client}</CardTitle>
+                  <CardDescription>{selectedJob.projectName} • {selectedJob.property}</CardDescription>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setShowChatModal(false)}>
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="flex-1 overflow-auto p-4">
+              <div className="space-y-4">
+                {mockMessages.filter(m => m.jobId === selectedJob.id).map((msg) => (
+                  <div key={msg.id} className="flex justify-start">
+                    <div className="max-w-[70%] p-3 rounded-lg bg-gray-100">
+                      <p className="text-sm">{msg.message}</p>
+                      <p className="text-xs text-gray-500 mt-1">{msg.time}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+            <div className="p-4 border-t">
+              <div className="flex space-x-2">
+                <Input placeholder="Type a message..." />
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                  <Send className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ContractorDashboard;
