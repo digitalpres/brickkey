@@ -103,15 +103,14 @@ const HomePage = () => {
               </Badge>
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
-                Document Your Renovations,
+                The Digital Passport
                 <span className="block bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
-                  Increase Your Property Value
+                  for Property
                 </span>
               </h1>
               
               <p className="text-xl text-gray-600 leading-relaxed">
-                Upload renovation photos, invoices, and contracts. Get AI-verified documentation with builder 
-                confirmation to prove your property improvements and maximise your selling price.
+                Every property has a story. Brickkey tells it.
               </p>
 
               {/* Search Bar */}
