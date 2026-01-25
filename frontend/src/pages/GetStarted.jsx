@@ -180,11 +180,28 @@ const GetStarted = () => {
     }
   };
 
+  // Get test credentials based on selected user type
+  const getTestCredentials = () => {
+    switch (selectedType) {
+      case 'homeowner':
+        return { email: 'homeowner@brickkey.com', password: 'test123' };
+      case 'builder':
+        return { email: 'builder@brickkey.com', password: 'test123' };
+      case 'professional':
+        return { email: 'professional@brickkey.com', password: 'test123' };
+      case 'agent':
+        return { email: 'agent@brickkey.com', password: 'test123' };
+      default:
+        return { email: 'test@brickkey.com', password: 'test123' };
+    }
+  };
+
   const fillTestCredentials = () => {
+    const creds = getTestCredentials();
     setFormData({
       ...formData,
-      email: 'test@brickkey.com',
-      password: 'test123'
+      email: creds.email,
+      password: creds.password
     });
   };
 
