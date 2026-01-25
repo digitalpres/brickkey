@@ -123,12 +123,8 @@ const GetStarted = () => {
   };
 
   const handleContinue = () => {
-    if (selectedType === 'buyer') {
-      // Redirect to property search for buying reports
-      navigate('/search');
-    } else {
-      setStep(2);
-    }
+    // All user types should go through the login/signup flow
+    setStep(2);
   };
 
   const handleInputChange = (e) => {
