@@ -271,8 +271,8 @@ const HomePage = () => {
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=250&fit=crop" 
-                  alt="Modern Kitchen Renovation"
+                  src="https://images.unsplash.com/photo-1764416166529-99edb0e405a6?w=400&h=250&fit=crop" 
+                  alt="Victorian Townhouse Kitchen Extension"
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 right-3">
@@ -310,8 +310,8 @@ const HomePage = () => {
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=250&fit=crop" 
-                  alt="Bathroom & Loft Conversion"
+                  src="https://images.unsplash.com/photo-1768383236419-f04e76739f3c?w=400&h=250&fit=crop" 
+                  alt="British Semi-Detached Loft Conversion"
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 right-3">
@@ -349,8 +349,8 @@ const HomePage = () => {
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=250&fit=crop" 
-                  alt="Full House Renovation"
+                  src="https://images.unsplash.com/photo-1768225325330-de3c979ab24b?w=400&h=250&fit=crop" 
+                  alt="English Cottage Full Renovation"
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 right-3">
