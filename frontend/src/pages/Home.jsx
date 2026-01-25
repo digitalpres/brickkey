@@ -238,6 +238,164 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Document Your Renovations Section */}
+      <section className="py-20 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+          }} />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-16">
+            <Badge className="mb-6 bg-white/10 text-white border-white/20 px-4 py-2">
+              <Hammer className="w-4 h-4 mr-2" />
+              Increase Your Property Value
+            </Badge>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Document Your Renovations,
+              <span className="block bg-gradient-to-r from-blue-400 to-red-400 bg-clip-text text-transparent">
+                Increase Your Property Value
+              </span>
+            </h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Upload renovation photos, invoices, and contracts. Get AI-verified documentation with builder 
+              confirmation to prove your property improvements and maximise your selling price.
+            </p>
+          </div>
+
+          {/* Property Valuation Uplift Examples */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Property 1 */}
+            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+              <div className="relative mb-4 overflow-hidden rounded-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=250&fit=crop" 
+                  alt="Modern Kitchen Renovation"
+                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-3 right-3">
+                  <Badge className="bg-green-500 text-white border-0">
+                    <TrendingUp className="w-3 h-3 mr-1" />
+                    +£85,000
+                  </Badge>
+                </div>
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Kitchen & Extension</h3>
+              <p className="text-gray-400 text-sm mb-4">27 Richmond Avenue, London SW15</p>
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Before Renovation</span>
+                  <span className="text-white font-semibold">£650,000</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Renovation Cost</span>
+                  <span className="text-blue-400 font-semibold">£45,000</span>
+                </div>
+                <div className="h-px bg-white/20" />
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Current Value</span>
+                  <span className="text-green-400 font-bold text-lg">£735,000</span>
+                </div>
+                <div className="bg-green-500/20 rounded-lg p-3 text-center">
+                  <span className="text-green-400 font-bold">+13% Value Uplift</span>
+                  <span className="text-gray-400 text-sm block">ROI: 89%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Property 2 */}
+            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+              <div className="relative mb-4 overflow-hidden rounded-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=250&fit=crop" 
+                  alt="Bathroom & Loft Conversion"
+                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-3 right-3">
+                  <Badge className="bg-green-500 text-white border-0">
+                    <TrendingUp className="w-3 h-3 mr-1" />
+                    +£120,000
+                  </Badge>
+                </div>
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Loft Conversion + 2 Bathrooms</h3>
+              <p className="text-gray-400 text-sm mb-4">14 Maple Street, Manchester M20</p>
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Before Renovation</span>
+                  <span className="text-white font-semibold">£425,000</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Renovation Cost</span>
+                  <span className="text-blue-400 font-semibold">£68,000</span>
+                </div>
+                <div className="h-px bg-white/20" />
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Current Value</span>
+                  <span className="text-green-400 font-bold text-lg">£545,000</span>
+                </div>
+                <div className="bg-green-500/20 rounded-lg p-3 text-center">
+                  <span className="text-green-400 font-bold">+28% Value Uplift</span>
+                  <span className="text-gray-400 text-sm block">ROI: 76%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Property 3 */}
+            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+              <div className="relative mb-4 overflow-hidden rounded-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=250&fit=crop" 
+                  alt="Full House Renovation"
+                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-3 right-3">
+                  <Badge className="bg-green-500 text-white border-0">
+                    <TrendingUp className="w-3 h-3 mr-1" />
+                    +£195,000
+                  </Badge>
+                </div>
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Complete Home Transformation</h3>
+              <p className="text-gray-400 text-sm mb-4">8 Oak Gardens, Bristol BS8</p>
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Before Renovation</span>
+                  <span className="text-white font-semibold">£580,000</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Renovation Cost</span>
+                  <span className="text-blue-400 font-semibold">£125,000</span>
+                </div>
+                <div className="h-px bg-white/20" />
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400 text-sm">Current Value</span>
+                  <span className="text-green-400 font-bold text-lg">£775,000</span>
+                </div>
+                <div className="bg-green-500/20 rounded-lg p-3 text-center">
+                  <span className="text-green-400 font-bold">+34% Value Uplift</span>
+                  <span className="text-gray-400 text-sm block">ROI: 56%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-12">
+            <Button size="lg" className="bg-gradient-to-r from-blue-500 to-red-500 hover:from-blue-600 hover:to-red-600 text-white px-8 py-6 text-lg rounded-xl shadow-2xl">
+              Start Documenting Your Renovations
+              <ArrowUpRight className="ml-2 w-5 h-5" />
+            </Button>
+            <p className="text-gray-400 mt-4 text-sm">Free to get started • AI-verified documentation</p>
+          </div>
+        </div>
+      </section>
+
       {/* Main Feature - Upload & Verification */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
