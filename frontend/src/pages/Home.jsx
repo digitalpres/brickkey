@@ -42,24 +42,12 @@ const HomePage = () => {
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            <Link to="/" className="flex items-center space-x-2">
-              <svg className="h-10 w-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="15" y="45" width="35" height="45" rx="4" fill="#3B82F6"/>
-                <rect x="20" y="50" width="10" height="12" rx="2" fill="white"/>
-                <rect x="35" y="50" width="10" height="12" rx="2" fill="white"/>
-                <rect x="20" y="68" width="10" height="12" rx="2" fill="white"/>
-                <rect x="35" y="68" width="10" height="12" rx="2" fill="white"/>
-                <circle cx="65" cy="30" r="18" fill="#EF4444"/>
-                <rect x="60" y="45" width="10" height="35" rx="2" fill="#EF4444"/>
-                <rect x="55" y="70" width="8" height="5" rx="1" fill="#EF4444"/>
-                <rect x="67" y="70" width="8" height="5" rx="1" fill="#EF4444"/>
-                <circle cx="65" cy="30" r="8" fill="white"/>
-              </svg>
-              <span className="text-2xl font-bold">
-                <span className="text-gray-900">BRICK</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-red-500">KEY</span>
-                <span className="text-gray-400 text-lg">.AI</span>
-              </span>
+            <Link to="/" className="flex items-center space-x-3">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-16 w-auto"
+              />
             </Link>
             <div className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
