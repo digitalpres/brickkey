@@ -101,6 +101,7 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 | Builder | builder@brickkey.com | test123 |
 | Professional | professional@brickkey.com | test123 |
 | Agent | agent@brickkey.com | test123 |
+| Buyer | buyer@brickkey.com | test123 |
 
 ## Technical Architecture
 
