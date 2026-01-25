@@ -203,6 +203,52 @@ const mockMilestones = [
   },
 ];
 
+// Mock Ad Performance Data
+const mockAdPerformance = {
+  overview: {
+    totalViews: 12847,
+    totalClicks: 1543,
+    clickRate: 12.0,
+    enquiries: 287,
+    replied: 264,
+    responseRate: 92.0,
+    jobsWon: 52,
+    conversionRate: 18.1,
+  },
+  monthlyStats: [
+    { month: 'Jan', views: 980, clicks: 124, enquiries: 23, jobsWon: 4 },
+    { month: 'Feb', views: 1120, clicks: 156, enquiries: 28, jobsWon: 5 },
+    { month: 'Mar', views: 1340, clicks: 178, enquiries: 32, jobsWon: 6 },
+    { month: 'Apr', views: 1050, clicks: 132, enquiries: 24, jobsWon: 4 },
+    { month: 'May', views: 1280, clicks: 168, enquiries: 31, jobsWon: 5 },
+    { month: 'Jun', views: 1150, clicks: 142, enquiries: 26, jobsWon: 5 },
+    { month: 'Jul', views: 1420, clicks: 185, enquiries: 34, jobsWon: 6 },
+    { month: 'Aug', views: 1080, clicks: 128, enquiries: 22, jobsWon: 4 },
+    { month: 'Sep', views: 950, clicks: 112, enquiries: 19, jobsWon: 3 },
+    { month: 'Oct', views: 1180, clicks: 148, enquiries: 27, jobsWon: 5 },
+    { month: 'Nov', views: 1050, clicks: 125, enquiries: 21, jobsWon: 4 },
+    { month: 'Dec', views: 847, clicks: 95, enquiries: 18, jobsWon: 3 },
+  ],
+  recentEnquiries: [
+    { id: 1, name: 'James Wilson', project: 'Kitchen Extension', area: 'London NW3', date: '2 hours ago', status: 'new', budget: '£40,000 - £60,000' },
+    { id: 2, name: 'Sophie Clark', project: 'Bathroom Renovation', area: 'London W2', date: '5 hours ago', status: 'replied', budget: '£8,000 - £15,000' },
+    { id: 3, name: 'Robert Hughes', project: 'Loft Conversion', area: 'Hertfordshire', date: '1 day ago', status: 'replied', budget: '£50,000 - £80,000' },
+    { id: 4, name: 'Emily Thompson', project: 'Garden Landscaping', area: 'London N1', date: '2 days ago', status: 'won', budget: '£5,000 - £10,000' },
+    { id: 5, name: 'Mark Davies', project: 'House Extension', area: 'London NW', date: '3 days ago', status: 'lost', budget: '£80,000 - £120,000' },
+  ]
+};
+
+// Mock Services Data
+const mockServices = [
+  { id: 1, name: 'Kitchen Renovations', active: true, enquiries: 45, avgBudget: '£25,000', description: 'Complete kitchen redesign and installation' },
+  { id: 2, name: 'Bathroom Refurbishment', active: true, enquiries: 38, avgBudget: '£12,000', description: 'Full bathroom renovation and fitting' },
+  { id: 3, name: 'Extensions', active: true, enquiries: 32, avgBudget: '£65,000', description: 'Single and double storey home extensions' },
+  { id: 4, name: 'Loft Conversions', active: true, enquiries: 28, avgBudget: '£55,000', description: 'Full loft conversion with planning' },
+  { id: 5, name: 'General Building', active: true, enquiries: 22, avgBudget: '£18,000', description: 'Structural work and general construction' },
+  { id: 6, name: 'Garden Landscaping', active: false, enquiries: 15, avgBudget: '£8,000', description: 'Garden design and landscaping services' },
+  { id: 7, name: 'Roofing', active: false, enquiries: 8, avgBudget: '£6,000', description: 'Roof repairs and replacements' },
+];
+
 const ContractorDashboard = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
