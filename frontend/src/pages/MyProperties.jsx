@@ -870,11 +870,7 @@ const MyProperties = () => {
                             Back
                           </Button>
                           <Button 
-                            onClick={() => {
-                              setShowNewProjectModal(false);
-                              setProjectStep(1);
-                              setContractGenerated(false);
-                            }} 
+                            onClick={handleAddNewProject} 
                             className="bg-green-600 hover:bg-green-700 text-white"
                           >
                             <CheckCircle2 className="w-4 h-4 mr-2" />
