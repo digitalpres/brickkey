@@ -384,7 +384,7 @@ const GetStarted = () => {
                   <div className="flex-1">
                     <p className="text-sm font-medium text-amber-800">Test Credentials</p>
                     <p className="text-sm text-amber-700 mt-1">
-                      Email: <code className="bg-amber-100 px-1 rounded">test@brickkey.com</code><br/>
+                      Email: <code className="bg-amber-100 px-1 rounded">{getTestCredentials().email}</code><br/>
                       Password: <code className="bg-amber-100 px-1 rounded">test123</code>
                     </p>
                     <Button 
