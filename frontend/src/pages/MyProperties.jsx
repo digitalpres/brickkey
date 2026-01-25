@@ -106,10 +106,18 @@ const MyProperties = () => {
               <h1 className="text-4xl font-bold text-gray-900 mb-2">My Properties</h1>
               <p className="text-xl text-gray-600">Manage and track your property portfolio</p>
             </div>
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-              <Plus className="w-5 h-5 mr-2" />
-              Add Property
-            </Button>
+            <div className="flex space-x-3">
+              <Link to="/verify-ownership">
+                <Button size="lg" variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50">
+                  <FileCheck className="w-5 h-5 mr-2" />
+                  Verify Ownership
+                </Button>
+              </Link>
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                <Plus className="w-5 h-5 mr-2" />
+                Add Property
+              </Button>
+            </div>
           </div>
         </div>
       </div>
