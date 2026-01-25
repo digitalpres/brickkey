@@ -5,7 +5,9 @@ import {
   ChevronRight, Calendar, Clock, CheckCircle2, AlertCircle, Eye, Download,
   PoundSterling, BarChart3, Lightbulb, ArrowUpRight, ArrowDownRight, X,
   Filter, Search, MoreVertical, Edit, Trash2, Building2, Mail, Send,
-  FileSpreadsheet, Printer, Share2, CalendarDays
+  FileSpreadsheet, Printer, Share2, CalendarDays, MessageSquare, Star,
+  Phone, Globe, Award, Shield, Zap, Wrench, Droplets, Flame, ThermometerSun,
+  PaintBucket, Drill, HardHat, FileSignature, Handshake, ChevronDown
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -15,11 +17,44 @@ import { Link, useNavigate } from 'react-router-dom';
 import { featuredProperties } from '../mock';
 import { useAuth } from '../context/AuthContext';
 
+// Contractor categories
+const contractorCategories = [
+  { id: 'builder', name: 'Builder', icon: HardHat },
+  { id: 'plumber', name: 'Plumber', icon: Droplets },
+  { id: 'electrician', name: 'Electrician', icon: Zap },
+  { id: 'damp_proof', name: 'Damp Proofing', icon: ThermometerSun },
+  { id: 'painter', name: 'Painter & Decorator', icon: PaintBucket },
+  { id: 'carpenter', name: 'Carpenter', icon: Hammer },
+  { id: 'roofer', name: 'Roofer', icon: Home },
+  { id: 'heating', name: 'Heating Engineer', icon: Flame },
+  { id: 'general', name: 'General Contractor', icon: Wrench },
+];
+
+// Mock contractors on the portal
+const mockPortalContractors = [
+  { id: 1, name: 'Smith Construction Ltd', category: 'builder', rating: 4.8, reviews: 127, location: 'London NW3', verified: true, price: '£££', phone: '020 7123 4567', completedJobs: 342, responseTime: '< 2 hours' },
+  { id: 2, name: 'Premier Electrics', category: 'electrician', rating: 4.9, reviews: 89, location: 'London NW1', verified: true, price: '££', phone: '020 7234 5678', completedJobs: 215, responseTime: '< 1 hour' },
+  { id: 3, name: 'PlumbRight Services', category: 'plumber', rating: 4.7, reviews: 156, location: 'London W2', verified: true, price: '££', phone: '020 7345 6789', completedJobs: 428, responseTime: '< 3 hours' },
+  { id: 4, name: 'DampStop Solutions', category: 'damp_proof', rating: 4.6, reviews: 67, location: 'London NW3', verified: true, price: '£££', phone: '020 7456 7890', completedJobs: 156, responseTime: '< 4 hours' },
+  { id: 5, name: 'Artisan Painters', category: 'painter', rating: 4.9, reviews: 203, location: 'London W1', verified: true, price: '££', phone: '020 7567 8901', completedJobs: 512, responseTime: '< 2 hours' },
+  { id: 6, name: 'RoofMasters UK', category: 'roofer', rating: 4.5, reviews: 45, location: 'London NW2', verified: true, price: '£££', phone: '020 7678 9012', completedJobs: 98, responseTime: '< 6 hours' },
+  { id: 7, name: 'HeatWise Installations', category: 'heating', rating: 4.8, reviews: 112, location: 'London N1', verified: true, price: '££', phone: '020 7789 0123', completedJobs: 276, responseTime: '< 2 hours' },
+  { id: 8, name: 'Woodcraft Carpentry', category: 'carpenter', rating: 4.7, reviews: 78, location: 'London NW3', verified: false, price: '££', phone: '020 7890 1234', completedJobs: 189, responseTime: '< 4 hours' },
+];
+
+// Mock messages for project communication
+const mockMessages = [
+  { id: 1, sender: 'contractor', name: 'John Smith', message: 'Hi! Thanks for reaching out. I can come by tomorrow to assess the work. What time suits you?', time: '10:30 AM', date: 'Today' },
+  { id: 2, sender: 'customer', name: 'You', message: 'Great! How about 2pm? Also, could you provide a rough estimate before the visit?', time: '10:45 AM', date: 'Today' },
+  { id: 3, sender: 'contractor', name: 'John Smith', message: 'Based on your photos, I estimate £8,000-10,000 for the kitchen renovation. I can give you an exact quote after the site visit. 2pm works perfectly!', time: '11:15 AM', date: 'Today' },
+  { id: 4, sender: 'customer', name: 'You', message: 'That sounds reasonable. Looking forward to meeting you tomorrow.', time: '11:30 AM', date: 'Today' },
+];
+
 // Mock data for different sections
 const mockProjects = [
-  { id: 1, name: 'Kitchen Renovation', property: '42 Primrose Hill', status: 'in_progress', progress: 65, budget: 45000, spent: 32000, startDate: '2024-01-15', builder: 'Smith Construction Ltd' },
-  { id: 2, name: 'Bathroom Refurbishment', property: '42 Primrose Hill', status: 'completed', progress: 100, budget: 12000, spent: 11500, startDate: '2023-09-01', builder: 'Premier Bathrooms' },
-  { id: 3, name: 'Loft Conversion', property: '18 Kensington Gardens', status: 'planning', progress: 15, budget: 68000, spent: 5000, startDate: '2024-03-01', builder: 'TBD' },
+  { id: 1, name: 'Kitchen Renovation', property: '42 Primrose Hill', status: 'in_progress', progress: 65, budget: 45000, spent: 32000, startDate: '2024-01-15', builder: 'Smith Construction Ltd', contractorId: 1, hasContract: true },
+  { id: 2, name: 'Bathroom Refurbishment', property: '42 Primrose Hill', status: 'completed', progress: 100, budget: 12000, spent: 11500, startDate: '2023-09-01', builder: 'Premier Bathrooms', contractorId: null, hasContract: true },
+  { id: 3, name: 'Loft Conversion', property: '18 Kensington Gardens', status: 'planning', progress: 15, budget: 68000, spent: 5000, startDate: '2024-03-01', builder: 'TBD', contractorId: null, hasContract: false },
 ];
 
 const mockInvoices = [
