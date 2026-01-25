@@ -314,7 +314,7 @@ const GetStarted = () => {
                 className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white px-12 py-6 text-lg rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="continue-btn"
               >
-                {selectedType === 'buyer' ? 'Search Properties' : 'Continue'}
+                Continue to Sign In
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </div>
