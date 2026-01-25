@@ -143,10 +143,25 @@ const GetStarted = () => {
     e.preventDefault();
     setError('');
     
+    // Determine redirect path based on user type
+    const getRedirectPath = (userType) => {
+      switch (userType) {
+        case 'builder':
+          return '/contractor';
+        case 'professional':
+        case 'agent':
+          return '/my-properties'; // Could add dedicated dashboards later
+        case 'homeowner':
+        default:
+          return '/my-properties';
+      }
+    };
+    
     if (authMode === 'login') {
       const result = login(formData.email, formData.password, selectedType);
       if (result.success) {
-        navigate('/my-properties');
+        const redirectPath = getRedirectPath(result.user.userType);
+        navigate(redirectPath);
       } else {
         setError(result.error);
       }
@@ -157,7 +172,8 @@ const GetStarted = () => {
         userType: selectedType
       });
       if (result.success) {
-        navigate('/my-properties');
+        const redirectPath = getRedirectPath(selectedType);
+        navigate(redirectPath);
       } else {
         setError(result.error || 'Signup failed');
       }
