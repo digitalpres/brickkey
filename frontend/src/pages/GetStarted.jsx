@@ -104,10 +104,13 @@ const colorClasses = {
 };
 
 const GetStarted = () => {
+  const navigate = useNavigate();
+  const { login, signup } = useAuth();
   const [step, setStep] = useState(1);
   const [selectedType, setSelectedType] = useState(null);
   const [authMode, setAuthMode] = useState('signup'); // 'signup' or 'login'
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -122,7 +125,7 @@ const GetStarted = () => {
   const handleContinue = () => {
     if (selectedType === 'buyer') {
       // Redirect to property search for buying reports
-      window.location.href = '/search';
+      navigate('/search');
     } else {
       setStep(2);
     }
@@ -133,11 +136,12 @@ const GetStarted = () => {
       ...formData,
       [e.target.name]: e.target.value
     });
+    setError(''); // Clear error on input change
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission
+    setError('');
     console.log('Form submitted:', { ...formData, userType: selectedType, authMode });
     // For now, redirect to my-properties
     window.location.href = '/my-properties';
