@@ -336,6 +336,7 @@ const ContractorDashboard = () => {
     { id: 'overview', label: 'Overview', icon: BarChart3 },
     { id: 'jobs', label: 'My Jobs', icon: Briefcase },
     { id: 'milestones', label: 'Milestones', icon: Target },
+    { id: 'manage-ad', label: 'Manage Ad', icon: Megaphone },
     { id: 'invoices', label: 'Invoices', icon: Receipt },
     { id: 'messages', label: 'Messages', icon: MessageSquare, badge: mockMessages.filter(m => m.unread).length },
     { id: 'reviews', label: 'Reviews', icon: Star },
