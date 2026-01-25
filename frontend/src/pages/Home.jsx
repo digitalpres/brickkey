@@ -57,10 +57,12 @@ const HomePage = () => {
               <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
               <a href="#how-it-works" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">How It Works</a>
               <a href="#pricing" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Pricing</a>
+              <Link to="/search">
+                <Button variant="outline" className="border-gray-300">Search Properties</Button>
+              </Link>
               {isAuthenticated ? (
                 <Button 
-                  variant="outline" 
-                  className="border-gray-300"
+                  className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg"
                   onClick={() => {
                     switch (user?.userType) {
                       case 'buyer': navigate('/buyer'); break;
@@ -68,21 +70,12 @@ const HomePage = () => {
                       case 'builder': navigate('/contractor'); break;
                       case 'professional': navigate('/professional'); break;
                       case 'agent': navigate('/agent'); break;
-                      default: navigate('/buyer');
+                      default: navigate('/my-properties');
                     }
                   }}
                 >
                   My Dashboard
                 </Button>
-              ) : (
-                <Link to="/get-started">
-                  <Button variant="outline" className="border-gray-300">Search Properties</Button>
-                </Link>
-              )}
-              {isAuthenticated ? (
-                <Badge className="bg-green-100 text-green-700 border-0 px-4 py-2">
-                  {user?.fullName || 'Logged In'}
-                </Badge>
               ) : (
                 <Link to="/get-started">
                   <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
