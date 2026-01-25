@@ -129,4 +129,9 @@ Build "Brickkey," a comprehensive property intelligence platform that:
 - **Payments** - No real payment processing
 
 ## Recent Changes
-- **December 2025**: Fixed login redirect - builders now correctly go to `/contractor` dashboard instead of homeowner dashboard
+- **December 2025**: 
+  - Fixed login redirect - builders now correctly go to `/contractor` dashboard
+  - Enhanced Monthly Revenue chart with gradient bars, tooltips, hover states, and summary statistics
+  - Added **Milestones tab** with payment milestone tracking per project, progress bars, and status badges
+  - Added **Reviews tab** with rating breakdown visualization and individual review cards
+  - Added Upcoming Milestone Payments and Recent Reviews sections to Overview
