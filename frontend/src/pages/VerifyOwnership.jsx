@@ -52,6 +52,26 @@ const VerifyOwnership = () => {
   const [uploadedDocs, setUploadedDocs] = useState({});
   const [verificationStatus, setVerificationStatus] = useState('pending'); // pending, verifying, verified, failed
   const [isVerifying, setIsVerifying] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+
+  // Demo function to simulate the full verification flow
+  const runDemo = () => {
+    setDemoMode(true);
+    setSelectedProperty(featuredProperties[0]);
+    setUploadedDocs({
+      title_deed: { name: 'Land_Registry_Title.pdf', size: 1245678, type: 'application/pdf', uploadedAt: new Date().toISOString() },
+      proof_address: { name: 'Council_Tax_Statement.pdf', size: 856432, type: 'application/pdf', uploadedAt: new Date().toISOString() },
+      photo_id: { name: 'Passport_Scan.jpg', size: 2345678, type: 'image/jpeg', uploadedAt: new Date().toISOString() }
+    });
+    setStep(3);
+    setIsVerifying(true);
+    setVerificationStatus('verifying');
+
+    setTimeout(() => {
+      setVerificationStatus('verified');
+      setIsVerifying(false);
+    }, 3000);
+  };
 
   // Redirect if not authenticated or not a homeowner
   if (!isAuthenticated) {
@@ -62,12 +82,32 @@ const VerifyOwnership = () => {
             <CardTitle>Please Sign In</CardTitle>
             <CardDescription>You need to be logged in to verify property ownership</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <Link to="/get-started">
               <Button className="w-full bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
                 Get Started
               </Button>
             </Link>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-white px-2 text-gray-500">Or</span>
+              </div>
+            </div>
+            <Button 
+              variant="outline" 
+              className="w-full border-amber-300 text-amber-700 hover:bg-amber-50"
+              onClick={runDemo}
+              data-testid="demo-btn"
+            >
+              View Demo of Digital ID Creation
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
           </CardContent>
         </Card>
       </div>
