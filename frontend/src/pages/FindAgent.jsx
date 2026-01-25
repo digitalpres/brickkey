@@ -419,13 +419,14 @@ const FindAgent = () => {
                 <KeyRound className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold">Brickkey</span>
-              <span className="text-gray-400">© 2025 All rights reserved.</span>
+              <span className="text-gray-400">© 2026 All rights reserved.</span>
             </div>
             <div className="flex space-x-8">
-              <Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link>
-              <Link to="/find-tradesman" className="text-gray-400 hover:text-white transition-colors">Find Tradesman</Link>
-              <Link to="/find-agent" className="text-gray-400 hover:text-white transition-colors">Find Agent</Link>
-              <Link to="/get-started" className="text-gray-400 hover:text-white transition-colors">Get Started</Link>
+              <Link to="/why-brickkey" className="text-gray-400 hover:text-white transition-colors">Why Brickkey</Link>
+              <Link to="/features" className="text-gray-400 hover:text-white transition-colors">Features</Link>
+              <Link to="/find-tradesman" className="text-gray-400 hover:text-white transition-colors">Tradesmen</Link>
+              <Link to="/find-agent" className="text-gray-400 hover:text-white transition-colors">Agents</Link>
+              <Link to="/pricing" className="text-gray-400 hover:text-white transition-colors">Pricing</Link>
             </div>
           </div>
         </div>
