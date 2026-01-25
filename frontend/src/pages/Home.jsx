@@ -382,7 +382,7 @@ const HomePage = () => {
                   <span className="text-gray-400 text-sm block">ROI: 56%</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
 
           {/* CTA */}
