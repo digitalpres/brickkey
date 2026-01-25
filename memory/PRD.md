@@ -44,13 +44,15 @@ Build "Brickkey," a comprehensive property intelligence platform that:
   - Settings
 - **Verify Ownership (`/verify-ownership`)** - Property claiming flow with Digital Property Passport
 - **Contractor Dashboard (`/contractor`)** - Builder/Contractor dashboard with:
-  - Overview with stats, charts, messages, active jobs
-  - My Jobs with search/filter by property/postcode/client
-  - Invoices management with create invoice modal
-  - Messages/Chat with clients
-  - Work Gallery with before/after/progress photos
-  - Earnings tracking (monthly/yearly)
-  - Settings for business profile
+  - **Overview** with stats, enhanced monthly revenue chart with gradient bars, tooltips, and summary stats
+  - **My Jobs** with search/filter by property/postcode/client
+  - **Milestones** - NEW! Payment milestone tracking per project with progress bars and status
+  - **Invoices** management with create invoice modal
+  - **Messages/Chat** with clients
+  - **Reviews** - NEW! Client reviews with rating breakdown and individual review cards
+  - **Work Gallery** with before/after/progress photos
+  - **Earnings** tracking (monthly/yearly)
+  - **Settings** for business profile
 
 #### Authentication & Routing
 - Frontend-only auth using React Context + localStorage
