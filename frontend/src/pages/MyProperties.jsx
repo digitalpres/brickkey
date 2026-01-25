@@ -192,6 +192,7 @@ const MyProperties = () => {
   const [newMessage, setNewMessage] = useState('');
   const [agreedPrice, setAgreedPrice] = useState('');
   const [contractGenerated, setContractGenerated] = useState(false);
+  const [projects, setProjects] = useState(mockProjects);
   const [newProject, setNewProject] = useState({
     name: '',
     property: '',
@@ -215,6 +216,42 @@ const MyProperties = () => {
   const handleCreateProject = () => {
     setShowNewProjectModal(true);
     setProjectStep(1);
+    setNewProject({ name: '', property: '', description: '', budget: '', startDate: '' });
+    setSelectedContractor(null);
+    setOwnContractor({ name: '', phone: '', email: '', category: '' });
+    setContractorSource('portal');
+    setAgreedPrice('');
+    setContractGenerated(false);
+  };
+
+  const handleAddNewProject = () => {
+    const contractorName = contractorSource === 'portal' 
+      ? selectedContractor?.name 
+      : ownContractor.name;
+    
+    const newProjectData = {
+      id: projects.length + 1,
+      name: newProject.name || 'New Project',
+      property: newProject.property || featuredProperties[0].address,
+      status: 'planning',
+      progress: 0,
+      budget: parseInt(agreedPrice) || parseInt(newProject.budget) || 0,
+      spent: 0,
+      startDate: newProject.startDate || new Date().toISOString().split('T')[0],
+      builder: contractorName || 'TBD',
+      contractorId: selectedContractor?.id || null,
+      hasContract: contractGenerated,
+      description: newProject.description
+    };
+
+    setProjects([newProjectData, ...projects]);
+    setShowNewProjectModal(false);
+    setProjectStep(1);
+    setContractGenerated(false);
+    setNewProject({ name: '', property: '', description: '', budget: '', startDate: '' });
+    setSelectedContractor(null);
+    setOwnContractor({ name: '', phone: '', email: '', category: '' });
+    setAgreedPrice('');
   };
 
   const handleProjectNext = () => {
