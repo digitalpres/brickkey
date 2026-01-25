@@ -343,10 +343,10 @@ const HomePage = () => {
                   <span className="text-gray-400 text-sm block">ROI: 76%</span>
                 </div>
               </div>
-            </div>
+            </Link>
 
             {/* Property 3 */}
-            <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group">
+            <Link to="/property/3" className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all group cursor-pointer">
               <div className="relative mb-4 overflow-hidden rounded-xl">
                 <img 
                   src="https://images.unsplash.com/photo-1768225325330-de3c979ab24b?w=400&h=250&fit=crop" 
