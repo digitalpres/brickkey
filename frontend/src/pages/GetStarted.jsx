@@ -42,11 +42,11 @@ const userTypes = [
   },
   {
     id: 'buyer',
-    title: 'Buy a Report',
-    description: 'Purchase a one-time detailed property report without creating an account',
+    title: 'Property Buyer',
+    description: 'Looking to buy a property? Get AI insights, reports, and tools to make smarter decisions',
     icon: FileText,
     color: 'orange',
-    benefits: ['No account required', 'Instant download', 'Full property history', 'Comparable sales data']
+    benefits: ['AI property recommendations', 'Compare properties side-by-side', 'Affordability calculator', 'Purchase detailed reports']
   }
 ];
 
