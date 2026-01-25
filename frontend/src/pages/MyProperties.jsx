@@ -523,6 +523,320 @@ const MyProperties = () => {
           </div>
         );
 
+      case 'rental':
+        return (
+          <div className="space-y-6">
+            {/* Email Modal */}
+            {showEmailModal && (
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                <Card className="w-full max-w-lg mx-4">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg">Send to Accountant</CardTitle>
+                      <Button variant="ghost" size="sm" onClick={() => setShowEmailModal(false)}>
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <CardDescription>
+                      Send {selectedStatements.length} rental statement(s) to your accountant
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {emailSent ? (
+                      <div className="text-center py-8">
+                        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <CheckCircle2 className="w-8 h-8 text-green-600" />
+                        </div>
+                        <h3 className="text-lg font-semibold text-gray-900">Email Sent!</h3>
+                        <p className="text-gray-600 mt-1">Statements have been sent successfully</p>
+                      </div>
+                    ) : (
+                      <>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 block mb-2">
+                            Select Accountant
+                          </label>
+                          <div className="space-y-2">
+                            {mockAccountants.map((acc) => (
+                              <div 
+                                key={acc.id}
+                                onClick={() => setAccountantEmail(acc.email)}
+                                className={`p-3 border rounded-lg cursor-pointer transition-all ${
+                                  accountantEmail === acc.email 
+                                    ? 'border-blue-500 bg-blue-50' 
+                                    : 'border-gray-200 hover:border-gray-300'
+                                }`}
+                              >
+                                <p className="font-medium">{acc.name}</p>
+                                <p className="text-sm text-gray-600">{acc.firm}</p>
+                                <p className="text-sm text-blue-600">{acc.email}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 block mb-2">
+                            Or enter email manually
+                          </label>
+                          <Input 
+                            type="email"
+                            placeholder="accountant@email.com"
+                            value={accountantEmail}
+                            onChange={(e) => setAccountantEmail(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="bg-gray-50 rounded-lg p-3">
+                          <p className="text-sm font-medium text-gray-700 mb-2">Statements to send:</p>
+                          <div className="space-y-1 max-h-32 overflow-auto">
+                            {mockRentalStatements
+                              .filter(s => selectedStatements.includes(s.id))
+                              .map(s => (
+                                <p key={s.id} className="text-sm text-gray-600">
+                                  • {s.property} - {s.period}
+                                </p>
+                              ))
+                            }
+                          </div>
+                        </div>
+
+                        <div className="flex space-x-3">
+                          <Button 
+                            variant="outline" 
+                            className="flex-1"
+                            onClick={() => setShowEmailModal(false)}
+                          >
+                            Cancel
+                          </Button>
+                          <Button 
+                            className="flex-1 bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                            onClick={handleSendToAccountant}
+                            disabled={!accountantEmail || selectedStatements.length === 0}
+                          >
+                            <Send className="w-4 h-4 mr-2" />
+                            Send Email
+                          </Button>
+                        </div>
+                      </>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            <div className="flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Rental Statements</h2>
+                <p className="text-gray-600">Track rental income and send statements to your accountant</p>
+              </div>
+              <div className="flex space-x-3">
+                <Button variant="outline">
+                  <Download className="w-4 h-4 mr-2" />
+                  Export All
+                </Button>
+                <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Statement
+                </Button>
+              </div>
+            </div>
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Total Rental Income</p>
+                  <p className="text-2xl font-bold">£15,400</p>
+                  <p className="text-xs text-gray-500 mt-1">This year</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Monthly Average</p>
+                  <p className="text-2xl font-bold">£6,300</p>
+                  <p className="text-xs text-gray-500 mt-1">2 properties</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Outstanding</p>
+                  <p className="text-2xl font-bold text-amber-600">£2,800</p>
+                  <p className="text-xs text-gray-500 mt-1">1 pending payment</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Statements</p>
+                  <p className="text-2xl font-bold">{mockRentalStatements.length}</p>
+                  <p className="text-xs text-gray-500 mt-1">Total records</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Action Bar */}
+            {selectedStatements.length > 0 && (
+              <Card className="bg-blue-50 border-blue-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <p className="font-medium text-blue-900">
+                      {selectedStatements.length} statement(s) selected
+                    </p>
+                    <div className="flex space-x-2">
+                      <Button variant="outline" size="sm" className="bg-white">
+                        <Download className="w-4 h-4 mr-1" />
+                        Download PDF
+                      </Button>
+                      <Button variant="outline" size="sm" className="bg-white">
+                        <Printer className="w-4 h-4 mr-1" />
+                        Print
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={() => setShowEmailModal(true)}
+                      >
+                        <Mail className="w-4 h-4 mr-1" />
+                        Email to Accountant
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Statements Table */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg">Rental Statements</CardTitle>
+                  <div className="flex items-center space-x-2">
+                    <div className="relative">
+                      <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                      <Input placeholder="Search statements..." className="pl-9 w-64" />
+                    </div>
+                    <Button variant="outline" size="sm">
+                      <Filter className="w-4 h-4 mr-1" />
+                      Filter
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      <CalendarDays className="w-4 h-4 mr-1" />
+                      Date Range
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {/* Table Header */}
+                <div className="flex items-center p-3 bg-gray-100 rounded-t-lg text-sm font-medium text-gray-700">
+                  <div className="w-8">
+                    <input 
+                      type="checkbox"
+                      checked={selectedStatements.length === mockRentalStatements.length}
+                      onChange={handleSelectAllStatements}
+                      className="w-4 h-4 rounded border-gray-300"
+                    />
+                  </div>
+                  <div className="flex-1">Property / Tenant</div>
+                  <div className="w-32">Period</div>
+                  <div className="w-28 text-right">Amount</div>
+                  <div className="w-24 text-center">Status</div>
+                  <div className="w-32">Payment Date</div>
+                  <div className="w-24 text-center">Actions</div>
+                </div>
+
+                {/* Table Rows */}
+                <div className="divide-y divide-gray-100">
+                  {mockRentalStatements.map((statement) => (
+                    <div 
+                      key={statement.id} 
+                      className={`flex items-center p-3 hover:bg-gray-50 transition-all ${
+                        selectedStatements.includes(statement.id) ? 'bg-blue-50' : ''
+                      }`}
+                    >
+                      <div className="w-8">
+                        <input 
+                          type="checkbox"
+                          checked={selectedStatements.includes(statement.id)}
+                          onChange={() => handleSelectStatement(statement.id)}
+                          className="w-4 h-4 rounded border-gray-300"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <p className="font-medium text-gray-900">{statement.property}</p>
+                        <p className="text-sm text-gray-600">{statement.tenant}</p>
+                      </div>
+                      <div className="w-32">
+                        <p className="font-medium">{statement.period}</p>
+                      </div>
+                      <div className="w-28 text-right">
+                        <p className="font-semibold">£{statement.rentAmount.toLocaleString()}</p>
+                      </div>
+                      <div className="w-24 text-center">
+                        <Badge className={getStatusColor(statement.status)}>
+                          {statement.status.toUpperCase()}
+                        </Badge>
+                      </div>
+                      <div className="w-32">
+                        <p className="text-sm text-gray-600">
+                          {statement.paidDate || '-'}
+                        </p>
+                        <p className="text-xs text-gray-400">{statement.paymentMethod}</p>
+                      </div>
+                      <div className="w-24 flex justify-center space-x-1">
+                        <Button variant="ghost" size="sm">
+                          <Eye className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Download className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <Share2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Saved Accountants */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg">Saved Accountants</CardTitle>
+                  <Button variant="outline" size="sm">
+                    <Plus className="w-4 h-4 mr-1" />
+                    Add Accountant
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-4">
+                  {mockAccountants.map((acc) => (
+                    <div key={acc.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                          <User className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium">{acc.name}</p>
+                          <p className="text-sm text-gray-600">{acc.firm}</p>
+                          <p className="text-sm text-blue-600">{acc.email}</p>
+                        </div>
+                      </div>
+                      <Button variant="outline" size="sm">
+                        <Mail className="w-4 h-4 mr-1" />
+                        Send
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        );
+
       case 'insights':
         return (
           <div className="space-y-6">
