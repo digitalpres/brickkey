@@ -30,6 +30,13 @@ export const TEST_CREDENTIALS = {
     userType: 'agent',
     companyName: 'Premier Estates'
   },
+  buyer: {
+    email: 'buyer@brickkey.com',
+    password: 'test123',
+    fullName: 'Alex Buyer',
+    userType: 'buyer',
+    companyName: null
+  },
   // Universal test account that works for any type
   universal: {
     email: 'test@brickkey.com',
