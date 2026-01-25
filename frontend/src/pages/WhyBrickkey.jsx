@@ -31,8 +31,9 @@ const WhyBrickkey = () => {
             </Link>
             <div className="hidden md:flex items-center space-x-8">
               <Link to="/why-brickkey" className="text-blue-600 font-medium transition-colors">Why Brickkey</Link>
-              <a href="#features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</a>
-              <a href="#comparison" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Comparison</a>
+              <Link to="/features" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Features</Link>
+              <Link to="/find-tradesman" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Find a Tradesman</Link>
+              <Link to="/find-agent" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">Find an Agent</Link>
               <Link to="/search">
                 <Button variant="outline" className="border-gray-300">Search Properties</Button>
               </Link>
