@@ -287,8 +287,10 @@ const ContractorDashboard = () => {
   const sidebarItems = [
     { id: 'overview', label: 'Overview', icon: BarChart3 },
     { id: 'jobs', label: 'My Jobs', icon: Briefcase },
+    { id: 'milestones', label: 'Milestones', icon: Target },
     { id: 'invoices', label: 'Invoices', icon: Receipt },
     { id: 'messages', label: 'Messages', icon: MessageSquare, badge: mockMessages.filter(m => m.unread).length },
+    { id: 'reviews', label: 'Reviews', icon: Star },
     { id: 'gallery', label: 'Work Gallery', icon: Image },
     { id: 'earnings', label: 'Earnings', icon: PoundSterling },
     { id: 'settings', label: 'Settings', icon: Settings },
