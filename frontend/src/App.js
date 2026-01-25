@@ -15,6 +15,8 @@ import AgentDashboard from "./pages/AgentDashboard";
 import BuyerDashboard from "./pages/BuyerDashboard";
 import WhyBrickkey from "./pages/WhyBrickkey";
 import Features from "./pages/Features";
+import FindTradesman from "./pages/FindTradesman";
+import FindAgent from "./pages/FindAgent";
 
 function App() {
   return (
@@ -35,6 +37,8 @@ function App() {
             <Route path="/buyer" element={<BuyerDashboard />} />
             <Route path="/why-brickkey" element={<WhyBrickkey />} />
             <Route path="/features" element={<Features />} />
+            <Route path="/find-tradesman" element={<FindTradesman />} />
+            <Route path="/find-agent" element={<FindAgent />} />
           </Routes>
         </BrowserRouter>
       </div>
