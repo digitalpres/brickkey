@@ -179,10 +179,68 @@ const MyProperties = () => {
   const [selectedStatements, setSelectedStatements] = useState([]);
   const [accountantEmail, setAccountantEmail] = useState('');
   const [emailSent, setEmailSent] = useState(false);
+  
+  // Project management states
+  const [showNewProjectModal, setShowNewProjectModal] = useState(false);
+  const [showContractorModal, setShowContractorModal] = useState(false);
+  const [showChatModal, setShowChatModal] = useState(false);
+  const [showContractModal, setShowContractModal] = useState(false);
+  const [projectStep, setProjectStep] = useState(1);
+  const [selectedContractorCategory, setSelectedContractorCategory] = useState(null);
+  const [selectedContractor, setSelectedContractor] = useState(null);
+  const [contractorSource, setContractorSource] = useState('portal'); // 'portal' or 'own'
+  const [newMessage, setNewMessage] = useState('');
+  const [agreedPrice, setAgreedPrice] = useState('');
+  const [contractGenerated, setContractGenerated] = useState(false);
+  const [newProject, setNewProject] = useState({
+    name: '',
+    property: '',
+    description: '',
+    budget: '',
+    startDate: ''
+  });
+  const [ownContractor, setOwnContractor] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    category: ''
+  });
 
   const handleLogout = () => {
     logout();
     navigate('/');
+  };
+
+  // Project handlers
+  const handleCreateProject = () => {
+    setShowNewProjectModal(true);
+    setProjectStep(1);
+  };
+
+  const handleProjectNext = () => {
+    if (projectStep < 3) {
+      setProjectStep(projectStep + 1);
+    }
+  };
+
+  const handleSelectContractor = (contractor) => {
+    setSelectedContractor(contractor);
+  };
+
+  const handleOpenChat = (contractor) => {
+    setSelectedContractor(contractor);
+    setShowChatModal(true);
+  };
+
+  const handleSendMessage = () => {
+    if (newMessage.trim()) {
+      // In real app, would send message to backend
+      setNewMessage('');
+    }
+  };
+
+  const handleGenerateContract = () => {
+    setContractGenerated(true);
   };
 
   const handleSelectStatement = (id) => {
