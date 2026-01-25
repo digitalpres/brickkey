@@ -446,15 +446,506 @@ const MyProperties = () => {
       case 'projects':
         return (
           <div className="space-y-6">
+            {/* New Project Modal */}
+            {showNewProjectModal && (
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                <Card className="w-full max-w-4xl mx-4 max-h-[90vh] overflow-auto">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-xl">Create New Project</CardTitle>
+                        <CardDescription>Step {projectStep} of 3</CardDescription>
+                      </div>
+                      <Button variant="ghost" size="sm" onClick={() => {
+                        setShowNewProjectModal(false);
+                        setProjectStep(1);
+                        setSelectedContractor(null);
+                        setContractorSource('portal');
+                      }}>
+                        <X className="w-5 h-5" />
+                      </Button>
+                    </div>
+                    {/* Progress Bar */}
+                    <div className="flex space-x-2 mt-4">
+                      {[1, 2, 3].map((step) => (
+                        <div key={step} className={`flex-1 h-2 rounded-full ${projectStep >= step ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                      ))}
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {/* Step 1: Project Details */}
+                    {projectStep === 1 && (
+                      <div className="space-y-6">
+                        <h3 className="font-semibold text-lg">Project Details</h3>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 block mb-2">Project Name</label>
+                            <Input 
+                              placeholder="e.g., Kitchen Renovation"
+                              value={newProject.name}
+                              onChange={(e) => setNewProject({...newProject, name: e.target.value})}
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 block mb-2">Property</label>
+                            <select 
+                              className="w-full h-10 px-3 border border-gray-300 rounded-md"
+                              value={newProject.property}
+                              onChange={(e) => setNewProject({...newProject, property: e.target.value})}
+                            >
+                              <option value="">Select property</option>
+                              {featuredProperties.map(p => (
+                                <option key={p.id} value={p.address}>{p.address}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="col-span-2">
+                            <label className="text-sm font-medium text-gray-700 block mb-2">Description</label>
+                            <textarea 
+                              className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                              rows={3}
+                              placeholder="Describe the work required..."
+                              value={newProject.description}
+                              onChange={(e) => setNewProject({...newProject, description: e.target.value})}
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 block mb-2">Estimated Budget</label>
+                            <Input 
+                              placeholder="£"
+                              value={newProject.budget}
+                              onChange={(e) => setNewProject({...newProject, budget: e.target.value})}
+                            />
+                          </div>
+                          <div>
+                            <label className="text-sm font-medium text-gray-700 block mb-2">Target Start Date</label>
+                            <Input 
+                              type="date"
+                              value={newProject.startDate}
+                              onChange={(e) => setNewProject({...newProject, startDate: e.target.value})}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex justify-end">
+                          <Button onClick={handleProjectNext} className="bg-blue-600 hover:bg-blue-700 text-white">
+                            Next: Select Contractor
+                            <ChevronRight className="w-4 h-4 ml-2" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 2: Select Contractor */}
+                    {projectStep === 2 && (
+                      <div className="space-y-6">
+                        <div className="flex items-center justify-between">
+                          <h3 className="font-semibold text-lg">Select Contractor</h3>
+                          <div className="flex bg-gray-100 rounded-lg p-1">
+                            <button
+                              onClick={() => setContractorSource('portal')}
+                              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                                contractorSource === 'portal' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+                              }`}
+                            >
+                              Browse Portal
+                            </button>
+                            <button
+                              onClick={() => setContractorSource('own')}
+                              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                                contractorSource === 'own' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'
+                              }`}
+                            >
+                              Add Your Own
+                            </button>
+                          </div>
+                        </div>
+
+                        {contractorSource === 'portal' ? (
+                          <>
+                            {/* Category Filter */}
+                            <div>
+                              <label className="text-sm font-medium text-gray-700 block mb-3">Select Trade Category</label>
+                              <div className="flex flex-wrap gap-2">
+                                {contractorCategories.map((cat) => (
+                                  <button
+                                    key={cat.id}
+                                    onClick={() => setSelectedContractorCategory(selectedContractorCategory === cat.id ? null : cat.id)}
+                                    className={`flex items-center space-x-2 px-4 py-2 rounded-full border transition-all ${
+                                      selectedContractorCategory === cat.id 
+                                        ? 'bg-blue-50 border-blue-500 text-blue-700' 
+                                        : 'border-gray-200 hover:border-gray-300'
+                                    }`}
+                                  >
+                                    <cat.icon className="w-4 h-4" />
+                                    <span className="text-sm">{cat.name}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Contractor List */}
+                            <div className="space-y-3 max-h-96 overflow-auto">
+                              {mockPortalContractors
+                                .filter(c => !selectedContractorCategory || c.category === selectedContractorCategory)
+                                .map((contractor) => (
+                                  <div 
+                                    key={contractor.id}
+                                    onClick={() => handleSelectContractor(contractor)}
+                                    className={`p-4 border rounded-lg cursor-pointer transition-all ${
+                                      selectedContractor?.id === contractor.id 
+                                        ? 'border-blue-500 bg-blue-50' 
+                                        : 'border-gray-200 hover:border-gray-300'
+                                    }`}
+                                  >
+                                    <div className="flex items-start justify-between">
+                                      <div className="flex items-start space-x-4">
+                                        <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                                          <HardHat className="w-6 h-6 text-gray-600" />
+                                        </div>
+                                        <div>
+                                          <div className="flex items-center space-x-2">
+                                            <h4 className="font-semibold">{contractor.name}</h4>
+                                            {contractor.verified && (
+                                              <Badge className="bg-green-100 text-green-700 border-0 text-xs">
+                                                <Shield className="w-3 h-3 mr-1" />
+                                                Verified
+                                              </Badge>
+                                            )}
+                                          </div>
+                                          <div className="flex items-center space-x-4 mt-1 text-sm text-gray-600">
+                                            <span className="flex items-center">
+                                              <Star className="w-4 h-4 text-amber-500 mr-1" />
+                                              {contractor.rating} ({contractor.reviews} reviews)
+                                            </span>
+                                            <span className="flex items-center">
+                                              <MapPin className="w-4 h-4 mr-1" />
+                                              {contractor.location}
+                                            </span>
+                                            <span>{contractor.price}</span>
+                                          </div>
+                                          <div className="flex items-center space-x-4 mt-2 text-xs text-gray-500">
+                                            <span>{contractor.completedJobs} jobs completed</span>
+                                            <span>Response: {contractor.responseTime}</span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      {selectedContractor?.id === contractor.id && (
+                                        <CheckCircle2 className="w-6 h-6 text-blue-600" />
+                                      )}
+                                    </div>
+                                  </div>
+                                ))}
+                            </div>
+                          </>
+                        ) : (
+                          /* Add Own Contractor Form */
+                          <div className="space-y-4">
+                            <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                              <div className="flex items-start space-x-2">
+                                <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5" />
+                                <p className="text-sm text-amber-800">
+                                  Adding your own contractor means they won't be verified by Brickkey. 
+                                  We recommend using our portal contractors for added protection.
+                                </p>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <label className="text-sm font-medium text-gray-700 block mb-2">Contractor/Company Name</label>
+                                <Input 
+                                  placeholder="e.g., ABC Builders"
+                                  value={ownContractor.name}
+                                  onChange={(e) => setOwnContractor({...ownContractor, name: e.target.value})}
+                                />
+                              </div>
+                              <div>
+                                <label className="text-sm font-medium text-gray-700 block mb-2">Trade Category</label>
+                                <select 
+                                  className="w-full h-10 px-3 border border-gray-300 rounded-md"
+                                  value={ownContractor.category}
+                                  onChange={(e) => setOwnContractor({...ownContractor, category: e.target.value})}
+                                >
+                                  <option value="">Select category</option>
+                                  {contractorCategories.map(cat => (
+                                    <option key={cat.id} value={cat.id}>{cat.name}</option>
+                                  ))}
+                                </select>
+                              </div>
+                              <div>
+                                <label className="text-sm font-medium text-gray-700 block mb-2">Phone Number</label>
+                                <Input 
+                                  placeholder="e.g., 020 7123 4567"
+                                  value={ownContractor.phone}
+                                  onChange={(e) => setOwnContractor({...ownContractor, phone: e.target.value})}
+                                />
+                              </div>
+                              <div>
+                                <label className="text-sm font-medium text-gray-700 block mb-2">Email Address</label>
+                                <Input 
+                                  placeholder="e.g., contact@builder.com"
+                                  value={ownContractor.email}
+                                  onChange={(e) => setOwnContractor({...ownContractor, email: e.target.value})}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="flex justify-between">
+                          <Button variant="outline" onClick={() => setProjectStep(1)}>
+                            Back
+                          </Button>
+                          <Button 
+                            onClick={handleProjectNext} 
+                            className="bg-blue-600 hover:bg-blue-700 text-white"
+                            disabled={contractorSource === 'portal' ? !selectedContractor : !ownContractor.name}
+                          >
+                            Next: Communication
+                            <ChevronRight className="w-4 h-4 ml-2" />
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step 3: Communication & Contract */}
+                    {projectStep === 3 && (
+                      <div className="space-y-6">
+                        <h3 className="font-semibold text-lg">Communicate & Generate Contract</h3>
+                        
+                        {/* Selected Contractor Info */}
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-3">
+                              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <HardHat className="w-5 h-5 text-blue-600" />
+                              </div>
+                              <div>
+                                <p className="font-semibold">{selectedContractor?.name || ownContractor.name}</p>
+                                <p className="text-sm text-gray-600">{selectedContractor?.location || 'Your contractor'}</p>
+                              </div>
+                            </div>
+                            <div className="flex space-x-2">
+                              <Button variant="outline" size="sm" onClick={() => setShowChatModal(true)}>
+                                <MessageSquare className="w-4 h-4 mr-1" />
+                                Chat
+                              </Button>
+                              <Button variant="outline" size="sm">
+                                <Phone className="w-4 h-4 mr-1" />
+                                Call
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Quick Chat Preview */}
+                        <Card>
+                          <CardHeader className="pb-2">
+                            <CardTitle className="text-base">Recent Messages</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-3 max-h-48 overflow-auto">
+                              {mockMessages.slice(-3).map((msg) => (
+                                <div key={msg.id} className={`flex ${msg.sender === 'customer' ? 'justify-end' : 'justify-start'}`}>
+                                  <div className={`max-w-[70%] p-3 rounded-lg ${
+                                    msg.sender === 'customer' 
+                                      ? 'bg-blue-600 text-white' 
+                                      : 'bg-gray-100 text-gray-900'
+                                  }`}>
+                                    <p className="text-sm">{msg.message}</p>
+                                    <p className={`text-xs mt-1 ${msg.sender === 'customer' ? 'text-blue-200' : 'text-gray-500'}`}>
+                                      {msg.time}
+                                    </p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                            <Button variant="outline" className="w-full mt-3" onClick={() => setShowChatModal(true)}>
+                              Open Full Chat
+                            </Button>
+                          </CardContent>
+                        </Card>
+
+                        {/* Contract Generation */}
+                        <Card className="border-2 border-dashed border-gray-300">
+                          <CardHeader>
+                            <CardTitle className="text-base flex items-center">
+                              <FileSignature className="w-5 h-5 mr-2 text-blue-600" />
+                              Smart Contract
+                            </CardTitle>
+                            <CardDescription>
+                              Once you agree on the price, generate a legally binding smart contract
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent>
+                            {!contractGenerated ? (
+                              <div className="space-y-4">
+                                <div>
+                                  <label className="text-sm font-medium text-gray-700 block mb-2">Agreed Price (£)</label>
+                                  <Input 
+                                    placeholder="Enter agreed amount"
+                                    value={agreedPrice}
+                                    onChange={(e) => setAgreedPrice(e.target.value)}
+                                  />
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                  <div>
+                                    <label className="text-sm font-medium text-gray-700 block mb-2">Start Date</label>
+                                    <Input type="date" />
+                                  </div>
+                                  <div>
+                                    <label className="text-sm font-medium text-gray-700 block mb-2">Completion Date</label>
+                                    <Input type="date" />
+                                  </div>
+                                </div>
+                                <Button 
+                                  className="w-full bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                                  onClick={handleGenerateContract}
+                                  disabled={!agreedPrice}
+                                >
+                                  <Handshake className="w-4 h-4 mr-2" />
+                                  Generate Smart Contract
+                                </Button>
+                              </div>
+                            ) : (
+                              <div className="text-center py-6">
+                                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                  <CheckCircle2 className="w-8 h-8 text-green-600" />
+                                </div>
+                                <h4 className="font-semibold text-lg text-gray-900">Contract Generated!</h4>
+                                <p className="text-gray-600 mt-1">Contract #BK-2024-00127</p>
+                                <div className="flex justify-center space-x-3 mt-4">
+                                  <Button variant="outline" size="sm">
+                                    <Eye className="w-4 h-4 mr-1" />
+                                    View Contract
+                                  </Button>
+                                  <Button variant="outline" size="sm">
+                                    <Download className="w-4 h-4 mr-1" />
+                                    Download PDF
+                                  </Button>
+                                </div>
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+
+                        <div className="flex justify-between">
+                          <Button variant="outline" onClick={() => setProjectStep(2)}>
+                            Back
+                          </Button>
+                          <Button 
+                            onClick={() => {
+                              setShowNewProjectModal(false);
+                              setProjectStep(1);
+                              setContractGenerated(false);
+                            }} 
+                            className="bg-green-600 hover:bg-green-700 text-white"
+                          >
+                            <CheckCircle2 className="w-4 h-4 mr-2" />
+                            Create Project
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* Chat Modal */}
+            {showChatModal && (
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                <Card className="w-full max-w-2xl mx-4 h-[600px] flex flex-col">
+                  <CardHeader className="border-b">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                          <HardHat className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-base">{selectedContractor?.name || 'Contractor'}</CardTitle>
+                          <p className="text-sm text-green-600">● Online</p>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" onClick={() => setShowChatModal(false)}>
+                        <X className="w-5 h-5" />
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex-1 overflow-auto p-4">
+                    <div className="space-y-4">
+                      {mockMessages.map((msg) => (
+                        <div key={msg.id} className={`flex ${msg.sender === 'customer' ? 'justify-end' : 'justify-start'}`}>
+                          <div className={`max-w-[70%] p-3 rounded-lg ${
+                            msg.sender === 'customer' 
+                              ? 'bg-blue-600 text-white' 
+                              : 'bg-gray-100 text-gray-900'
+                          }`}>
+                            <p className="text-sm">{msg.message}</p>
+                            <p className={`text-xs mt-1 ${msg.sender === 'customer' ? 'text-blue-200' : 'text-gray-500'}`}>
+                              {msg.time}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <div className="p-4 border-t">
+                    <div className="flex space-x-2">
+                      <Input 
+                        placeholder="Type a message..."
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                      />
+                      <Button onClick={handleSendMessage} className="bg-blue-600 hover:bg-blue-700 text-white">
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            )}
+
             <div className="flex justify-between items-center">
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">Projects</h2>
                 <p className="text-gray-600">Manage renovation and improvement projects</p>
               </div>
-              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
+              <Button 
+                className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white"
+                onClick={handleCreateProject}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 New Project
               </Button>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Active Projects</p>
+                  <p className="text-2xl font-bold">2</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Total Budget</p>
+                  <p className="text-2xl font-bold">£125K</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Contractors</p>
+                  <p className="text-2xl font-bold">3</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Contracts</p>
+                  <p className="text-2xl font-bold">2</p>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Project Cards */}
@@ -469,6 +960,12 @@ const MyProperties = () => {
                           <Badge className={getStatusColor(project.status)}>
                             {project.status.replace('_', ' ').toUpperCase()}
                           </Badge>
+                          {project.hasContract && (
+                            <Badge className="bg-purple-100 text-purple-700 border-0">
+                              <FileSignature className="w-3 h-3 mr-1" />
+                              Contract
+                            </Badge>
+                          )}
                         </div>
                         <p className="text-sm text-gray-600 mt-1">
                           <MapPin className="w-4 h-4 inline mr-1" />
@@ -479,9 +976,18 @@ const MyProperties = () => {
                           {project.builder}
                         </p>
                       </div>
-                      <Button variant="ghost" size="sm">
-                        <MoreVertical className="w-4 h-4" />
-                      </Button>
+                      <div className="flex space-x-2">
+                        <Button variant="outline" size="sm" onClick={() => {
+                          setSelectedContractor(mockPortalContractors.find(c => c.id === project.contractorId));
+                          setShowChatModal(true);
+                        }}>
+                          <MessageSquare className="w-4 h-4 mr-1" />
+                          Chat
+                        </Button>
+                        <Button variant="ghost" size="sm">
+                          <MoreVertical className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
 
                     <div className="mt-4">
@@ -497,7 +1003,7 @@ const MyProperties = () => {
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-3 gap-4">
+                    <div className="mt-4 grid grid-cols-4 gap-4">
                       <div className="bg-gray-50 rounded-lg p-3">
                         <p className="text-xs text-gray-500">Budget</p>
                         <p className="font-semibold">£{project.budget.toLocaleString()}</p>
@@ -510,11 +1016,67 @@ const MyProperties = () => {
                         <p className="text-xs text-gray-500">Remaining</p>
                         <p className="font-semibold text-green-600">£{(project.budget - project.spent).toLocaleString()}</p>
                       </div>
+                      <div className="bg-gray-50 rounded-lg p-3">
+                        <p className="text-xs text-gray-500">Start Date</p>
+                        <p className="font-semibold">{project.startDate}</p>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
               ))}
             </div>
+
+            {/* Featured Contractors */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-lg">Featured Contractors in Your Area</CardTitle>
+                    <CardDescription>Verified professionals ready to help with your projects</CardDescription>
+                  </div>
+                  <Button variant="outline">
+                    View All
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-4">
+                  {mockPortalContractors.slice(0, 4).map((contractor) => (
+                    <div key={contractor.id} className="p-4 border rounded-lg hover:shadow-md transition-all">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-start space-x-3">
+                          <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <HardHat className="w-6 h-6 text-gray-600" />
+                          </div>
+                          <div>
+                            <div className="flex items-center space-x-2">
+                              <h4 className="font-semibold">{contractor.name}</h4>
+                              {contractor.verified && (
+                                <Shield className="w-4 h-4 text-green-600" />
+                              )}
+                            </div>
+                            <div className="flex items-center space-x-2 mt-1 text-sm text-gray-600">
+                              <Star className="w-4 h-4 text-amber-500" />
+                              <span>{contractor.rating}</span>
+                              <span>•</span>
+                              <span>{contractor.reviews} reviews</span>
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">{contractor.location}</p>
+                          </div>
+                        </div>
+                        <Button size="sm" variant="outline" onClick={() => {
+                          setSelectedContractor(contractor);
+                          setShowChatModal(true);
+                        }}>
+                          Contact
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </div>
         );
 
