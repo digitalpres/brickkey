@@ -4,7 +4,8 @@ import {
   FolderOpen, Hammer, Receipt, Brain, FileText, Image, Settings, Bell,
   ChevronRight, Calendar, Clock, CheckCircle2, AlertCircle, Eye, Download,
   PoundSterling, BarChart3, Lightbulb, ArrowUpRight, ArrowDownRight, X,
-  Filter, Search, MoreVertical, Edit, Trash2, Building2
+  Filter, Search, MoreVertical, Edit, Trash2, Building2, Mail, Send,
+  FileSpreadsheet, Printer, Share2, CalendarDays
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
