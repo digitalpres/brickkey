@@ -5,13 +5,20 @@ import { Input } from '../components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { featuredProperties } from '../mock';
+import { useAuth } from '../context/AuthContext';
 
 const PropertySearch = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [propertyType, setPropertyType] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
+  const { isAuthenticated } = useAuth();
+
+  // Redirect to get-started if not authenticated
+  if (!isAuthenticated) {
+    return <Navigate to="/get-started" replace />;
+  }
 
   const handleSearch = (e) => {
     e.preventDefault();
