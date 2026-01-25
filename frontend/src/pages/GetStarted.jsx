@@ -142,9 +142,34 @@ const GetStarted = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
-    console.log('Form submitted:', { ...formData, userType: selectedType, authMode });
-    // For now, redirect to my-properties
-    window.location.href = '/my-properties';
+    
+    if (authMode === 'login') {
+      const result = login(formData.email, formData.password, selectedType);
+      if (result.success) {
+        navigate('/my-properties');
+      } else {
+        setError(result.error);
+      }
+    } else {
+      // Signup
+      const result = signup({
+        ...formData,
+        userType: selectedType
+      });
+      if (result.success) {
+        navigate('/my-properties');
+      } else {
+        setError(result.error || 'Signup failed');
+      }
+    }
+  };
+
+  const fillTestCredentials = () => {
+    setFormData({
+      ...formData,
+      email: 'test@brickkey.com',
+      password: 'test123'
+    });
   };
 
   const selectedTypeData = userTypes.find(t => t.id === selectedType);
