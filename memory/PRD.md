@@ -140,4 +140,10 @@ Build "Brickkey," a comprehensive property intelligence platform that:
   - Enhanced Monthly Revenue chart with gradient bars, tooltips, hover states, and summary statistics
   - Added **Milestones tab** with payment milestone tracking per project, progress bars, and status badges
   - Added **Reviews tab** with rating breakdown visualization and individual review cards
+  - Added **Manage Ad tab** with:
+    - Ad performance metrics (12,847 views, 1,543 clicks, 287 enquiries, 52 jobs won)
+    - Performance chart over time
+    - Services Offered management with active/inactive toggles
+    - Recent Enquiries list with status tracking (New/Replied/Won/Lost)
+    - Conversion Funnel visualization (Views → Clicks → Enquiries → Replied → Jobs Won)
   - Added Upcoming Milestone Payments and Recent Reviews sections to Overview
