@@ -56,7 +56,9 @@ const HomePage = () => {
               <Link to="/search">
                 <Button variant="outline" className="border-gray-300">Search Properties</Button>
               </Link>
-              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
+              <Link to="/get-started">
+                <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white shadow-lg">Get Started</Button>
+              </Link>
             </div>
           </div>
         </div>
