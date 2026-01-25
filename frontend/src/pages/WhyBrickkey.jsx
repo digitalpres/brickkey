@@ -532,13 +532,12 @@ const WhyBrickkey = () => {
       <footer className="bg-slate-900 text-white py-12">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-2 mb-6 md:mb-0">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
-                alt="Brickkey Logo" 
-                className="h-8 w-auto"
-              />
-              <span className="text-gray-400">© 2024 Brickkey. All rights reserved.</span>
+            <div className="flex items-center space-x-3 mb-6 md:mb-0">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-red-500 rounded-lg flex items-center justify-center">
+                <KeyRound className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xl font-bold">Brickkey</span>
+              <span className="text-gray-400">© 2025 All rights reserved.</span>
             </div>
             <div className="flex space-x-8">
               <Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link>
