@@ -47,18 +47,36 @@ Build "Brickkey," a comprehensive property intelligence platform that:
   - **Overview** with stats, enhanced monthly revenue chart with gradient bars, tooltips, and summary stats
   - **My Jobs** with search/filter by property/postcode/client
   - **Milestones** - Payment milestone tracking per project with progress bars and status
-  - **Manage Ad** - NEW! Ad performance analytics with:
-    - Performance metrics (Views, Clicks, Enquiries, Replied, Jobs Won)
-    - Ad Performance Over Time chart
-    - Services Offered management with toggle switches
-    - Recent Enquiries list with status (New/Replied/Won/Lost)
-    - Conversion Funnel visualization
+  - **Manage Ad** - Ad performance analytics with views, clicks, enquiries, jobs won, services management
   - **Invoices** management with create invoice modal
   - **Messages/Chat** with clients
   - **Reviews** - Client reviews with rating breakdown and individual review cards
   - **Work Gallery** with before/after/progress photos
   - **Earnings** tracking (monthly/yearly)
   - **Settings** for business profile
+
+- **Professional Dashboard (`/professional`)** - Property Professional dashboard with:
+  - **Overview** with stats (searches, spending, saved properties, clients won)
+  - **Property Searches** - Search history with report type and cost tracking
+  - **Billing & Usage** - Subscription plan, usage breakdown, billing history
+  - **Data Analysis** - Market trends, area price analysis, property type breakdown
+  - **AI Insights** - AI-powered market analysis with query input and insights cards
+  - **Compare Properties** - Side-by-side property comparison tool
+  - **My Notes** - Personal notes and reports linked to properties
+  - **Manage Ad** - Ad performance with services and enquiries
+  - **Settings** for professional profile
+
+- **Estate Agent Dashboard (`/agent`)** - Estate Agent dashboard with:
+  - **Overview** with stats (listings, active, under offer, sold, views, enquiries)
+  - **My Listings** - Property listings with images, status, views, enquiries
+  - **Property Searches** - Search history and report downloads
+  - **Billing & Usage** - Subscription plan, usage tracking, commission YTD
+  - **Data Analysis** - Listing performance, conversion rates, market stats
+  - **AI Insights** - AI pricing recommendations, hot lead alerts, market insights
+  - **Compare Properties** - Side-by-side listing comparison
+  - **My Notes** - Client notes and property observations
+  - **Manage Ad** - Ad performance with services and enquiries (viewings, deals)
+  - **Settings** for agency profile
 
 #### Authentication & Routing
 - Frontend-only auth using React Context + localStorage
