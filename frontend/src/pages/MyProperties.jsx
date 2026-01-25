@@ -958,25 +958,25 @@ const MyProperties = () => {
               <Card>
                 <CardContent className="p-4">
                   <p className="text-sm text-gray-600">Active Projects</p>
-                  <p className="text-2xl font-bold">2</p>
+                  <p className="text-2xl font-bold">{projects.filter(p => p.status !== 'completed').length}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4">
                   <p className="text-sm text-gray-600">Total Budget</p>
-                  <p className="text-2xl font-bold">£125K</p>
+                  <p className="text-2xl font-bold">£{(projects.reduce((sum, p) => sum + p.budget, 0) / 1000).toFixed(0)}K</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4">
                   <p className="text-sm text-gray-600">Contractors</p>
-                  <p className="text-2xl font-bold">3</p>
+                  <p className="text-2xl font-bold">{new Set(projects.map(p => p.builder).filter(b => b !== 'TBD')).size}</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4">
                   <p className="text-sm text-gray-600">Contracts</p>
-                  <p className="text-2xl font-bold">2</p>
+                  <p className="text-2xl font-bold">{projects.filter(p => p.hasContract).length}</p>
                 </CardContent>
               </Card>
             </div>
