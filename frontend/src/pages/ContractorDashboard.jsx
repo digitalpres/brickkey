@@ -392,20 +392,156 @@ const ContractorDashboard = () => {
               </CardContent>
             </Card>
 
-            {/* Monthly Revenue Chart */}
+            {/* Monthly Revenue Chart - Enhanced */}
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-base">Monthly Revenue ({new Date().getFullYear()})</CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-base">Monthly Revenue ({new Date().getFullYear()})</CardTitle>
+                  <div className="flex items-center space-x-4 text-sm">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-blue-500 rounded mr-2" />
+                      <span className="text-gray-600">Current Month</span>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-blue-200 rounded mr-2" />
+                      <span className="text-gray-600">Other Months</span>
+                    </div>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent>
-                <div className="flex items-end space-x-2 h-48">
-                  {mockMonthlyStats.map((stat, idx) => (
-                    <div key={idx} className="flex-1 flex flex-col items-center">
-                      <div 
-                        className={`w-full rounded-t-md ${idx === new Date().getMonth() ? 'bg-blue-500' : 'bg-blue-200'}`}
-                        style={{ height: `${(stat.revenue / 80000) * 100}%` }}
-                      />
-                      <p className="text-xs text-gray-500 mt-2">{stat.month}</p>
+                <div className="flex items-end space-x-2 h-56">
+                  {mockMonthlyStats.map((stat, idx) => {
+                    const isCurrentMonth = idx === new Date().getMonth();
+                    const barHeight = Math.max((stat.revenue / 80000) * 100, 8);
+                    return (
+                      <div key={idx} className="flex-1 flex flex-col items-center group cursor-pointer">
+                        {/* Tooltip */}
+                        <div className="opacity-0 group-hover:opacity-100 transition-opacity mb-2 bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap">
+                          £{stat.revenue.toLocaleString()} • {stat.jobs} jobs
+                        </div>
+                        {/* Bar */}
+                        <div 
+                          className={`w-full rounded-t-md transition-all duration-300 group-hover:opacity-80 ${
+                            isCurrentMonth 
+                              ? 'bg-gradient-to-t from-blue-600 to-blue-400 shadow-lg' 
+                              : 'bg-gradient-to-t from-blue-300 to-blue-200'
+                          }`}
+                          style={{ height: `${barHeight}%`, minHeight: '20px' }}
+                        />
+                        {/* Label */}
+                        <p className={`text-xs mt-2 ${isCurrentMonth ? 'font-bold text-blue-600' : 'text-gray-500'}`}>
+                          {stat.month}
+                        </p>
+                        {/* Revenue label for current month */}
+                        {isCurrentMonth && (
+                          <p className="text-xs font-semibold text-blue-600">
+                            £{(stat.revenue / 1000).toFixed(0)}k
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                {/* Summary row */}
+                <div className="flex items-center justify-between mt-4 pt-4 border-t">
+                  <div className="text-sm text-gray-600">
+                    <span className="font-semibold text-gray-900">Total YTD:</span> £{mockMonthlyStats.reduce((sum, s) => sum + s.revenue, 0).toLocaleString()}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    <span className="font-semibold text-gray-900">Avg Monthly:</span> £{Math.round(mockMonthlyStats.reduce((sum, s) => sum + s.revenue, 0) / 12).toLocaleString()}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    <span className="font-semibold text-gray-900">Best Month:</span> {mockMonthlyStats.reduce((best, s) => s.revenue > best.revenue ? s : best).month} (£{mockMonthlyStats.reduce((best, s) => s.revenue > best.revenue ? s : best).revenue.toLocaleString()})
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Milestone Payments Overview */}
+            <Card>
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-base">Upcoming Milestone Payments</CardTitle>
+                  <Button variant="outline" size="sm" onClick={() => setActiveTab('milestones')}>
+                    View All
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {mockMilestones.flatMap(project => 
+                    project.milestones
+                      .filter(m => m.status === 'pending' || m.status === 'in_progress')
+                      .map(milestone => ({
+                        ...milestone,
+                        projectName: project.projectName,
+                        client: project.client
+                      }))
+                  ).slice(0, 3).map((milestone, idx) => (
+                    <div key={idx} className="flex items-center justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                          milestone.status === 'in_progress' ? 'bg-blue-100' : 'bg-amber-100'
+                        }`}>
+                          <Target className={`w-5 h-5 ${milestone.status === 'in_progress' ? 'text-blue-600' : 'text-amber-600'}`} />
+                        </div>
+                        <div>
+                          <p className="font-medium text-sm">{milestone.name}</p>
+                          <p className="text-xs text-gray-500">{milestone.projectName} • {milestone.client}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-semibold text-green-600">£{milestone.amount.toLocaleString()}</p>
+                        <p className="text-xs text-gray-500">Due: {new Date(milestone.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Reviews */}
+            <Card>
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3">
+                    <CardTitle className="text-base">Recent Reviews</CardTitle>
+                    <div className="flex items-center bg-amber-100 px-2 py-1 rounded-full">
+                      <Star className="w-4 h-4 text-amber-500 fill-amber-500 mr-1" />
+                      <span className="text-sm font-semibold text-amber-700">4.8</span>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" onClick={() => setActiveTab('reviews')}>
+                    View All
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {mockReviews.slice(0, 2).map((review) => (
+                    <div key={review.id} className="p-4 bg-gray-50 rounded-lg">
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                            {review.avatar}
+                          </div>
+                          <div>
+                            <p className="font-medium text-sm">{review.client}</p>
+                            <p className="text-xs text-gray-500">{review.projectName}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              className={`w-4 h-4 ${i < review.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'}`} 
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-sm text-gray-600 italic">"{review.review}"</p>
+                      <p className="text-xs text-gray-400 mt-2">{new Date(review.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                     </div>
                   ))}
                 </div>
