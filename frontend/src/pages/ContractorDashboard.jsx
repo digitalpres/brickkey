@@ -1151,6 +1151,243 @@ const ContractorDashboard = () => {
           </div>
         );
 
+      case 'reviews':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Client Reviews</h2>
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center bg-amber-100 px-4 py-2 rounded-full">
+                  <Star className="w-5 h-5 text-amber-500 fill-amber-500 mr-2" />
+                  <span className="text-lg font-bold text-amber-700">4.8</span>
+                  <span className="text-sm text-amber-600 ml-1">/ 5.0</span>
+                </div>
+                <Badge className="bg-green-100 text-green-700 border-0">{mockReviews.length} Reviews</Badge>
+              </div>
+            </div>
+
+            {/* Rating Breakdown */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Rating Breakdown</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    {[5, 4, 3, 2, 1].map((rating) => {
+                      const count = mockReviews.filter(r => r.rating === rating).length;
+                      const percentage = (count / mockReviews.length) * 100;
+                      return (
+                        <div key={rating} className="flex items-center space-x-3">
+                          <span className="text-sm font-medium w-8">{rating} ★</span>
+                          <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div 
+                              className="h-full bg-amber-400 rounded-full" 
+                              style={{ width: `${percentage}%` }}
+                            />
+                          </div>
+                          <span className="text-sm text-gray-500 w-8">{count}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="flex flex-col items-center justify-center">
+                    <div className="text-6xl font-bold text-gray-900">4.8</div>
+                    <div className="flex items-center mt-2">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className={`w-6 h-6 ${i < 5 ? 'text-amber-400 fill-amber-400' : 'text-gray-300'}`} />
+                      ))}
+                    </div>
+                    <p className="text-sm text-gray-500 mt-2">Based on {mockReviews.length} reviews</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* All Reviews */}
+            <div className="space-y-4">
+              {mockReviews.map((review) => (
+                <Card key={review.id}>
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-lg font-semibold">
+                          {review.avatar}
+                        </div>
+                        <div>
+                          <p className="font-semibold">{review.client}</p>
+                          <p className="text-sm text-gray-500">{review.projectName}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="flex items-center mb-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              className={`w-5 h-5 ${i < review.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'}`} 
+                            />
+                          ))}
+                        </div>
+                        <p className="text-xs text-gray-500">
+                          {new Date(review.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="text-gray-700 leading-relaxed">"{review.review}"</p>
+                    <div className="flex items-center space-x-4 mt-4 pt-4 border-t">
+                      <Button variant="ghost" size="sm">
+                        <MessageSquare className="w-4 h-4 mr-2" />
+                        Reply
+                      </Button>
+                      <Button variant="ghost" size="sm">
+                        Share
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'milestones':
+        return (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-900">Milestone Payments</h2>
+              <div className="flex items-center space-x-3">
+                <Badge className="bg-green-100 text-green-700 border-0">
+                  £{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'paid').reduce((sum, m) => sum + m.amount, 0).toLocaleString()} Received
+                </Badge>
+                <Badge className="bg-amber-100 text-amber-700 border-0">
+                  £{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'pending' || m.status === 'in_progress').reduce((sum, m) => sum + m.amount, 0).toLocaleString()} Pending
+                </Badge>
+              </div>
+            </div>
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-4 gap-4">
+              <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-green-100">Milestones Completed</p>
+                  <p className="text-3xl font-bold">{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'paid').length}</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-blue-100">In Progress</p>
+                  <p className="text-3xl font-bold">{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'in_progress').length}</p>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-amber-500 to-amber-600 text-white">
+                <CardContent className="p-4">
+                  <p className="text-sm text-amber-100">Pending Payment</p>
+                  <p className="text-3xl font-bold">{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'pending').length}</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-sm text-gray-600">Upcoming</p>
+                  <p className="text-3xl font-bold">{mockMilestones.flatMap(p => p.milestones).filter(m => m.status === 'upcoming').length}</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Projects with Milestones */}
+            {mockMilestones.map((project) => {
+              const totalValue = project.milestones.reduce((sum, m) => sum + m.amount, 0);
+              const paidValue = project.milestones.filter(m => m.status === 'paid').reduce((sum, m) => sum + m.amount, 0);
+              const progress = (paidValue / totalValue) * 100;
+              
+              return (
+                <Card key={project.id}>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-lg">{project.projectName}</CardTitle>
+                        <CardDescription>{project.client}</CardDescription>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-gray-500">Total Contract</p>
+                        <p className="text-xl font-bold">£{totalValue.toLocaleString()}</p>
+                      </div>
+                    </div>
+                    {/* Progress bar */}
+                    <div className="mt-4">
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-600">Payment Progress</span>
+                        <span className="font-medium">{progress.toFixed(0)}% (£{paidValue.toLocaleString()} received)</span>
+                      </div>
+                      <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full transition-all duration-500"
+                          style={{ width: `${progress}%` }}
+                        />
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {project.milestones.map((milestone, idx) => (
+                        <div 
+                          key={milestone.id}
+                          className={`flex items-center justify-between p-4 rounded-lg border-2 ${
+                            milestone.status === 'paid' ? 'bg-green-50 border-green-200' :
+                            milestone.status === 'in_progress' ? 'bg-blue-50 border-blue-200' :
+                            milestone.status === 'pending' ? 'bg-amber-50 border-amber-200' :
+                            'bg-gray-50 border-gray-200'
+                          }`}
+                        >
+                          <div className="flex items-center space-x-4">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                              milestone.status === 'paid' ? 'bg-green-500 text-white' :
+                              milestone.status === 'in_progress' ? 'bg-blue-500 text-white' :
+                              milestone.status === 'pending' ? 'bg-amber-500 text-white' :
+                              'bg-gray-300 text-gray-600'
+                            }`}>
+                              {milestone.status === 'paid' ? (
+                                <CheckCircle2 className="w-5 h-5" />
+                              ) : (
+                                <span className="text-sm font-bold">{idx + 1}</span>
+                              )}
+                            </div>
+                            <div>
+                              <p className="font-medium">{milestone.name}</p>
+                              <p className="text-sm text-gray-500">
+                                {milestone.status === 'paid' 
+                                  ? `Paid on ${new Date(milestone.paidDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`
+                                  : `Due: ${new Date(milestone.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`
+                                }
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-4">
+                            <p className={`text-lg font-bold ${
+                              milestone.status === 'paid' ? 'text-green-600' :
+                              milestone.status === 'pending' ? 'text-amber-600' :
+                              'text-gray-600'
+                            }`}>
+                              £{milestone.amount.toLocaleString()}
+                            </p>
+                            <Badge className={`${
+                              milestone.status === 'paid' ? 'bg-green-100 text-green-700' :
+                              milestone.status === 'in_progress' ? 'bg-blue-100 text-blue-700' :
+                              milestone.status === 'pending' ? 'bg-amber-100 text-amber-700' :
+                              'bg-gray-100 text-gray-700'
+                            } border-0`}>
+                              {milestone.status === 'in_progress' ? 'In Progress' : milestone.status.charAt(0).toUpperCase() + milestone.status.slice(1)}
+                            </Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        );
+
       default:
         return null;
     }
