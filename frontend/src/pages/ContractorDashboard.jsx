@@ -122,6 +122,87 @@ const mockMonthlyStats = [
   { month: 'Dec', revenue: 41000, jobs: 2 },
 ];
 
+// Mock Reviews Data
+const mockReviews = [
+  {
+    id: 1,
+    client: 'Sarah Johnson',
+    projectName: 'Bathroom Refurbishment',
+    rating: 5,
+    review: 'Absolutely fantastic work! The team was professional, tidy, and completed everything on time. Highly recommend!',
+    date: '2023-12-20',
+    avatar: 'S'
+  },
+  {
+    id: 2,
+    client: 'David Taylor',
+    projectName: 'Extension Build',
+    rating: 5,
+    review: 'Excellent quality workmanship. Communication was great throughout the project. Very happy with the results.',
+    date: '2023-11-05',
+    avatar: 'D'
+  },
+  {
+    id: 3,
+    client: 'John Smith',
+    projectName: 'Kitchen Renovation',
+    rating: 4,
+    review: 'Great work on the kitchen so far. Minor delays but the quality is excellent. Would use again.',
+    date: '2024-02-10',
+    avatar: 'J'
+  },
+  {
+    id: 4,
+    client: 'Emma Wilson',
+    projectName: 'Garden Landscaping',
+    rating: 5,
+    review: 'Transformed our garden completely! Very creative ideas and beautiful execution.',
+    date: '2024-02-15',
+    avatar: 'E'
+  },
+];
+
+// Mock Milestones Data
+const mockMilestones = [
+  {
+    id: 1,
+    jobId: 1,
+    projectName: 'Kitchen Renovation',
+    client: 'John Smith',
+    milestones: [
+      { id: 1, name: 'Initial deposit', amount: 9000, status: 'paid', dueDate: '2024-01-15', paidDate: '2024-01-15' },
+      { id: 2, name: 'Demolition complete', amount: 6000, status: 'paid', dueDate: '2024-01-25', paidDate: '2024-01-26' },
+      { id: 3, name: 'Plumbing & electrical', amount: 8500, status: 'paid', dueDate: '2024-02-05', paidDate: '2024-02-05' },
+      { id: 4, name: 'Units installed', amount: 8500, status: 'pending', dueDate: '2024-02-20', paidDate: null },
+      { id: 5, name: 'Final completion', amount: 13000, status: 'upcoming', dueDate: '2024-03-15', paidDate: null },
+    ]
+  },
+  {
+    id: 2,
+    jobId: 4,
+    projectName: 'Garden Landscaping',
+    client: 'Emma Wilson',
+    milestones: [
+      { id: 1, name: 'Deposit', amount: 2500, status: 'paid', dueDate: '2024-02-01', paidDate: '2024-02-01' },
+      { id: 2, name: 'Clearance complete', amount: 1500, status: 'paid', dueDate: '2024-02-08', paidDate: '2024-02-08' },
+      { id: 3, name: 'Patio laid', amount: 2500, status: 'in_progress', dueDate: '2024-02-18', paidDate: null },
+      { id: 4, name: 'Planting & finish', amount: 2000, status: 'upcoming', dueDate: '2024-02-28', paidDate: null },
+    ]
+  },
+  {
+    id: 3,
+    jobId: 3,
+    projectName: 'Loft Conversion',
+    client: 'Michael Brown',
+    milestones: [
+      { id: 1, name: 'Contract signed', amount: 13600, status: 'upcoming', dueDate: '2024-03-01', paidDate: null },
+      { id: 2, name: 'Structural work', amount: 20400, status: 'upcoming', dueDate: '2024-04-01', paidDate: null },
+      { id: 3, name: 'First fix', amount: 17000, status: 'upcoming', dueDate: '2024-05-01', paidDate: null },
+      { id: 4, name: 'Final completion', amount: 17000, status: 'upcoming', dueDate: '2024-06-01', paidDate: null },
+    ]
+  },
+];
+
 const ContractorDashboard = () => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
