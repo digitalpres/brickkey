@@ -541,9 +541,9 @@ const PropertySearch = () => {
                             </span>
                           </div>
                         </div>
-                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                        <Badge className="bg-green-100 text-green-700 border-green-200 font-semibold">
                           <TrendingUp className="w-3 h-3 mr-1" />
-                          +{Math.floor(Math.random() * 20 + 5)}% growth
+                          +{Math.floor(Math.random() * 20 + 8)}% value increase
                         </Badge>
                       </div>
 
