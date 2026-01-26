@@ -486,12 +486,12 @@ const PropertySearch = () => {
                 {/* Property Card */}
                 <Card className={`mb-4 overflow-hidden hover:shadow-lg transition-shadow ${property.featured ? 'ring-2 ring-blue-500' : ''}`}>
                   <div className="flex">
-                    {/* Property Image */}
-                    <div className="relative w-72 flex-shrink-0">
+                    {/* Property Image - Fixed Size */}
+                    <div className="relative w-80 h-56 flex-shrink-0">
                       <img 
                         src={property.image} 
                         alt={property.address}
-                        className="w-full h-full object-cover min-h-[220px]"
+                        className="w-full h-full object-cover"
                       />
                       {property.featured && (
                         <div className="absolute top-3 left-3">
