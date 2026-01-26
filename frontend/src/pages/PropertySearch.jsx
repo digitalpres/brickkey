@@ -311,7 +311,7 @@ const PropertySearch = () => {
                 <SelectValue placeholder="Min Price" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No min</SelectItem>
+                <SelectItem value="no-min">No min</SelectItem>
                 <SelectItem value="100000">£100,000</SelectItem>
                 <SelectItem value="200000">£200,000</SelectItem>
                 <SelectItem value="300000">£300,000</SelectItem>
@@ -327,7 +327,7 @@ const PropertySearch = () => {
                 <SelectValue placeholder="Max Price" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No max</SelectItem>
+                <SelectItem value="no-max">No max</SelectItem>
                 <SelectItem value="250000">£250,000</SelectItem>
                 <SelectItem value="500000">£500,000</SelectItem>
                 <SelectItem value="750000">£750,000</SelectItem>
@@ -343,7 +343,7 @@ const PropertySearch = () => {
                 <SelectValue placeholder="Min Beds" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No min</SelectItem>
+                <SelectItem value="no-min">No min</SelectItem>
                 <SelectItem value="1">1 bed</SelectItem>
                 <SelectItem value="2">2 beds</SelectItem>
                 <SelectItem value="3">3 beds</SelectItem>
@@ -358,7 +358,7 @@ const PropertySearch = () => {
                 <SelectValue placeholder="Max Beds" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No max</SelectItem>
+                <SelectItem value="no-max">No max</SelectItem>
                 <SelectItem value="1">1 bed</SelectItem>
                 <SelectItem value="2">2 beds</SelectItem>
                 <SelectItem value="3">3 beds</SelectItem>
