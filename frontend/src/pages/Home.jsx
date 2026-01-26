@@ -179,104 +179,137 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Right Side - Creative Video + Property Card Design */}
-            <div className="relative">
-              {/* Main Container with Perspective */}
-              <div className="relative" style={{ perspective: '1000px' }}>
+            {/* Right Side - Map Pin Video Design */}
+            <div className="relative flex items-center justify-center">
+              {/* Main Container */}
+              <div className="relative">
                 
-                {/* Video Card - Tilted Background */}
-                <div 
-                  className="relative w-full h-80 rounded-3xl overflow-hidden shadow-2xl"
-                  style={{ transform: 'rotateY(-5deg) rotateX(2deg)' }}
-                >
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  >
-                    <source src="https://customer-assets.emergentagent.com/job_proppassport/artifacts/k2uy1znh_602616_Cities_City_3840x2160.mp4" type="video/mp4" />
-                  </video>
-                  
-                  {/* Video Overlay with Title */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent">
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <p className="text-white/80 text-sm font-medium mb-1">Every property tells a story</p>
-                      <h3 className="text-white text-2xl md:text-3xl font-bold leading-tight">
-                        Not Every Property
-                        <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-red-400">
-                          Is The Same
-                        </span>
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Decorative Corner Elements */}
-                  <div className="absolute top-4 left-4 w-12 h-12 border-l-2 border-t-2 border-white/40 rounded-tl-lg" />
-                  <div className="absolute top-4 right-4 w-12 h-12 border-r-2 border-t-2 border-white/40 rounded-tr-lg" />
+                {/* Glowing Background Effect */}
+                <div className="absolute inset-0 blur-3xl opacity-30">
+                  <div className="w-80 h-96 bg-gradient-to-b from-blue-500 via-red-500 to-transparent rounded-full" />
                 </div>
 
-                {/* Primrose Hill Property Card - Overlapping */}
-                <div 
-                  className="absolute -bottom-16 -right-4 w-72 bg-white rounded-2xl shadow-2xl p-5 border border-gray-100 animate-float"
-                  style={{ transform: 'rotateY(5deg)', animationDelay: '0.5s' }}
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <div>
-                      <h4 className="text-lg font-bold text-gray-900">42 Primrose Hill</h4>
-                      <p className="text-gray-500 text-sm">London NW3 3AB</p>
+                {/* Map Pin Shape */}
+                <div className="relative">
+                  {/* Pin Head - Video Container */}
+                  <div className="relative w-72 h-72 md:w-80 md:h-80">
+                    {/* Outer Ring */}
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-600 via-purple-500 to-red-500 p-1.5 shadow-2xl">
+                      {/* Inner Video Circle */}
+                      <div className="w-full h-full rounded-full overflow-hidden bg-white">
+                        <video
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover scale-125"
+                        >
+                          <source src="https://customer-assets.emergentagent.com/job_proppassport/artifacts/k2uy1znh_602616_Cities_City_3840x2160.mp4" type="video/mp4" />
+                        </video>
+                        
+                        {/* Video Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-full" />
+                        
+                        {/* Center Text on Video */}
+                        <div className="absolute inset-0 flex flex-col items-center justify-end pb-12">
+                          <p className="text-white/80 text-xs font-medium tracking-wider uppercase">Discover</p>
+                          <h3 className="text-white text-xl md:text-2xl font-bold text-center leading-tight px-8">
+                            Not Every Property
+                            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-red-300">
+                              Is The Same
+                            </span>
+                          </h3>
+                        </div>
+                      </div>
                     </div>
-                    <Badge className="bg-green-100 text-green-700 border-0 text-xs">Live</Badge>
-                  </div>
-                  
-                  <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-xl p-4 mb-3">
-                    <div className="text-xs text-gray-500 mb-1">AI Estimated Value</div>
-                    <div className="text-2xl font-bold text-gray-900">£1,450,000</div>
-                    <div className="flex items-center space-x-1 text-green-600 mt-1">
-                      <TrendingUp className="w-4 h-4" />
-                      <span className="text-sm font-semibold">+£200k (16%)</span>
-                    </div>
-                  </div>
-
-                  {/* Mini Metrics */}
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="bg-gray-50 rounded-lg p-2 text-center">
-                      <div className="text-lg font-bold text-gray-900">96.8%</div>
-                      <div className="text-xs text-gray-500">Confidence</div>
-                    </div>
-                    <div className="bg-gray-50 rounded-lg p-2 text-center">
-                      <div className="text-lg font-bold text-gray-900">24</div>
-                      <div className="text-xs text-gray-500">Comparables</div>
+                    
+                    {/* Pin Pointer */}
+                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2">
+                      <div className="w-0 h-0 border-l-[20px] border-r-[20px] border-t-[35px] border-l-transparent border-r-transparent border-t-gradient-to-b from-red-500 to-red-600" 
+                           style={{ borderTopColor: '#8B5CF6' }} />
+                      {/* Pin Shadow */}
+                      <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-black/20 rounded-full blur-sm" />
                     </div>
                   </div>
                 </div>
 
-                {/* Floating AI Badge - Top Left */}
-                <div className="absolute -top-4 left-8 bg-white rounded-xl shadow-lg p-3 border border-gray-100 animate-float">
+                {/* Primrose Hill Property Card - Info Popup Style */}
+                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 translate-x-2/3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden animate-float">
+                  {/* Card Header with gradient */}
+                  <div className="bg-gradient-to-r from-blue-600 to-red-500 px-4 py-2">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <MapPin className="w-4 h-4 text-white" />
+                        <span className="text-white font-semibold text-sm">Featured Property</span>
+                      </div>
+                      <Badge className="bg-white/20 text-white border-0 text-xs">Live</Badge>
+                    </div>
+                  </div>
+                  
+                  {/* Card Content */}
+                  <div className="p-4">
+                    <h4 className="text-lg font-bold text-gray-900">42 Primrose Hill</h4>
+                    <p className="text-gray-500 text-sm mb-3">London NW3 3AB</p>
+                    
+                    <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-xl p-3 mb-3">
+                      <div className="text-xs text-gray-500">AI Estimated Value</div>
+                      <div className="text-2xl font-bold text-gray-900">£1,450,000</div>
+                      <div className="flex items-center space-x-1 text-green-600 mt-1">
+                        <TrendingUp className="w-4 h-4" />
+                        <span className="text-sm font-semibold">+£200k (16%)</span>
+                      </div>
+                    </div>
+
+                    {/* Mini Stats Row */}
+                    <div className="flex items-center justify-between text-center">
+                      <div className="flex-1">
+                        <div className="text-lg font-bold text-gray-900">96.8%</div>
+                        <div className="text-xs text-gray-500">Confidence</div>
+                      </div>
+                      <div className="w-px h-8 bg-gray-200" />
+                      <div className="flex-1">
+                        <div className="text-lg font-bold text-gray-900">24</div>
+                        <div className="text-xs text-gray-500">Comparables</div>
+                      </div>
+                      <div className="w-px h-8 bg-gray-200" />
+                      <div className="flex-1">
+                        <div className="text-lg font-bold text-gray-900">A</div>
+                        <div className="text-xs text-gray-500">EPC</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Connector Line to Pin */}
+                  <div className="absolute left-0 top-1/2 transform -translate-x-full -translate-y-1/2">
+                    <div className="w-8 h-0.5 bg-gradient-to-r from-transparent via-gray-300 to-gray-300" />
+                  </div>
+                </div>
+
+                {/* Floating Badges */}
+                <div className="absolute -left-8 top-8 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float" style={{ animationDelay: '0.5s' }}>
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-red-500 rounded-lg flex items-center justify-center">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
                       <Brain className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-gray-900">AI Analyzed</div>
-                      <div className="text-xs text-gray-500">12,482 data points</div>
+                      <div className="text-xs font-bold text-gray-900">AI Powered</div>
+                      <div className="text-xs text-gray-500">Smart Insights</div>
                     </div>
                   </div>
                 </div>
 
-                {/* Floating Success Rate - Top Right */}
-                <div className="absolute -top-2 right-20 bg-white rounded-xl shadow-lg p-3 border border-gray-100 animate-float" style={{ animationDelay: '1.5s' }}>
+                <div className="absolute -left-4 bottom-16 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                      <CheckCircle2 className="w-4 h-4 text-green-600" />
+                    <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-gray-900">Planning</div>
-                      <div className="text-xs text-gray-500">92% Success</div>
+                      <div className="text-xs font-bold text-gray-900">Verified</div>
+                      <div className="text-xs text-gray-500">Data Sources</div>
                     </div>
                   </div>
                 </div>
+
               </div>
             </div>
           </div>
