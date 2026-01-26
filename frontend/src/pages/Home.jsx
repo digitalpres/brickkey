@@ -183,10 +183,35 @@ const HomePage = () => {
             <div className="relative flex items-center justify-center">
               <div className="relative">
                 
+                {/* Floating Badges - Top */}
+                <div className="absolute -left-12 -top-4 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float z-10">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                      <Brain className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-gray-900">AI Powered</div>
+                      <div className="text-xs text-gray-500">Smart Insights</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="absolute -right-8 -top-2 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float z-10" style={{ animationDelay: '1s' }}>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-gray-900">Verified</div>
+                      <div className="text-xs text-gray-500">Data Sources</div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Map Pin Shape */}
-                <div className="relative">
-                  {/* Pin Head - Video Container */}
-                  <div className="relative w-72 h-72 md:w-80 md:h-80">
+                <div className="relative mt-8">
+                  {/* Pin Head - Video Container - Bigger */}
+                  <div className="relative w-80 h-80 md:w-96 md:h-96">
                     {/* Outer Ring */}
                     <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-600 via-purple-500 to-red-500 p-1.5 shadow-2xl">
                       {/* Inner Video Circle */}
@@ -205,8 +230,8 @@ const HomePage = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-full" />
                         
                         {/* Center Text on Video */}
-                        <div className="absolute inset-0 flex flex-col items-center justify-end pb-14">
-                          <h3 className="text-white text-xl md:text-2xl font-bold text-center leading-tight px-6">
+                        <div className="absolute inset-0 flex flex-col items-center justify-end pb-16">
+                          <h3 className="text-white text-2xl md:text-3xl font-bold text-center leading-tight px-6">
                             Not Every Property
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-red-300">
                               Is The Same
@@ -218,14 +243,14 @@ const HomePage = () => {
                     
                     {/* Pin Pointer */}
                     <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
-                      <div className="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent" 
+                      <div className="w-0 h-0 border-l-[18px] border-r-[18px] border-t-[32px] border-l-transparent border-r-transparent" 
                            style={{ borderTopColor: '#8B5CF6' }} />
                     </div>
                   </div>
                 </div>
 
-                {/* Primrose Hill Card - Simple Popup */}
-                <div className="absolute -right-8 top-1/2 transform translate-x-2/3 -translate-y-1/2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-float">
+                {/* Primrose Hill Card - Below Pin */}
+                <div className="mt-12 w-64 mx-auto bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-float" style={{ animationDelay: '0.5s' }}>
                   <h4 className="text-base font-bold text-gray-900">42 Primrose Hill</h4>
                   <p className="text-gray-500 text-xs mb-3">London NW3 3AB</p>
                   
