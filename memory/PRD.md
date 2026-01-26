@@ -1,132 +1,94 @@
 # Brickkey - Property Intelligence Platform
 
 ## Original Problem Statement
-Build "Brickkey," a comprehensive property intelligence platform that:
-- Displays historic sold prices, comparable properties, and provides adjusted property valuations
-- Empowers homeowners to upload renovation documentation (photos, invoices, contracts) with AI verification
-- Implements a unique, permanent "Property Passport ID" for each property
-- Features role-based dashboards for Homeowners, Builders/Contractors, Agents, and Professionals
-
-## User Personas
-1. **Homeowners** - Document renovations, track property value, build property passport
-2. **Builders/Contractors** - Verify work, build trust with clients, grow reputation
-3. **Property Professionals** - Access comprehensive property data for valuations
-4. **Estate Agents** - Get accurate valuations and verified property information
-5. **Buyers** - Purchase one-time detailed property reports
+Build "Brickkey," a comprehensive property intelligence platform designed to be a single source of truth for properties. It aims to empower homeowners, buyers, and professionals by providing historic data, verified renovation records, and AI-driven insights, differentiating itself from listing-focused platforms like Rightmove and Zoopla.
 
 ## Core Requirements
-- Modern, data-driven landing page inspired by Rightmove/Zoopla
-- Property Search and Details pages
-- User dashboards based on role (Homeowner, Contractor, etc.)
-- Property comparison feature
-- Mock authentication system with test credentials
-- Digital Property Passport creation
+- **Digital Property Passport:** Display historical sold prices, planning history, EPC data, and allow homeowners to upload renovation documentation
+- **User Roles & Dashboards:** Homeowners, Builders/Contractors, Property Professionals/Estate Agents, and Buyers
+- **AI Assistant:** Chat assistant that answers questions about specific properties
+- **Search & Discovery:** Property search, tradesman finder, agent finder
+
+## Tech Stack
+- **Frontend:** React, Tailwind CSS, Shadcn UI, React Router
+- **Backend:** FastAPI (placeholder), MongoDB (not implemented)
+- **State Management:** React Context API, localStorage
+- **Authentication:** Mocked using React Context and localStorage
+
+---
 
 ## What's Been Implemented
 
-### Completed Features (as of January 2026)
+### January 2026
 
-#### Pages & Components
-- **Home (`/`)** - Landing page with hero, features, how it works, pricing sections
-  - Added "Why Brickkey" navigation link in header
-- **Why Brickkey (`/why-brickkey`)** - Feature page explaining platform differentiation
-  - Hero section explaining difference from Rightmove/Zoopla
-  - Problem statement section
-  - Comparison section
-  - Features section (Complete History, Verified Renovations, AI Insights, Trusted Professionals, Transparent Payments)
-  - User personas (Homeowners, Buyers, Professionals) with CTAs
-  - "Why No One Else Does This" section
-  - Final CTA section
-- **Get Started (`/get-started`)** - Multi-step user onboarding with role selection and auth
-  - Fixed Property Buyer login flow - now correctly shows login form instead of redirecting
-  - Button text changed to "Continue to Sign In" for consistency
-- **Property Search (`/search`)** - Search properties by address/postcode (public access)
-- **Property Details (`/property/:id`)** - Comprehensive property information page
-- **Property Compare (`/compare`)** - Side-by-side property comparison
-- **My Properties (`/my-properties`)** - Homeowner dashboard with all features
-- **Verify Ownership (`/verify-ownership`)** - Property claiming flow with Digital Property Passport
-- **Contractor Dashboard (`/contractor`)** - Builder/Contractor dashboard with full features
-- **Professional Dashboard (`/professional`)** - Property Professional dashboard
-- **Agent Dashboard (`/agent`)** - Estate Agent dashboard
-- **Buyer Dashboard (`/buyer`)** - Property Buyer dashboard with:
-  - Discover tab with property search
-  - Saved Properties
-  - My Reports (purchased reports)
-  - Compare Properties
-  - AI Advisor
-  - Affordability Calculator
-  - Price Alerts
-  - Settings
+#### Pages Created
+- [x] `Home.jsx` - Landing page with video background, 42 Primrose Hill showcase with renovation video
+- [x] `WhyBrickkey.jsx` - Why choose Brickkey page
+- [x] `Features.jsx` - Platform features showcase
+- [x] `Pricing.jsx` - Pricing plans for reports, tradesmen, agents
+- [x] `PropertySearch.jsx` - Rightmove-style property search with sticky map
+- [x] `FindTradesman.jsx` - Tradesman directory
+- [x] `FindAgent.jsx` - Estate agent directory
+- [x] `GetStarted.jsx` - User onboarding flow for all roles
+- [x] `PropertyDetails.jsx` - Individual property details
+- [x] `AIAssistant.jsx` - Created (empty, needs content)
 
-#### Recent Fixes (January 2026)
-- **Property Buyer Login Flow Fixed** - Buyers now correctly see login/signup form when selecting "Property Buyer" on the onboarding page
-- **Navigation Updated** - Added "Why Brickkey" link to Home page navigation
+#### Dashboards (Mocked)
+- [x] `MyProperties.jsx` - Homeowner dashboard
+- [x] `ContractorDashboard.jsx` - Builder/Contractor dashboard
+- [x] `ProfessionalDashboard.jsx` - Professional dashboard
+- [x] `AgentDashboard.jsx` - Estate agent dashboard
+- [x] `BuyerDashboard.jsx` - Property buyer dashboard
 
-### Test Credentials
-| User Type | Email | Password | Dashboard |
-|-----------|-------|----------|-----------|
+#### UI/UX Completed
+- [x] Consistent navigation bar across all pages
+- [x] Comprehensive footer on all main pages
+- [x] Value uplift video added to Home page (42 Primrose Hill section)
+- [x] Property search redesigned with "Top Value Achievers" theme
+- [x] Sticky interactive map on search page
+
+---
+
+## Prioritized Backlog
+
+### P0 - Critical
+1. **Populate AI Assistant Page** - Build sections for Buyers, Homeowners, Professionals with chat UI mockups
+2. **Backend Development** - FastAPI endpoints, MongoDB integration, authentication
+3. **Database Schema Design** - Users, Properties, Renovations, Documents
+
+### P1 - High Priority
+1. **Refactor Dashboard Components** - Break down 1000+ line files into smaller modules
+2. **Extract Footer Component** - Single reusable `<Footer />` component
+3. **Fix GetStarted.jsx Logic** - Simplify brittle user role handling
+
+### P2 - Medium Priority
+1. **Google Maps Integration** - Replace OpenStreetMap iframe (requires API key)
+2. **Video Background Reliability** - Check hero video loading issues
+
+### Future/Backlog
+1. Data ingestion pipelines (HM Land Registry, EPC)
+2. AI/ML valuation engine
+3. Smart contracts for transactions
+4. Download Passport functionality
+
+---
+
+## Test Credentials
+| Role | Email | Password | Redirect |
+|------|-------|----------|----------|
 | Homeowner | homeowner@brickkey.com | test123 | /my-properties |
 | Builder | builder@brickkey.com | test123 | /contractor |
 | Professional | professional@brickkey.com | test123 | /professional |
 | Agent | agent@brickkey.com | test123 | /agent |
 | Buyer | buyer@brickkey.com | test123 | /buyer |
 
-## Technical Architecture
+---
 
-```
-/app
-├── backend/
-│   └── server.py (placeholder)
-└── frontend/
-    ├── src/
-    │   ├── components/ui/ (Shadcn components)
-    │   ├── context/
-    │   │   └── AuthContext.js
-    │   ├── pages/
-    │   │   ├── Home.jsx
-    │   │   ├── WhyBrickkey.jsx (NEW)
-    │   │   ├── GetStarted.jsx
-    │   │   ├── PropertySearch.jsx
-    │   │   ├── PropertyDetails.jsx
-    │   │   ├── PropertyCompare.jsx
-    │   │   ├── MyProperties.jsx
-    │   │   ├── VerifyOwnership.jsx
-    │   │   ├── ContractorDashboard.jsx
-    │   │   ├── ProfessionalDashboard.jsx
-    │   │   ├── AgentDashboard.jsx
-    │   │   └── BuyerDashboard.jsx
-    │   ├── App.js
-    │   └── mock.js
-    └── package.json
-```
+## Known Issues
+- **Property Buyer Login Flow** - Fixed, awaiting user verification
+- **GetStarted.jsx Logic** - Complex and fragile, potential for regressions
 
-## Prioritized Backlog
-
-### P0 - Critical
-- [ ] Backend Development & Database Integration (MongoDB/FastAPI)
-- [ ] Replace all mock data with real API calls
-- [ ] Real authentication system
-
-### P1 - High Priority
-- [ ] Refactor MyProperties.jsx into smaller components (1100+ lines)
-- [ ] Refactor other dashboard components
-- [ ] Google Maps Integration (requires user API key)
-
-### P2 - Medium Priority
-- [ ] Data ingestion from HM Land Registry, EPC sources
-- [ ] ML-based valuation engine
-- [ ] AI document verification backend
-- [ ] Smart contract generation backend
-- [ ] "Download Passport" functionality
-
-### P3 - Future
-- [ ] Real payment integration
-- [ ] Email notifications
-- [ ] Mobile app
-
-## MOCKED Features (100% Frontend Prototype)
-- **ALL APIs** - Entire application is frontend-only
-- **Authentication** - Uses localStorage, no real auth
-- **Data** - All property, job, invoice, milestone, review data is hardcoded
-- **Chat** - Messages are mock data
-- **Payments** - No real payment processing
+## Architecture Notes
+- Entire app is frontend-only with mocked data
+- No real backend or database integration yet
+- Authentication via localStorage mock system
