@@ -3,7 +3,7 @@ import {
   Search, MapPin, Filter, Home, Bed, Bath, TrendingUp, ChevronRight, 
   SlidersHorizontal, Heart, ChevronDown, Map, Grid, List, Bell, Share2,
   Phone, Mail, Building2, Car, Trees, ArrowUpDown, X, KeyRound,
-  Star, CheckCircle2, ExternalLink, Maximize2
+  Star, CheckCircle2, ExternalLink, Maximize2, Award, Hammer, BarChart3
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
