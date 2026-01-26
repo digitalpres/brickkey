@@ -104,7 +104,7 @@ const PropertySearch = () => {
   const [minBeds, setMinBeds] = useState('');
   const [maxBeds, setMaxBeds] = useState('');
   const [radius, setRadius] = useState('1');
-  const [sortBy, setSortBy] = useState('price-high');
+  const [sortBy, setSortBy] = useState('value-growth');
   const [viewMode, setViewMode] = useState('list');
   const [savedProperties, setSavedProperties] = useState([]);
 
