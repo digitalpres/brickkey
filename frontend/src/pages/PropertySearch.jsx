@@ -500,7 +500,10 @@ const PropertySearch = () => {
                       />
                       {property.featured && (
                         <div className="absolute top-3 left-3">
-                          <Badge className="bg-blue-600 text-white">FEATURED</Badge>
+                          <Badge className="bg-gradient-to-r from-green-500 to-emerald-500 text-white border-0">
+                            <TrendingUp className="w-3 h-3 mr-1" />
+                            TOP PERFORMER
+                          </Badge>
                         </div>
                       )}
                       <button 
