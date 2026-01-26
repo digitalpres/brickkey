@@ -113,3 +113,37 @@ code {
         border-bottom-color: inherit;
     }
 }
+
+/* Property Card Rotation Animation */
+@keyframes property-rotate {
+    0%, 30% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    33%, 96% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-property-rotate {
+    animation: property-rotate 9s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
