@@ -179,66 +179,104 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Right Side - Circular Video with Title */}
-            <div className="relative flex flex-col items-center justify-center">
-              {/* Circular Video Container */}
-              <div className="relative">
-                {/* Outer Glow Ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-red-500 blur-xl opacity-40 animate-pulse" style={{ transform: 'scale(1.1)' }} />
+            {/* Right Side - Creative Video + Property Card Design */}
+            <div className="relative">
+              {/* Main Container with Perspective */}
+              <div className="relative" style={{ perspective: '1000px' }}>
                 
-                {/* Video Circle */}
-                <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-white/50">
+                {/* Video Card - Tilted Background */}
+                <div 
+                  className="relative w-full h-80 rounded-3xl overflow-hidden shadow-2xl"
+                  style={{ transform: 'rotateY(-5deg) rotateX(2deg)' }}
+                >
                   <video
                     autoPlay
                     loop
                     muted
                     playsInline
-                    className="w-full h-full object-cover scale-150"
+                    className="w-full h-full object-cover"
                   >
                     <source src="https://customer-assets.emergentagent.com/job_proppassport/artifacts/k2uy1znh_602616_Cities_City_3840x2160.mp4" type="video/mp4" />
                   </video>
                   
-                  {/* Inner Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                  {/* Video Overlay with Title */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent">
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <p className="text-white/80 text-sm font-medium mb-1">Every property tells a story</p>
+                      <h3 className="text-white text-2xl md:text-3xl font-bold leading-tight">
+                        Not Every Property
+                        <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-red-400">
+                          Is The Same
+                        </span>
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Decorative Corner Elements */}
+                  <div className="absolute top-4 left-4 w-12 h-12 border-l-2 border-t-2 border-white/40 rounded-tl-lg" />
+                  <div className="absolute top-4 right-4 w-12 h-12 border-r-2 border-t-2 border-white/40 rounded-tr-lg" />
                 </div>
 
-                {/* Floating Stats Cards */}
-                <div className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 animate-float">
+                {/* Primrose Hill Property Card - Overlapping */}
+                <div 
+                  className="absolute -bottom-16 -right-4 w-72 bg-white rounded-2xl shadow-2xl p-5 border border-gray-100 animate-float"
+                  style={{ transform: 'rotateY(5deg)', animationDelay: '0.5s' }}
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <div>
+                      <h4 className="text-lg font-bold text-gray-900">42 Primrose Hill</h4>
+                      <p className="text-gray-500 text-sm">London NW3 3AB</p>
+                    </div>
+                    <Badge className="bg-green-100 text-green-700 border-0 text-xs">Live</Badge>
+                  </div>
+                  
+                  <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-xl p-4 mb-3">
+                    <div className="text-xs text-gray-500 mb-1">AI Estimated Value</div>
+                    <div className="text-2xl font-bold text-gray-900">£1,450,000</div>
+                    <div className="flex items-center space-x-1 text-green-600 mt-1">
+                      <TrendingUp className="w-4 h-4" />
+                      <span className="text-sm font-semibold">+£200k (16%)</span>
+                    </div>
+                  </div>
+
+                  {/* Mini Metrics */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="bg-gray-50 rounded-lg p-2 text-center">
+                      <div className="text-lg font-bold text-gray-900">96.8%</div>
+                      <div className="text-xs text-gray-500">Confidence</div>
+                    </div>
+                    <div className="bg-gray-50 rounded-lg p-2 text-center">
+                      <div className="text-lg font-bold text-gray-900">24</div>
+                      <div className="text-xs text-gray-500">Comparables</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating AI Badge - Top Left */}
+                <div className="absolute -top-4 left-8 bg-white rounded-xl shadow-lg p-3 border border-gray-100 animate-float">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-red-500 rounded-lg flex items-center justify-center">
+                      <Brain className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-gray-900">AI Analyzed</div>
+                      <div className="text-xs text-gray-500">12,482 data points</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating Success Rate - Top Right */}
+                <div className="absolute -top-2 right-20 bg-white rounded-xl shadow-lg p-3 border border-gray-100 animate-float" style={{ animationDelay: '1.5s' }}>
                   <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                      <TrendingUp className="w-4 h-4 text-green-600" />
+                      <CheckCircle2 className="w-4 h-4 text-green-600" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-gray-900">2.4M+</div>
-                      <div className="text-xs text-gray-500">Properties</div>
+                      <div className="text-xs font-bold text-gray-900">Planning</div>
+                      <div className="text-xs text-gray-500">92% Success</div>
                     </div>
                   </div>
                 </div>
-
-                <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Brain className="w-4 h-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-gray-900">AI Powered</div>
-                      <div className="text-xs text-gray-500">Insights</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Title Below Video */}
-              <div className="mt-8 text-center">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
-                  Not Every Property
-                  <span className="block bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
-                    Is The Same
-                  </span>
-                </h2>
-                <p className="mt-3 text-gray-600 max-w-sm">
-                  Discover the unique story behind every home with verified data and AI insights.
-                </p>
               </div>
             </div>
           </div>
