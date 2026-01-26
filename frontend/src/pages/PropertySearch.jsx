@@ -600,25 +600,21 @@ const PropertySearch = () => {
           </div>
 
           {/* Right Sidebar */}
-          <div className="w-80 flex-shrink-0 hidden lg:block space-y-6">
+          <div className="w-72 flex-shrink-0 hidden xl:block space-y-5">
             {/* Map */}
-            <div className="bg-white rounded-xl overflow-hidden shadow-sm sticky top-40">
-              <div className="relative h-64 bg-gray-200">
-                <img 
-                  src="https://maps.googleapis.com/maps/api/staticmap?center=London,UK&zoom=12&size=400x300&maptype=roadmap&key=placeholder"
-                  alt="Map"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center"><div class="text-center"><svg class="w-12 h-12 mx-auto text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg><p class="text-blue-600 font-medium">Map View</p><p class="text-sm text-blue-500">Click to expand</p></div></div>';
-                  }}
-                />
+            <div className="bg-white rounded-xl overflow-hidden shadow-sm sticky top-48">
+              <div className="relative h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                <div className="text-center">
+                  <Map className="w-10 h-10 mx-auto text-blue-400 mb-2" />
+                  <p className="text-blue-600 font-medium">Map View</p>
+                  <p className="text-sm text-blue-500">Click to expand</p>
+                </div>
                 <button className="absolute bottom-3 right-3 bg-white px-3 py-1.5 rounded-lg shadow-md text-sm font-medium hover:bg-gray-50 flex items-center">
                   <Maximize2 className="w-4 h-4 mr-1" />
-                  Expand Map
+                  Expand
                 </button>
               </div>
-              <div className="p-4">
+              <div className="p-3">
                 <Link to="/find-agent" className="text-blue-600 hover:underline text-sm flex items-center">
                   See local estate agents
                   <ChevronRight className="w-4 h-4 ml-1" />
@@ -632,18 +628,15 @@ const PropertySearch = () => {
             {/* Tradesman Ad */}
             <SponsorAd type="tradesman" />
 
-            {/* Sold Prices Ad */}
-            <SponsorAd type="sidebar" />
-
             {/* Report CTA */}
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-5 text-white">
-              <h3 className="font-bold text-lg mb-2">Get a Full Property Report</h3>
-              <p className="text-blue-100 text-sm mb-4">
-                Comprehensive data including price history, planning applications, and AI valuation.
+            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-4 text-white">
+              <h3 className="font-bold mb-2">Get a Full Property Report</h3>
+              <p className="text-blue-100 text-sm mb-3">
+                Price history, planning applications, and AI valuation.
               </p>
-              <div className="text-2xl font-bold mb-4">From £9.99</div>
+              <div className="text-xl font-bold mb-3">From £9.99</div>
               <Link to="/pricing">
-                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50">
+                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50 text-sm">
                   View Report Options
                 </Button>
               </Link>
