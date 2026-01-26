@@ -1,172 +1,681 @@
 import React, { useState } from 'react';
-import { Search, MapPin, Filter, Home, Bed, Bath, TrendingUp, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { 
+  Search, MapPin, Filter, Home, Bed, Bath, TrendingUp, ChevronRight, 
+  SlidersHorizontal, Heart, ChevronDown, Map, Grid, List, Bell, Share2,
+  Phone, Mail, Building2, Car, Trees, ArrowUpDown, X, KeyRound,
+  Star, CheckCircle2, ExternalLink, Maximize2
+} from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { featuredProperties } from '../mock';
+import { useAuth } from '../context/AuthContext';
+
+// Extended properties for more results
+const allProperties = [
+  ...featuredProperties,
+  {
+    id: 4,
+    address: "45 Kensington Gardens, London W8 4QP",
+    passportId: "BK-2024-004",
+    estimatedValue: 2150000,
+    lastSoldPrice: 1850000,
+    lastSoldDate: "2019-05-20",
+    propertyType: "Townhouse",
+    bedrooms: 5,
+    bathrooms: 4,
+    sqft: 3200,
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+    featured: true,
+    agent: "Premier Estates"
+  },
+  {
+    id: 5,
+    address: "12 Chelsea Embankment, London SW3 4LG",
+    passportId: "BK-2024-005",
+    estimatedValue: 4500000,
+    lastSoldPrice: 3900000,
+    lastSoldDate: "2018-11-15",
+    propertyType: "Penthouse",
+    bedrooms: 4,
+    bathrooms: 3,
+    sqft: 2800,
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+    featured: false,
+    agent: "Luxury Homes UK"
+  },
+  {
+    id: 6,
+    address: "89 Notting Hill Gate, London W11 3JZ",
+    passportId: "BK-2024-006",
+    estimatedValue: 1350000,
+    lastSoldPrice: 1180000,
+    lastSoldDate: "2020-02-28",
+    propertyType: "Flat",
+    bedrooms: 2,
+    bathrooms: 2,
+    sqft: 1100,
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+    featured: false,
+    agent: "Urban Living"
+  },
+  {
+    id: 7,
+    address: "33 Hampstead High Street, London NW3 1QA",
+    passportId: "BK-2024-007",
+    estimatedValue: 1875000,
+    lastSoldPrice: 1650000,
+    lastSoldDate: "2021-07-10",
+    propertyType: "House",
+    bedrooms: 4,
+    bathrooms: 3,
+    sqft: 2400,
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop",
+    featured: true,
+    agent: "Family Homes"
+  },
+  {
+    id: 8,
+    address: "156 Fulham Road, London SW3 6HN",
+    passportId: "BK-2024-008",
+    estimatedValue: 895000,
+    lastSoldPrice: 820000,
+    lastSoldDate: "2022-03-15",
+    propertyType: "Flat",
+    bedrooms: 2,
+    bathrooms: 1,
+    sqft: 850,
+    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop",
+    featured: false,
+    agent: "City Living"
+  }
+];
 
 const PropertySearch = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
+  const [searchQuery, setSearchQuery] = useState('London');
   const [propertyType, setPropertyType] = useState('all');
-  const [priceRange, setPriceRange] = useState('all');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minBeds, setMinBeds] = useState('');
+  const [maxBeds, setMaxBeds] = useState('');
+  const [radius, setRadius] = useState('1');
+  const [sortBy, setSortBy] = useState('price-high');
+  const [viewMode, setViewMode] = useState('list');
+  const [savedProperties, setSavedProperties] = useState([]);
+
+  const toggleSave = (id) => {
+    setSavedProperties(prev => 
+      prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]
+    );
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
-    console.log('Searching:', searchQuery);
+  };
+
+  // Sponsor Ad Component
+  const SponsorAd = ({ type = 'sidebar' }) => {
+    if (type === 'mortgage') {
+      return (
+        <div className="bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-xl p-5">
+          <div className="flex items-center space-x-2 mb-3">
+            <Badge className="bg-green-600 text-white text-xs">SPONSORED</Badge>
+          </div>
+          <h3 className="font-bold text-gray-900 mb-2">Get Ready with a Mortgage</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Find out how much you could borrow. Get a mortgage in principle in minutes.
+          </p>
+          <div className="bg-white rounded-lg p-3 mb-4">
+            <div className="text-2xl font-bold text-green-600">4.2% APR</div>
+            <div className="text-xs text-gray-500">Representative example</div>
+          </div>
+          <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+            Check Eligibility
+          </Button>
+        </div>
+      );
+    }
+    
+    if (type === 'tradesman') {
+      return (
+        <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5">
+          <div className="flex items-center space-x-2 mb-3">
+            <Badge className="bg-amber-600 text-white text-xs">SPONSORED</Badge>
+          </div>
+          <h3 className="font-bold text-gray-900 mb-2">Need Work Done?</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            Find trusted, verified tradesmen in your area. Free quotes available.
+          </p>
+          <div className="flex items-center space-x-2 mb-4">
+            <div className="flex -space-x-2">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop" className="w-8 h-8 rounded-full border-2 border-white" alt="" />
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop" className="w-8 h-8 rounded-full border-2 border-white" alt="" />
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop" className="w-8 h-8 rounded-full border-2 border-white" alt="" />
+            </div>
+            <span className="text-sm text-gray-600">500+ local pros</span>
+          </div>
+          <Link to="/find-tradesman">
+            <Button className="w-full bg-amber-600 hover:bg-amber-700 text-white">
+              Find a Tradesman
+            </Button>
+          </Link>
+        </div>
+      );
+    }
+
+    if (type === 'inline') {
+      return (
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl p-6 text-white my-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <Badge className="bg-white/20 text-white text-xs mb-2">FEATURED AGENT</Badge>
+              <h3 className="font-bold text-xl mb-1">Premier Estates London</h3>
+              <p className="text-blue-100 text-sm mb-3">
+                London's #1 rated estate agent • 500+ 5-star reviews
+              </p>
+              <div className="flex items-center space-x-4">
+                <Button size="sm" className="bg-white text-blue-600 hover:bg-blue-50">
+                  <Phone className="w-4 h-4 mr-2" />
+                  Call Now
+                </Button>
+                <Button size="sm" variant="outline" className="border-white text-white hover:bg-white/10">
+                  View Listings
+                </Button>
+              </div>
+            </div>
+            <div className="hidden md:block">
+              <img 
+                src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=200&h=120&fit=crop" 
+                className="rounded-lg"
+                alt="Premier Estates"
+              />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 rounded-xl p-5">
+        <div className="flex items-center space-x-2 mb-3">
+          <Badge className="bg-purple-600 text-white text-xs">SPONSORED</Badge>
+        </div>
+        <h3 className="font-bold text-gray-900 mb-2">Sold House Prices</h3>
+        <p className="text-sm text-gray-600 mb-4">
+          See what properties actually sold for in this area.
+        </p>
+        <div className="space-y-2 mb-4">
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Avg. sold price</span>
+            <span className="font-bold">£892,000</span>
+          </div>
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Properties sold (12mo)</span>
+            <span className="font-bold">1,247</span>
+          </div>
+        </div>
+        <Button variant="outline" className="w-full border-purple-300 text-purple-700 hover:bg-purple-50">
+          View Price History
+        </Button>
+      </div>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-100">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            <Link to="/" className="flex items-center space-x-3">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
-                alt="Brickkey Logo" 
-                className="h-12 w-auto"
-              />
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-full mx-auto px-4">
+          <div className="flex justify-between items-center h-16">
+            <Link to="/" className="flex items-center space-x-2">
+              <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-red-500 rounded-lg flex items-center justify-center">
+                <KeyRound className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
+                Brickkey
+              </span>
             </Link>
-            <nav className="hidden md:flex items-center space-x-8">
-              <Link to="/search" className="text-blue-600 font-semibold">Search</Link>
-              <Link to="/my-properties" className="text-gray-700 hover:text-gray-900">My Properties</Link>
-              <Link to="/" className="text-gray-700 hover:text-gray-900">Pricing</Link>
-              <Button size="sm" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">Sign In</Button>
+            <nav className="hidden md:flex items-center space-x-6">
+              <Link to="/why-brickkey" className="text-gray-600 hover:text-gray-900 text-sm">Why Brickkey</Link>
+              <Link to="/features" className="text-gray-600 hover:text-gray-900 text-sm">Features</Link>
+              <Link to="/find-tradesman" className="text-gray-600 hover:text-gray-900 text-sm">Find a Tradesman</Link>
+              <Link to="/find-agent" className="text-gray-600 hover:text-gray-900 text-sm">Find an Agent</Link>
+              <Link to="/pricing" className="text-gray-600 hover:text-gray-900 text-sm">Pricing</Link>
+              {isAuthenticated ? (
+                <Button 
+                  size="sm"
+                  className="bg-gradient-to-r from-blue-600 to-red-500 text-white"
+                  onClick={() => {
+                    switch (user?.userType) {
+                      case 'buyer': navigate('/buyer'); break;
+                      case 'homeowner': navigate('/my-properties'); break;
+                      case 'builder': navigate('/contractor'); break;
+                      case 'professional': navigate('/professional'); break;
+                      case 'agent': navigate('/agent'); break;
+                      default: navigate('/my-properties');
+                    }
+                  }}
+                >
+                  My Dashboard
+                </Button>
+              ) : (
+                <Link to="/get-started">
+                  <Button size="sm" className="bg-gradient-to-r from-blue-600 to-red-500 text-white">
+                    Sign In
+                  </Button>
+                </Link>
+              )}
             </nav>
           </div>
         </div>
       </header>
 
-      {/* Search Section */}
-      <div className="bg-white border-b border-gray-200 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <form onSubmit={handleSearch}>
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <Input
-                    type="text"
-                    placeholder="Enter postcode, address, or area..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-12 h-14 text-lg border-2 border-gray-200 focus:border-blue-400"
-                  />
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <Select value={propertyType} onValueChange={setPropertyType}>
-                  <SelectTrigger className="w-48 h-14 border-2">
-                    <SelectValue placeholder="Property Type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Types</SelectItem>
-                    <SelectItem value="house">House</SelectItem>
-                    <SelectItem value="flat">Flat</SelectItem>
-                    <SelectItem value="bungalow">Bungalow</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Select value={priceRange} onValueChange={setPriceRange}>
-                  <SelectTrigger className="w-48 h-14 border-2">
-                    <SelectValue placeholder="Price Range" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Prices</SelectItem>
-                    <SelectItem value="0-250k">Up to £250k</SelectItem>
-                    <SelectItem value="250k-500k">£250k - £500k</SelectItem>
-                    <SelectItem value="500k-1m">£500k - £1M</SelectItem>
-                    <SelectItem value="1m+">£1M+</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button type="submit" size="lg" className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white h-14 px-8">
-                  Search
-                </Button>
-              </div>
+      {/* Search Filters Bar */}
+      <div className="bg-white border-b border-gray-200 py-4 sticky top-16 z-40">
+        <div className="max-w-full mx-auto px-4">
+          <form onSubmit={handleSearch} className="flex flex-wrap items-center gap-3">
+            {/* Location Search */}
+            <div className="relative flex-1 min-w-[200px] max-w-[300px]">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Input
+                type="text"
+                placeholder="e.g. London, SW1"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 h-10 border-gray-300"
+              />
             </div>
+
+            {/* Radius */}
+            <Select value={radius} onValueChange={setRadius}>
+              <SelectTrigger className="w-[130px] h-10 border-gray-300">
+                <SelectValue placeholder="Radius" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="0.25">+ ¼ mile</SelectItem>
+                <SelectItem value="0.5">+ ½ mile</SelectItem>
+                <SelectItem value="1">+ 1 mile</SelectItem>
+                <SelectItem value="3">+ 3 miles</SelectItem>
+                <SelectItem value="5">+ 5 miles</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Min Price */}
+            <Select value={minPrice} onValueChange={setMinPrice}>
+              <SelectTrigger className="w-[120px] h-10 border-gray-300">
+                <SelectValue placeholder="Min Price" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">No min</SelectItem>
+                <SelectItem value="100000">£100,000</SelectItem>
+                <SelectItem value="200000">£200,000</SelectItem>
+                <SelectItem value="300000">£300,000</SelectItem>
+                <SelectItem value="500000">£500,000</SelectItem>
+                <SelectItem value="750000">£750,000</SelectItem>
+                <SelectItem value="1000000">£1,000,000</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Max Price */}
+            <Select value={maxPrice} onValueChange={setMaxPrice}>
+              <SelectTrigger className="w-[120px] h-10 border-gray-300">
+                <SelectValue placeholder="Max Price" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">No max</SelectItem>
+                <SelectItem value="250000">£250,000</SelectItem>
+                <SelectItem value="500000">£500,000</SelectItem>
+                <SelectItem value="750000">£750,000</SelectItem>
+                <SelectItem value="1000000">£1,000,000</SelectItem>
+                <SelectItem value="2000000">£2,000,000</SelectItem>
+                <SelectItem value="5000000">£5,000,000</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Min Beds */}
+            <Select value={minBeds} onValueChange={setMinBeds}>
+              <SelectTrigger className="w-[110px] h-10 border-gray-300">
+                <SelectValue placeholder="Min Beds" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">No min</SelectItem>
+                <SelectItem value="1">1 bed</SelectItem>
+                <SelectItem value="2">2 beds</SelectItem>
+                <SelectItem value="3">3 beds</SelectItem>
+                <SelectItem value="4">4 beds</SelectItem>
+                <SelectItem value="5">5 beds</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Max Beds */}
+            <Select value={maxBeds} onValueChange={setMaxBeds}>
+              <SelectTrigger className="w-[110px] h-10 border-gray-300">
+                <SelectValue placeholder="Max Beds" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">No max</SelectItem>
+                <SelectItem value="1">1 bed</SelectItem>
+                <SelectItem value="2">2 beds</SelectItem>
+                <SelectItem value="3">3 beds</SelectItem>
+                <SelectItem value="4">4 beds</SelectItem>
+                <SelectItem value="5">5+ beds</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Property Type */}
+            <Select value={propertyType} onValueChange={setPropertyType}>
+              <SelectTrigger className="w-[140px] h-10 border-gray-300">
+                <SelectValue placeholder="Property Type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Types</SelectItem>
+                <SelectItem value="house">Houses</SelectItem>
+                <SelectItem value="flat">Flats</SelectItem>
+                <SelectItem value="bungalow">Bungalows</SelectItem>
+                <SelectItem value="land">Land</SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* More Filters */}
+            <Button variant="outline" className="h-10 border-gray-300">
+              <Filter className="w-4 h-4 mr-2" />
+              Filters
+            </Button>
+
+            {/* Search Button */}
+            <Button type="submit" className="h-10 bg-green-600 hover:bg-green-700 text-white px-6">
+              Search
+            </Button>
           </form>
         </div>
       </div>
 
-      {/* Results Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Property Search Results</h1>
-            <p className="text-gray-600 mt-2">{featuredProperties.length} properties found</p>
+      {/* Results Info Bar */}
+      <div className="bg-white border-b border-gray-200 py-3">
+        <div className="max-w-full mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 className="text-lg font-semibold text-gray-900">
+                Properties For Sale in {searchQuery}, within {radius} mile{radius !== '1' ? 's' : ''}
+              </h1>
+              <div className="flex items-center space-x-4 mt-1">
+                <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700 p-0 h-auto">
+                  <Bell className="w-4 h-4 mr-1" />
+                  Create Alert
+                </Button>
+                <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700 p-0 h-auto">
+                  <Heart className="w-4 h-4 mr-1" />
+                  Save Search
+                </Button>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <span className="text-gray-600 text-sm">{allProperties.length} results</span>
+              <div className="flex items-center space-x-2">
+                <span className="text-sm text-gray-600">Sort:</span>
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-[150px] h-9 border-gray-300">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="price-high">Highest Price</SelectItem>
+                    <SelectItem value="price-low">Lowest Price</SelectItem>
+                    <SelectItem value="newest">Newest Listed</SelectItem>
+                    <SelectItem value="beds">Most Bedrooms</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex border border-gray-300 rounded-md overflow-hidden">
+                <button 
+                  onClick={() => setViewMode('list')}
+                  className={`p-2 ${viewMode === 'list' ? 'bg-gray-100' : 'bg-white'}`}
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button 
+                  onClick={() => setViewMode('grid')}
+                  className={`p-2 ${viewMode === 'grid' ? 'bg-gray-100' : 'bg-white'}`}
+                >
+                  <Grid className="w-4 h-4" />
+                </button>
+                <button 
+                  onClick={() => setViewMode('map')}
+                  className={`p-2 ${viewMode === 'map' ? 'bg-gray-100' : 'bg-white'}`}
+                >
+                  <Map className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="flex space-x-3">
-            <Link to="/compare">
-              <Button className="bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white">
-                <SlidersHorizontal className="w-5 h-5 mr-2" />
-                Compare Properties
-              </Button>
-            </Link>
-            <Button variant="outline" className="border-2">
-              <SlidersHorizontal className="w-5 h-5 mr-2" />
-              More Filters
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredProperties.map((property) => (
-            <Link to={`/property/${property.id}`} key={property.id}>
-              <Card className="border-2 border-gray-200 hover:border-blue-400 hover:shadow-xl transition-all duration-300 cursor-pointer group">
-                <div className="relative">
-                  <img 
-                    src={property.image} 
-                    alt={property.address}
-                    className="w-full h-64 object-cover rounded-t-lg"
-                  />
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-blue-600 text-white border-0">
-                      {property.propertyType}
-                    </Badge>
-                  </div>
-                </div>
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded">
-                      ID: {property.passportId}
-                    </div>
-                    <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                      <TrendingUp className="w-3 h-3 mr-1" />
-                      +16%
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-xl group-hover:text-blue-600 transition-colors">
-                    £{property.estimatedValue.toLocaleString()}
-                  </CardTitle>
-                  <CardDescription className="text-base font-medium text-gray-900 flex items-start">
-                    <MapPin className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-gray-500" />
-                    {property.address}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center space-x-6 text-gray-600">
-                    <div className="flex items-center space-x-2">
-                      <Bed className="w-5 h-5" />
-                      <span>{property.bedrooms}</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Bath className="w-5 h-5" />
-                      <span>{property.bathrooms}</span>
-                    </div>
-                  </div>
-                  <div className="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between">
-                    <span className="text-sm text-gray-600">Last Sold: {new Date(property.lastSoldDate).getFullYear()}</span>
-                    <ChevronRight className="w-5 h-5 text-blue-600 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
         </div>
       </div>
+
+      {/* Main Content */}
+      <div className="max-w-full mx-auto px-4 py-6">
+        <div className="flex gap-6">
+          {/* Left Sidebar - Property Listings */}
+          <div className="flex-1 max-w-3xl">
+            {allProperties.map((property, index) => (
+              <React.Fragment key={property.id}>
+                {/* Property Card */}
+                <Card className={`mb-4 overflow-hidden hover:shadow-lg transition-shadow ${property.featured ? 'ring-2 ring-blue-500' : ''}`}>
+                  <div className="flex">
+                    {/* Property Image */}
+                    <div className="relative w-72 flex-shrink-0">
+                      <img 
+                        src={property.image} 
+                        alt={property.address}
+                        className="w-full h-full object-cover min-h-[220px]"
+                      />
+                      {property.featured && (
+                        <div className="absolute top-3 left-3">
+                          <Badge className="bg-blue-600 text-white">FEATURED</Badge>
+                        </div>
+                      )}
+                      <button 
+                        onClick={() => toggleSave(property.id)}
+                        className="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
+                      >
+                        <Heart className={`w-5 h-5 ${savedProperties.includes(property.id) ? 'fill-red-500 text-red-500' : 'text-gray-600'}`} />
+                      </button>
+                      <div className="absolute bottom-3 left-3 flex space-x-1">
+                        <span className="bg-black/60 text-white text-xs px-2 py-1 rounded">1/8</span>
+                      </div>
+                    </div>
+
+                    {/* Property Details */}
+                    <CardContent className="flex-1 p-5">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <Link to={`/property/${property.id}`}>
+                            <h2 className="text-2xl font-bold text-gray-900 hover:text-blue-600">
+                              £{property.estimatedValue.toLocaleString()}
+                            </h2>
+                          </Link>
+                          <div className="flex items-center space-x-4 mt-1 text-gray-600">
+                            <span className="flex items-center">
+                              <Bed className="w-4 h-4 mr-1" />
+                              {property.bedrooms} bed
+                            </span>
+                            <span className="flex items-center">
+                              <Bath className="w-4 h-4 mr-1" />
+                              {property.bathrooms} bath
+                            </span>
+                            <span className="flex items-center">
+                              <Maximize2 className="w-4 h-4 mr-1" />
+                              {property.sqft || 1500} sq ft
+                            </span>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          <TrendingUp className="w-3 h-3 mr-1" />
+                          +{Math.floor(Math.random() * 20 + 5)}% growth
+                        </Badge>
+                      </div>
+
+                      <Link to={`/property/${property.id}`}>
+                        <p className="text-gray-900 font-medium flex items-start mb-2 hover:text-blue-600">
+                          <MapPin className="w-4 h-4 mr-1 mt-0.5 flex-shrink-0 text-gray-500" />
+                          {property.address}
+                        </p>
+                      </Link>
+
+                      <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+                        {property.propertyType} with {property.bedrooms} bedrooms. Features include period details, 
+                        modern kitchen, private garden. Chain free. EPC Rating B. Property Passport available.
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        <Badge variant="secondary" className="text-xs">
+                          <CheckCircle2 className="w-3 h-3 mr-1 text-green-600" />
+                          Property Passport
+                        </Badge>
+                        <Badge variant="secondary" className="text-xs">Chain Free</Badge>
+                        <Badge variant="secondary" className="text-xs">Garden</Badge>
+                        <Badge variant="secondary" className="text-xs">Parking</Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+                        <div className="flex items-center space-x-2">
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                            <Building2 className="w-4 h-4 text-gray-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-gray-900">{property.agent || 'Brickkey Verified'}</p>
+                            <p className="text-xs text-gray-500">Listed 3 days ago</p>
+                          </div>
+                        </div>
+                        <div className="flex space-x-2">
+                          <Button size="sm" variant="outline" className="border-gray-300">
+                            <Phone className="w-4 h-4 mr-1" />
+                            Call
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-gray-300">
+                            <Mail className="w-4 h-4 mr-1" />
+                            Email
+                          </Button>
+                          <Link to={`/property/${property.id}`}>
+                            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                              View Details
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </div>
+                </Card>
+
+                {/* Insert Sponsor Ads after every 2 properties */}
+                {(index + 1) % 2 === 0 && index < allProperties.length - 1 && (
+                  <SponsorAd type="inline" />
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* Right Sidebar */}
+          <div className="w-80 flex-shrink-0 hidden lg:block space-y-6">
+            {/* Map */}
+            <div className="bg-white rounded-xl overflow-hidden shadow-sm sticky top-40">
+              <div className="relative h-64 bg-gray-200">
+                <img 
+                  src="https://maps.googleapis.com/maps/api/staticmap?center=London,UK&zoom=12&size=400x300&maptype=roadmap&key=placeholder"
+                  alt="Map"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    e.target.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center"><div class="text-center"><svg class="w-12 h-12 mx-auto text-blue-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg><p class="text-blue-600 font-medium">Map View</p><p class="text-sm text-blue-500">Click to expand</p></div></div>';
+                  }}
+                />
+                <button className="absolute bottom-3 right-3 bg-white px-3 py-1.5 rounded-lg shadow-md text-sm font-medium hover:bg-gray-50 flex items-center">
+                  <Maximize2 className="w-4 h-4 mr-1" />
+                  Expand Map
+                </button>
+              </div>
+              <div className="p-4">
+                <Link to="/find-agent" className="text-blue-600 hover:underline text-sm flex items-center">
+                  See local estate agents
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Mortgage Ad */}
+            <SponsorAd type="mortgage" />
+
+            {/* Tradesman Ad */}
+            <SponsorAd type="tradesman" />
+
+            {/* Sold Prices Ad */}
+            <SponsorAd type="sidebar" />
+
+            {/* Report CTA */}
+            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-5 text-white">
+              <h3 className="font-bold text-lg mb-2">Get a Full Property Report</h3>
+              <p className="text-blue-100 text-sm mb-4">
+                Comprehensive data including price history, planning applications, and AI valuation.
+              </p>
+              <div className="text-2xl font-bold mb-4">From £9.99</div>
+              <Link to="/pricing">
+                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50">
+                  View Report Options
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+            <div className="col-span-2">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-red-500 rounded-xl flex items-center justify-center">
+                  <KeyRound className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold">Brickkey</span>
+              </div>
+              <p className="text-gray-400 mb-6 max-w-sm">
+                The UK's most comprehensive property intelligence platform.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-bold text-white mb-4">Product</h3>
+              <ul className="space-y-3">
+                <li><Link to="/features" className="text-gray-400 hover:text-white transition-colors">Features</Link></li>
+                <li><Link to="/pricing" className="text-gray-400 hover:text-white transition-colors">Pricing</Link></li>
+                <li><Link to="/search" className="text-gray-400 hover:text-white transition-colors">Property Search</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-bold text-white mb-4">Services</h3>
+              <ul className="space-y-3">
+                <li><Link to="/find-tradesman" className="text-gray-400 hover:text-white transition-colors">Find a Tradesman</Link></li>
+                <li><Link to="/find-agent" className="text-gray-400 hover:text-white transition-colors">Find an Agent</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-bold text-white mb-4">Company</h3>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8">
+            <p className="text-gray-400 text-sm text-center">
+              © 2026 Brickkey. All rights reserved. Made with love in London.
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
