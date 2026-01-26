@@ -439,19 +439,20 @@ const PropertySearch = () => {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-gray-600 text-sm">{allProperties.length} results</span>
+              <span className="text-gray-600 text-sm">{allProperties.length} properties</span>
               <div className="flex items-center space-x-2">
                 <span className="text-sm text-gray-600">Sort:</span>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-[180px] h-9 border-gray-300">
+                  <SelectTrigger className="w-[200px] h-9 border-gray-300">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="price-high">Highest Price</SelectItem>
-                    <SelectItem value="price-low">Lowest Price</SelectItem>
+                    <SelectItem value="value-growth">Highest Value Growth</SelectItem>
                     <SelectItem value="value-achiever">Best Value Achiever</SelectItem>
-                    <SelectItem value="newest">Newest Listed</SelectItem>
-                    <SelectItem value="beds">Most Bedrooms</SelectItem>
+                    <SelectItem value="price-high">Highest Valuation</SelectItem>
+                    <SelectItem value="price-low">Lowest Valuation</SelectItem>
+                    <SelectItem value="newest">Recently Updated</SelectItem>
+                    <SelectItem value="potential">Investment Potential</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
