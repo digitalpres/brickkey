@@ -249,16 +249,51 @@ const HomePage = () => {
                   </div>
                 </div>
 
-                {/* Primrose Hill Card - Below Pin */}
-                <div className="mt-12 w-64 mx-auto bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-float" style={{ animationDelay: '0.5s' }}>
-                  <h4 className="text-base font-bold text-gray-900">42 Primrose Hill</h4>
-                  <p className="text-gray-500 text-xs mb-3">London NW3 3AB</p>
-                  
-                  <div className="text-xs text-gray-500">AI Estimated Value</div>
-                  <div className="text-xl font-bold text-gray-900">£1,450,000</div>
-                  <div className="flex items-center space-x-1 text-green-600 mt-1">
-                    <TrendingUp className="w-3 h-3" />
-                    <span className="text-xs font-semibold">+£200k (16%)</span>
+                {/* Rotating Property Cards */}
+                <div className="mt-12 w-64 mx-auto relative h-28 overflow-hidden">
+                  {/* Property 1 - 42 Primrose Hill */}
+                  <div className="absolute inset-0 bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-property-rotate">
+                    <h4 className="text-base font-bold text-gray-900">42 Primrose Hill</h4>
+                    <p className="text-gray-500 text-xs mb-2">London NW3 3AB</p>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-lg font-bold text-gray-900">£1,450,000</div>
+                      </div>
+                      <div className="flex items-center space-x-1 text-green-600 bg-green-50 px-2 py-1 rounded-lg">
+                        <TrendingUp className="w-3 h-3" />
+                        <span className="text-xs font-semibold">+£200k</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Property 2 - 18 Chester Square */}
+                  <div className="absolute inset-0 bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-property-rotate" style={{ animationDelay: '3s' }}>
+                    <h4 className="text-base font-bold text-gray-900">18 Chester Square</h4>
+                    <p className="text-gray-500 text-xs mb-2">London SW1W 9HH</p>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-lg font-bold text-gray-900">£2,850,000</div>
+                      </div>
+                      <div className="flex items-center space-x-1 text-green-600 bg-green-50 px-2 py-1 rounded-lg">
+                        <TrendingUp className="w-3 h-3" />
+                        <span className="text-xs font-semibold">+£450k</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Property 3 - 7 Holland Park */}
+                  <div className="absolute inset-0 bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-property-rotate" style={{ animationDelay: '6s' }}>
+                    <h4 className="text-base font-bold text-gray-900">7 Holland Park Ave</h4>
+                    <p className="text-gray-500 text-xs mb-2">London W11 3RZ</p>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-lg font-bold text-gray-900">£3,200,000</div>
+                      </div>
+                      <div className="flex items-center space-x-1 text-green-600 bg-green-50 px-2 py-1 rounded-lg">
+                        <TrendingUp className="w-3 h-3" />
+                        <span className="text-xs font-semibold">+£580k</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
