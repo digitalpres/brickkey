@@ -243,6 +243,7 @@ const PropertySearch = () => {
             <nav className="hidden md:flex items-center space-x-6">
               <Link to="/why-brickkey" className="text-gray-600 hover:text-gray-900 text-sm">Why Brickkey</Link>
               <Link to="/features" className="text-gray-600 hover:text-gray-900 text-sm">Features</Link>
+              <Link to="/ai-assistant" className="text-gray-600 hover:text-gray-900 text-sm">AI Assistant</Link>
               <Link to="/find-tradesman" className="text-gray-600 hover:text-gray-900 text-sm">Find a Tradesman</Link>
               <Link to="/find-agent" className="text-gray-600 hover:text-gray-900 text-sm">Find an Agent</Link>
               <Link to="/pricing" className="text-gray-600 hover:text-gray-900 text-sm">Pricing</Link>
