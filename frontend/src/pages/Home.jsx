@@ -179,86 +179,66 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Right Side - Dashboard Preview */}
-            <div className="relative">
-              {/* Main Dashboard Card */}
-              <div className="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
-                <div className="space-y-6">
-                  {/* Property Header */}
-                  <div className="flex items-start justify-between">
+            {/* Right Side - Circular Video with Title */}
+            <div className="relative flex flex-col items-center justify-center">
+              {/* Circular Video Container */}
+              <div className="relative">
+                {/* Outer Glow Ring */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-red-500 blur-xl opacity-40 animate-pulse" style={{ transform: 'scale(1.1)' }} />
+                
+                {/* Video Circle */}
+                <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-white/50">
+                  <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover scale-150"
+                  >
+                    <source src="https://customer-assets.emergentagent.com/job_proppassport/artifacts/k2uy1znh_602616_Cities_City_3840x2160.mp4" type="video/mp4" />
+                  </video>
+                  
+                  {/* Inner Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                </div>
+
+                {/* Floating Stats Cards */}
+                <div className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 animate-float">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                      <TrendingUp className="w-4 h-4 text-green-600" />
+                    </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">42 Primrose Hill</h3>
-                      <p className="text-gray-600">London NW3 3AB</p>
-                    </div>
-                    <Badge className="bg-green-100 text-green-700 border-0">Active</Badge>
-                  </div>
-
-                  {/* Valuation Display */}
-                  <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-2xl p-6">
-                    <div className="text-sm text-gray-600 mb-2">AI Estimated Value</div>
-                    <div className="text-4xl font-bold text-gray-900 mb-2">£1,450,000</div>
-                    <div className="flex items-center space-x-2 text-green-600">
-                      <TrendingUp className="w-5 h-5" />
-                      <span className="font-semibold">+£200k (16%) since 2020</span>
+                      <div className="text-xs font-semibold text-gray-900">2.4M+</div>
+                      <div className="text-xs text-gray-500">Properties</div>
                     </div>
                   </div>
+                </div>
 
-                  {/* Mini Chart */}
-                  <div className="space-y-3">
-                    <div className="text-sm font-semibold text-gray-700">Price History</div>
-                    <div className="flex items-end space-x-2 h-24">
-                      <div className="flex-1 bg-blue-200 rounded-t-lg" style={{ height: '40%' }} />
-                      <div className="flex-1 bg-blue-300 rounded-t-lg" style={{ height: '55%' }} />
-                      <div className="flex-1 bg-blue-400 rounded-t-lg" style={{ height: '70%' }} />
-                      <div className="flex-1 bg-blue-500 rounded-t-lg" style={{ height: '85%' }} />
-                      <div className="flex-1 bg-blue-600 rounded-t-lg" style={{ height: '100%' }} />
+                <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Brain className="w-4 h-4 text-blue-600" />
                     </div>
-                    <div className="flex justify-between text-xs text-gray-500">
-                      <span>2020</span>
-                      <span>2021</span>
-                      <span>2022</span>
-                      <span>2023</span>
-                      <span>2024</span>
-                    </div>
-                  </div>
-
-                  {/* Key Metrics */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gray-50 rounded-xl p-4">
-                      <div className="text-sm text-gray-600">Confidence</div>
-                      <div className="text-2xl font-bold text-gray-900">96.8%</div>
-                    </div>
-                    <div className="bg-gray-50 rounded-xl p-4">
-                      <div className="text-sm text-gray-600">Comparables</div>
-                      <div className="text-2xl font-bold text-gray-900">24</div>
+                    <div>
+                      <div className="text-xs font-semibold text-gray-900">AI Powered</div>
+                      <div className="text-xs text-gray-500">Insights</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Floating Cards */}
-              <div className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 animate-float">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-900">Planning Approved</div>
-                    <div className="text-xs text-gray-600">92% Success Rate</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-red-600" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-gray-900">AI Analyzed</div>
-                    <div className="text-xs text-gray-600">12,482 data points</div>
-                  </div>
-                </div>
+              {/* Title Below Video */}
+              <div className="mt-8 text-center">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 leading-tight">
+                  Not Every Property
+                  <span className="block bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
+                    Is The Same
+                  </span>
+                </h2>
+                <p className="mt-3 text-gray-600 max-w-sm">
+                  Discover the unique story behind every home with verified data and AI insights.
+                </p>
               </div>
             </div>
           </div>
