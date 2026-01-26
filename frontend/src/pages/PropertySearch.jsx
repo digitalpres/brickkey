@@ -607,47 +607,76 @@ const PropertySearch = () => {
             ))}
           </div>
 
-          {/* Right Sidebar */}
-          <div className="w-72 flex-shrink-0 hidden xl:block space-y-5">
-            {/* Map */}
-            <div className="bg-white rounded-xl overflow-hidden shadow-sm sticky top-48">
-              <div className="relative h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
-                <div className="text-center">
-                  <Map className="w-10 h-10 mx-auto text-blue-400 mb-2" />
-                  <p className="text-blue-600 font-medium">Map View</p>
-                  <p className="text-sm text-blue-500">Click to expand</p>
+          {/* Right Sidebar - Sticky */}
+          <div className="w-80 flex-shrink-0 hidden xl:block">
+            <div className="sticky top-36 space-y-5">
+              {/* Map - Always Visible */}
+              <div className="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-200">
+                <div className="relative h-72">
+                  {/* Map Container */}
+                  <iframe
+                    title="Property Map"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-0.2%2C51.45%2C0.05%2C51.55&layer=mapnik&marker=51.5%2C-0.1"
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                  />
+                  {/* Map Overlay Controls */}
+                  <div className="absolute top-3 right-3 flex flex-col space-y-2">
+                    <button className="w-8 h-8 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-gray-50 text-gray-700 font-bold">
+                      +
+                    </button>
+                    <button className="w-8 h-8 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-gray-50 text-gray-700 font-bold">
+                      −
+                    </button>
+                  </div>
+                  <button className="absolute bottom-3 right-3 bg-white px-3 py-1.5 rounded-lg shadow-md text-sm font-medium hover:bg-gray-50 flex items-center">
+                    <Maximize2 className="w-4 h-4 mr-1" />
+                    Full Screen
+                  </button>
+                  {/* Property Markers Legend */}
+                  <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md">
+                    <div className="flex items-center space-x-3 text-xs">
+                      <div className="flex items-center">
+                        <div className="w-3 h-3 bg-green-500 rounded-full mr-1"></div>
+                        <span>High Growth</span>
+                      </div>
+                      <div className="flex items-center">
+                        <div className="w-3 h-3 bg-blue-500 rounded-full mr-1"></div>
+                        <span>Standard</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <button className="absolute bottom-3 right-3 bg-white px-3 py-1.5 rounded-lg shadow-md text-sm font-medium hover:bg-gray-50 flex items-center">
-                  <Maximize2 className="w-4 h-4 mr-1" />
-                  Expand
-                </button>
+                <div className="p-3 bg-gray-50 border-t border-gray-200">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">{allProperties.length} properties in view</span>
+                    <Link to="/find-agent" className="text-blue-600 hover:underline text-sm flex items-center">
+                      Local Agents
+                      <ChevronRight className="w-4 h-4 ml-1" />
+                    </Link>
+                  </div>
+                </div>
               </div>
-              <div className="p-3">
-                <Link to="/find-agent" className="text-blue-600 hover:underline text-sm flex items-center">
-                  See local estate agents
-                  <ChevronRight className="w-4 h-4 ml-1" />
+
+              {/* Mortgage Ad */}
+              <SponsorAd type="mortgage" />
+
+              {/* Tradesman Ad */}
+              <SponsorAd type="tradesman" />
+
+              {/* Report CTA */}
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-4 text-white">
+                <h3 className="font-bold mb-2">Get a Full Property Report</h3>
+                <p className="text-blue-100 text-sm mb-3">
+                  Price history, planning applications, and AI valuation.
+                </p>
+                <div className="text-xl font-bold mb-3">From £9.99</div>
+                <Link to="/pricing">
+                  <Button className="w-full bg-white text-blue-600 hover:bg-blue-50 text-sm">
+                    View Report Options
+                  </Button>
                 </Link>
               </div>
-            </div>
-
-            {/* Mortgage Ad */}
-            <SponsorAd type="mortgage" />
-
-            {/* Tradesman Ad */}
-            <SponsorAd type="tradesman" />
-
-            {/* Report CTA */}
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-4 text-white">
-              <h3 className="font-bold mb-2">Get a Full Property Report</h3>
-              <p className="text-blue-100 text-sm mb-3">
-                Price history, planning applications, and AI valuation.
-              </p>
-              <div className="text-xl font-bold mb-3">From £9.99</div>
-              <Link to="/pricing">
-                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50 text-sm">
-                  View Report Options
-                </Button>
-              </Link>
             </div>
           </div>
         </div>
