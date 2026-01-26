@@ -233,34 +233,6 @@ const HomePage = () => {
                       <div className="text-2xl font-bold text-gray-900">24</div>
                     </div>
                   </div>
-
-                  {/* Value Uplift Video */}
-                  <div className="mt-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-semibold text-gray-700">Renovation Journey</span>
-                      <Badge className="bg-green-100 text-green-700 border-0 text-xs">
-                        <TrendingUp className="w-3 h-3 mr-1" />
-                        +£200k Value
-                      </Badge>
-                    </div>
-                    <div className="relative rounded-xl overflow-hidden bg-gray-100">
-                      <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-32 object-cover"
-                        poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80"
-                      >
-                        <source src="https://cdn.coverr.co/videos/coverr-interior-design-of-a-house-1962/1080p.mp4" type="video/mp4" />
-                      </video>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
-                        <div className="p-3 text-white">
-                          <p className="text-xs font-medium">Kitchen & Garden Extension • 2023</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
