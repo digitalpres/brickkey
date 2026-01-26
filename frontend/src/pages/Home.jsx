@@ -179,16 +179,10 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Right Side - Map Pin Video Design */}
+            {/* Right Side - Clean Map Pin Video Design */}
             <div className="relative flex items-center justify-center">
-              {/* Main Container */}
               <div className="relative">
                 
-                {/* Glowing Background Effect */}
-                <div className="absolute inset-0 blur-3xl opacity-30">
-                  <div className="w-80 h-96 bg-gradient-to-b from-blue-500 via-red-500 to-transparent rounded-full" />
-                </div>
-
                 {/* Map Pin Shape */}
                 <div className="relative">
                   {/* Pin Head - Video Container */}
@@ -208,12 +202,11 @@ const HomePage = () => {
                         </video>
                         
                         {/* Video Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-full" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent rounded-full" />
                         
                         {/* Center Text on Video */}
-                        <div className="absolute inset-0 flex flex-col items-center justify-end pb-12">
-                          <p className="text-white/80 text-xs font-medium tracking-wider uppercase">Discover</p>
-                          <h3 className="text-white text-xl md:text-2xl font-bold text-center leading-tight px-8">
+                        <div className="absolute inset-0 flex flex-col items-center justify-end pb-14">
+                          <h3 className="text-white text-xl md:text-2xl font-bold text-center leading-tight px-6">
                             Not Every Property
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-red-300">
                               Is The Same
@@ -224,89 +217,23 @@ const HomePage = () => {
                     </div>
                     
                     {/* Pin Pointer */}
-                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2">
-                      <div className="w-0 h-0 border-l-[20px] border-r-[20px] border-t-[35px] border-l-transparent border-r-transparent border-t-gradient-to-b from-red-500 to-red-600" 
+                    <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                      <div className="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent" 
                            style={{ borderTopColor: '#8B5CF6' }} />
-                      {/* Pin Shadow */}
-                      <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-8 h-2 bg-black/20 rounded-full blur-sm" />
                     </div>
                   </div>
                 </div>
 
-                {/* Primrose Hill Property Card - Info Popup Style */}
-                <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 translate-x-2/3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden animate-float">
-                  {/* Card Header with gradient */}
-                  <div className="bg-gradient-to-r from-blue-600 to-red-500 px-4 py-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <MapPin className="w-4 h-4 text-white" />
-                        <span className="text-white font-semibold text-sm">Featured Property</span>
-                      </div>
-                      <Badge className="bg-white/20 text-white border-0 text-xs">Live</Badge>
-                    </div>
-                  </div>
+                {/* Primrose Hill Card - Simple Popup */}
+                <div className="absolute -right-8 top-1/2 transform translate-x-2/3 -translate-y-1/2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 p-4 animate-float">
+                  <h4 className="text-base font-bold text-gray-900">42 Primrose Hill</h4>
+                  <p className="text-gray-500 text-xs mb-3">London NW3 3AB</p>
                   
-                  {/* Card Content */}
-                  <div className="p-4">
-                    <h4 className="text-lg font-bold text-gray-900">42 Primrose Hill</h4>
-                    <p className="text-gray-500 text-sm mb-3">London NW3 3AB</p>
-                    
-                    <div className="bg-gradient-to-br from-blue-50 to-red-50 rounded-xl p-3 mb-3">
-                      <div className="text-xs text-gray-500">AI Estimated Value</div>
-                      <div className="text-2xl font-bold text-gray-900">£1,450,000</div>
-                      <div className="flex items-center space-x-1 text-green-600 mt-1">
-                        <TrendingUp className="w-4 h-4" />
-                        <span className="text-sm font-semibold">+£200k (16%)</span>
-                      </div>
-                    </div>
-
-                    {/* Mini Stats Row */}
-                    <div className="flex items-center justify-between text-center">
-                      <div className="flex-1">
-                        <div className="text-lg font-bold text-gray-900">96.8%</div>
-                        <div className="text-xs text-gray-500">Confidence</div>
-                      </div>
-                      <div className="w-px h-8 bg-gray-200" />
-                      <div className="flex-1">
-                        <div className="text-lg font-bold text-gray-900">24</div>
-                        <div className="text-xs text-gray-500">Comparables</div>
-                      </div>
-                      <div className="w-px h-8 bg-gray-200" />
-                      <div className="flex-1">
-                        <div className="text-lg font-bold text-gray-900">A</div>
-                        <div className="text-xs text-gray-500">EPC</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Connector Line to Pin */}
-                  <div className="absolute left-0 top-1/2 transform -translate-x-full -translate-y-1/2">
-                    <div className="w-8 h-0.5 bg-gradient-to-r from-transparent via-gray-300 to-gray-300" />
-                  </div>
-                </div>
-
-                {/* Floating Badges */}
-                <div className="absolute -left-8 top-8 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float" style={{ animationDelay: '0.5s' }}>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                      <Brain className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-gray-900">AI Powered</div>
-                      <div className="text-xs text-gray-500">Smart Insights</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -left-4 bottom-16 bg-white rounded-xl shadow-lg p-2.5 border border-gray-100 animate-float" style={{ animationDelay: '1s' }}>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                      <CheckCircle2 className="w-4 h-4 text-white" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-gray-900">Verified</div>
-                      <div className="text-xs text-gray-500">Data Sources</div>
-                    </div>
+                  <div className="text-xs text-gray-500">AI Estimated Value</div>
+                  <div className="text-xl font-bold text-gray-900">£1,450,000</div>
+                  <div className="flex items-center space-x-1 text-green-600 mt-1">
+                    <TrendingUp className="w-3 h-3" />
+                    <span className="text-xs font-semibold">+£200k (16%)</span>
                   </div>
                 </div>
 
