@@ -420,13 +420,17 @@ const PropertySearch = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-lg font-semibold text-gray-900">
-                Properties For Sale in {searchQuery}, within {radius} mile{radius !== '1' ? 's' : ''}
+              <h1 className="text-lg font-semibold text-gray-900 flex items-center">
+                <TrendingUp className="w-5 h-5 mr-2 text-green-600" />
+                Top Value Achievers in {searchQuery}
               </h1>
-              <div className="flex items-center space-x-4 mt-1">
+              <p className="text-sm text-gray-600 mt-0.5">
+                Properties with the highest valuation growth within {radius} mile{radius !== '1' ? 's' : ''}
+              </p>
+              <div className="flex items-center space-x-4 mt-2">
                 <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700 p-0 h-auto">
                   <Bell className="w-4 h-4 mr-1" />
-                  Create Alert
+                  Alert Me on Value Changes
                 </Button>
                 <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700 p-0 h-auto">
                   <Heart className="w-4 h-4 mr-1" />
