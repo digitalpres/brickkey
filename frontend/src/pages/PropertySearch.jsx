@@ -233,12 +233,11 @@ const PropertySearch = () => {
         <div className="max-w-full mx-auto px-4">
           <div className="flex justify-between items-center h-16">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-9 h-9 bg-gradient-to-br from-blue-600 to-red-500 rounded-lg flex items-center justify-center">
-                <KeyRound className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-red-500 bg-clip-text text-transparent">
-                Brickkey
-              </span>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_3d4a1e1b-9065-4daa-8435-ea7c470b2878/artifacts/a21qal8t_Brickkey%20Logo.webp" 
+                alt="Brickkey Logo" 
+                className="h-10 w-auto"
+              />
             </Link>
             <nav className="hidden md:flex items-center space-x-6">
               <Link to="/why-brickkey" className="text-gray-600 hover:text-gray-900 text-sm">Why Brickkey</Link>
