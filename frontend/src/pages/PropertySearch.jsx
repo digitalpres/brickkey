@@ -277,10 +277,10 @@ const PropertySearch = () => {
 
       {/* Search Filters Bar */}
       <div className="bg-white border-b border-gray-200 py-4 sticky top-16 z-40">
-        <div className="max-w-full mx-auto px-4">
-          <form onSubmit={handleSearch} className="flex flex-wrap items-center gap-3">
+        <div className="max-w-7xl mx-auto px-4">
+          <form onSubmit={handleSearch} className="flex flex-wrap items-center justify-center gap-3">
             {/* Location Search */}
-            <div className="relative flex-1 min-w-[200px] max-w-[300px]">
+            <div className="relative min-w-[200px] max-w-[280px]">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
               <Input
                 type="text"
@@ -293,7 +293,7 @@ const PropertySearch = () => {
 
             {/* Radius */}
             <Select value={radius} onValueChange={setRadius}>
-              <SelectTrigger className="w-[130px] h-10 border-gray-300">
+              <SelectTrigger className="w-[120px] h-10 border-gray-300">
                 <SelectValue placeholder="Radius" />
               </SelectTrigger>
               <SelectContent>
@@ -305,99 +305,119 @@ const PropertySearch = () => {
               </SelectContent>
             </Select>
 
-            {/* Min Price */}
-            <Select value={minPrice} onValueChange={setMinPrice}>
-              <SelectTrigger className="w-[120px] h-10 border-gray-300">
-                <SelectValue placeholder="Min Price" />
+            {/* House Type */}
+            <Select value={propertyType} onValueChange={setPropertyType}>
+              <SelectTrigger className="w-[130px] h-10 border-gray-300">
+                <Home className="w-4 h-4 mr-2" />
+                <SelectValue placeholder="House Type" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="no-min">No min</SelectItem>
-                <SelectItem value="100000">£100,000</SelectItem>
-                <SelectItem value="200000">£200,000</SelectItem>
-                <SelectItem value="300000">£300,000</SelectItem>
-                <SelectItem value="500000">£500,000</SelectItem>
-                <SelectItem value="750000">£750,000</SelectItem>
-                <SelectItem value="1000000">£1,000,000</SelectItem>
+                <SelectItem value="all">All Types</SelectItem>
+                <SelectItem value="detached">Detached</SelectItem>
+                <SelectItem value="semi">Semi-Detached</SelectItem>
+                <SelectItem value="terraced">Terraced</SelectItem>
+                <SelectItem value="flat">Flat/Apartment</SelectItem>
+                <SelectItem value="bungalow">Bungalow</SelectItem>
               </SelectContent>
             </Select>
 
-            {/* Max Price */}
+            {/* Price Range */}
             <Select value={maxPrice} onValueChange={setMaxPrice}>
-              <SelectTrigger className="w-[120px] h-10 border-gray-300">
-                <SelectValue placeholder="Max Price" />
+              <SelectTrigger className="w-[140px] h-10 border-gray-300">
+                <SelectValue placeholder="Price Range" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="no-max">No max</SelectItem>
-                <SelectItem value="250000">£250,000</SelectItem>
-                <SelectItem value="500000">£500,000</SelectItem>
-                <SelectItem value="750000">£750,000</SelectItem>
-                <SelectItem value="1000000">£1,000,000</SelectItem>
-                <SelectItem value="2000000">£2,000,000</SelectItem>
-                <SelectItem value="5000000">£5,000,000</SelectItem>
+                <SelectItem value="no-max">Any Price</SelectItem>
+                <SelectItem value="250000">Up to £250k</SelectItem>
+                <SelectItem value="500000">Up to £500k</SelectItem>
+                <SelectItem value="750000">Up to £750k</SelectItem>
+                <SelectItem value="1000000">Up to £1M</SelectItem>
+                <SelectItem value="2000000">Up to £2M</SelectItem>
+                <SelectItem value="5000000">Up to £5M</SelectItem>
               </SelectContent>
             </Select>
 
-            {/* Min Beds */}
+            {/* Bedrooms */}
             <Select value={minBeds} onValueChange={setMinBeds}>
-              <SelectTrigger className="w-[110px] h-10 border-gray-300">
-                <SelectValue placeholder="Min Beds" />
+              <SelectTrigger className="w-[120px] h-10 border-gray-300">
+                <Bed className="w-4 h-4 mr-2" />
+                <SelectValue placeholder="Beds" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="no-min">No min</SelectItem>
-                <SelectItem value="1">1 bed</SelectItem>
-                <SelectItem value="2">2 beds</SelectItem>
-                <SelectItem value="3">3 beds</SelectItem>
-                <SelectItem value="4">4 beds</SelectItem>
-                <SelectItem value="5">5 beds</SelectItem>
-              </SelectContent>
-            </Select>
-
-            {/* Max Beds */}
-            <Select value={maxBeds} onValueChange={setMaxBeds}>
-              <SelectTrigger className="w-[110px] h-10 border-gray-300">
-                <SelectValue placeholder="Max Beds" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="no-max">No max</SelectItem>
-                <SelectItem value="1">1 bed</SelectItem>
-                <SelectItem value="2">2 beds</SelectItem>
-                <SelectItem value="3">3 beds</SelectItem>
-                <SelectItem value="4">4 beds</SelectItem>
+                <SelectItem value="no-min">Any Beds</SelectItem>
+                <SelectItem value="1">1+ beds</SelectItem>
+                <SelectItem value="2">2+ beds</SelectItem>
+                <SelectItem value="3">3+ beds</SelectItem>
+                <SelectItem value="4">4+ beds</SelectItem>
                 <SelectItem value="5">5+ beds</SelectItem>
               </SelectContent>
             </Select>
 
-            {/* Property Type */}
-            <Select value={propertyType} onValueChange={setPropertyType}>
-              <SelectTrigger className="w-[140px] h-10 border-gray-300">
-                <SelectValue placeholder="Property Type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                <SelectItem value="house">Houses</SelectItem>
-                <SelectItem value="flat">Flats</SelectItem>
-                <SelectItem value="bungalow">Bungalows</SelectItem>
-                <SelectItem value="land">Land</SelectItem>
-              </SelectContent>
-            </Select>
-
-            {/* More Filters */}
-            <Button variant="outline" className="h-10 border-gray-300">
-              <Filter className="w-4 h-4 mr-2" />
-              Filters
-            </Button>
-
             {/* Search Button */}
-            <Button type="submit" className="h-10 bg-green-600 hover:bg-green-700 text-white px-6">
+            <Button type="submit" className="h-10 bg-gradient-to-r from-blue-600 to-red-500 hover:from-blue-700 hover:to-red-600 text-white px-6">
+              <Search className="w-4 h-4 mr-2" />
               Search
             </Button>
           </form>
         </div>
       </div>
 
+      {/* Themed Quick Stats Bar */}
+      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 py-4">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3">
+              <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white font-bold">£892,450</p>
+                <p className="text-blue-200 text-xs">Avg. Selling Price</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3">
+              <div className="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center">
+                <Award className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white font-bold">+18.4%</p>
+                <p className="text-blue-200 text-xs">Highest Value Achiever</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3">
+              <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                <Hammer className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white font-bold">£1,850/m²</p>
+                <p className="text-blue-200 text-xs">Cost of Build</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3">
+              <div className="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                <Home className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white font-bold">Terraced</p>
+                <p className="text-blue-200 text-xs">Most Common Type</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3">
+              <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                <BarChart3 className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white font-bold">32 days</p>
+                <p className="text-blue-200 text-xs">Avg. Time to Sell</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Results Info Bar */}
       <div className="bg-white border-b border-gray-200 py-3">
-        <div className="max-w-full mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="text-lg font-semibold text-gray-900">
@@ -419,12 +439,13 @@ const PropertySearch = () => {
               <div className="flex items-center space-x-2">
                 <span className="text-sm text-gray-600">Sort:</span>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-[150px] h-9 border-gray-300">
+                  <SelectTrigger className="w-[180px] h-9 border-gray-300">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="price-high">Highest Price</SelectItem>
                     <SelectItem value="price-low">Lowest Price</SelectItem>
+                    <SelectItem value="value-achiever">Best Value Achiever</SelectItem>
                     <SelectItem value="newest">Newest Listed</SelectItem>
                     <SelectItem value="beds">Most Bedrooms</SelectItem>
                   </SelectContent>
@@ -455,11 +476,11 @@ const PropertySearch = () => {
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-full mx-auto px-4 py-6">
-        <div className="flex gap-6">
-          {/* Left Sidebar - Property Listings */}
-          <div className="flex-1 max-w-3xl">
+      {/* Main Content - Centered */}
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="flex gap-6 justify-center">
+          {/* Center - Property Listings */}
+          <div className="flex-1 max-w-4xl">
             {allProperties.map((property, index) => (
               <React.Fragment key={property.id}>
                 {/* Property Card */}
